@@ -1,0 +1,315 @@
+/* Démo de gîte « Maison Contrevent ».
+   Le premier écran et la demande de dates sont un mur de 16 planches bleues (8 sur téléphone).
+   La fenêtre en occupe 8 : ses deux volets s'ouvrent sur la photo.
+   Toute la page est calée sur la largeur d'une planche, --p. */
+
+@font-face {
+  font-family: "Commissioner";
+  src: url("polices/commissioner-evasee-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --mur: #b7cfe0;
+  --volet: #86abc6;
+  --encre: #18343b;
+  --framboise: #a81f55;
+  --framboise-vif: #c22a66;
+  --blanc: #ffffff;
+  --pierre: #d8bd97;
+  --sortie: cubic-bezier(0.23, 1, 0.32, 1);
+  --pousse: cubic-bezier(0.25, 0.65, 0.2, 1);
+  --p: 6.25cqw;
+  --joint: rgb(24 52 59 / 0.13);
+  --planches:
+    linear-gradient(90deg, var(--joint) 1px, rgb(255 255 255 / 0.28) 1px 2px, transparent 2px) 0 0 / var(--p) 100%,
+    linear-gradient(90deg, rgb(255 255 255 / 0.13) 33.4%, transparent 0) 0 0 / calc(3 * var(--p)) 100%,
+    linear-gradient(90deg, rgb(24 52 59 / 0.035) 20%, transparent 0) 0 0 / calc(5 * var(--p)) 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--mur); color: var(--encre); font: 450 clamp(1.1875rem, 0.45rem + 0.72vw, 1.4375rem)/1.5 "Commissioner", "Trebuchet MS", sans-serif; container-type: inline-size; }
+h1, h2, h3, p, dl, dd, ol, figure { margin: 0; }
+ol { padding: 0; list-style: none; }
+img { display: block; }
+a { color: inherit; }
+::selection { background: var(--encre); color: var(--blanc); }
+
+.bandeau { height: 2.25rem; line-height: 2.25rem; background: var(--encre); color: var(--blanc); font-size: 0.9375rem; text-align: center; white-space: nowrap; overflow: hidden; }
+.bandeau a { padding-block: 0.5rem; text-underline-offset: 0.2em; }
+
+/* ---------- Le mur de planches ---------- */
+.mur { background: var(--planches), var(--mur); }
+
+.entete { flex: none; height: 4.75rem; padding-inline: calc(var(--p) / 2); display: flex; align-items: center; gap: 2rem; font-weight: 550; }
+.entete a { text-decoration: none; }
+.nom { margin-right: auto; font-size: 1.625rem; font-weight: 750; letter-spacing: -0.02em; }
+.entete nav { display: flex; gap: 2rem; }
+/* Sur ordinateur, le menu est une simple ligne ; sur téléphone, il s'ouvre avec le bouton. */
+.entete nav { position: static; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+.ouvrir-menu, .fermer, .entete .mobile { display: none; }
+.tel { font-variant-numeric: tabular-nums; }
+
+.ouverture { overflow: hidden; height: calc(100vh - 7rem); height: calc(100svh - 7rem); min-height: 30.25rem; max-height: 61.25rem; display: grid; grid-template: minmax(0, 1fr) auto / 6fr 8fr 2fr; }
+.accueil { grid-area: 1 / 1; padding: 1.25rem 2.25rem 1.5rem calc(var(--p) / 2); }
+.demande { grid-area: 2 / 1; padding: 0 2.25rem 2.25rem calc(var(--p) / 2); }
+.fenetre { grid-area: 1 / 2 / 3 / 3; }
+.vignettes { grid-area: 1 / 3 / 3 / 4; }
+
+h1 { font-size: clamp(2.25rem, min(5.1cqw, 8.6svh), 6rem); font-weight: 760; line-height: 0.99; letter-spacing: -0.03em; text-wrap: balance; }
+.accueil p { max-width: 27em; margin-top: 1.5rem; text-wrap: pretty; }
+.demande p { margin-top: 0.875rem; font-weight: 550; text-wrap: balance; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.75rem; padding: 0.5rem 2rem 0.625rem; border-radius: 0.375rem; background: var(--framboise); color: var(--blanc); font-size: 1.1em; font-weight: 700; text-decoration: none; transition: background-color 160ms ease, transform 160ms var(--sortie); }
+.bouton:active { transform: scale(0.97); }
+
+/* ---------- La fenêtre et ses volets ---------- */
+.fenetre { position: relative; overflow: hidden; perspective: 1800px; background: var(--pierre); box-shadow: 0 0 0 1px var(--joint); }
+.vues { position: absolute; inset: 0; isolation: isolate; overflow: hidden; }
+.vue { position: absolute; inset: 0; display: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.vue.ouverte { display: block; }
+
+.volet {
+  --sens: to top left;
+  position: absolute; top: 0; bottom: 0; width: 50%;
+  background: var(--planches), var(--volet);
+  box-shadow: inset 0 0 0 1px rgb(24 52 59 / 0.28);
+}
+.gauche { left: 0; transform-origin: 0 50%; transform: rotateY(88deg); }
+.droite { --sens: to top right; right: 0; transform-origin: 100% 50%; transform: rotateY(-88deg); }
+.volet::before, .volet::after { content: ""; position: absolute; inset: 0; }
+/* Deux barres et une écharpe, comme au dos d'un vrai contrevent. */
+.volet::before {
+  --bois: #92b5ce;
+  --barre: linear-gradient(rgb(255 255 255 / 0.4) 1px, var(--bois) 0 calc(100% - 1px), rgb(24 52 59 / 0.4) 0);
+  background:
+    var(--barre) 0 12% / 100% 2.75rem no-repeat,
+    var(--barre) 0 88% / 100% 2.75rem no-repeat,
+    linear-gradient(var(--sens), transparent calc(50% - 1.375rem), var(--bois) 0 calc(50% + 1.375rem), transparent 0) 50% 50% / 100% 72% no-repeat;
+  filter: drop-shadow(0 2px 2px rgb(24 52 59 / 0.35));
+}
+/* L'ombre qui vient sur le volet quand il tourne. */
+.volet::after { background: rgb(24 52 59 / 0.28); }
+
+/* Sans animation, les volets restent ouverts et la photo visible : l'état normal est « ouvert ». */
+@media (prefers-reduced-motion: no-preference) {
+  .volet, .volet::after, .vues { animation: 900ms 80ms var(--pousse) backwards; }
+  .volet { animation-name: pousser; }
+  .volet::after { animation-name: ombrer; }
+  .vues { animation-name: approcher; }
+  .droite { animation-delay: 140ms; }
+}
+@keyframes pousser { from { transform: none; } }
+@keyframes ombrer { from { opacity: 0; } }
+@keyframes approcher { from { transform: scale(1.08); } }
+
+/* ---------- Le choix de la photo ---------- */
+.vignettes { display: grid; align-content: center; gap: clamp(0.5rem, 2svh, 1.125rem); padding: 0 calc(var(--p) / 4) 1rem; }
+.vignettes button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1rem; font-weight: 550; line-height: 1.3; cursor: pointer; transition: transform 160ms var(--sortie); }
+.vignettes button:active { transform: scale(0.97); }
+.vignettes span { display: block; margin-bottom: 0.375rem; border-radius: 0.375rem; overflow: hidden; }
+.vignettes img { width: 100%; height: auto; max-height: 11.5svh; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 400ms var(--sortie); }
+.vignettes [aria-pressed="true"] { font-weight: 750; }
+.vignettes [aria-pressed="true"] span { box-shadow: 0 0 0 2px var(--mur), 0 0 0 5px var(--encre); }
+
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; border-radius: 0.25rem; }
+.bandeau :focus-visible { outline-color: var(--blanc); outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bouton:hover { background: var(--framboise-vif); }
+  .pied a:hover, .ouvrir-menu:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .entete a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+  .vignettes button:hover img { transform: scale(1.07); }
+}
+
+/* ---------- Commun aux parties ---------- */
+h2 { font-size: clamp(2rem, 4cqw, 4.75rem); font-weight: 760; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+h3 { font-size: 1.3em; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+main p, dd { text-wrap: pretty; }
+main section { padding-inline: calc(var(--p) / 2); }
+main section img { max-width: 100%; height: auto; border-radius: 0.375rem; }
+.maison, .chambres, .tarifs { background: var(--blanc); }
+
+/* ---------- La maison ---------- */
+.maison { display: grid; grid-template: auto 1fr / 5.5fr 4fr 5fr; column-gap: var(--p); padding-left: 0; }
+.maison .facade { grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; border-radius: 0; }
+.maison h2 { grid-column: 2 / 4; padding: 6rem 0 3rem; }
+.histoire p + p { margin-top: 1em; }
+.histoire img { width: 100%; margin-top: 2.5rem; }
+.maison dl { padding-bottom: 6rem; }
+.maison dt { font-weight: 750; }
+.maison dd + dt { margin-top: 1.375rem; }
+
+/* ---------- Les chambres ---------- */
+.chambres { display: grid; grid-template: auto auto / 7fr 4.5fr 3.5fr; column-gap: calc(var(--p) / 2); padding-block: 4rem 7rem; }
+.chambres .annonce { padding: 0 var(--p) 4rem 0; }
+.annonce p { max-width: 30em; margin-top: 1.25rem; }
+.cousins { grid-area: 2 / 1; }
+.bleue { grid-area: 1 / 2 / 3 / 3; }
+.toit { grid-area: 1 / 3 / 3 / 4; align-self: end; }
+.cousins img { margin-left: calc(var(--p) / -2); width: calc(100% + var(--p) / 2); max-width: none; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.bleue img, .toit img { width: 100%; }
+figcaption { display: grid; grid-template-columns: auto 1fr; column-gap: 1.125rem; margin-top: 1.125rem; }
+figcaption svg { grid-row: 1 / 3; height: 4rem; fill: none; stroke: var(--encre); stroke-width: 6; overflow: visible; }
+figcaption p { max-width: 26em; margin-top: 0.25rem; }
+
+/* ---------- Les environs : une route, du plus près au plus loin ---------- */
+.environs { position: relative; padding-block: 6rem; background: var(--pierre); }
+.environs h2 { position: absolute; top: 6rem; max-width: calc(7 * var(--p)); }
+.environs ol { position: relative; display: grid; grid-template: auto auto / 3fr 3fr 2.6fr 3fr 2.6fr; column-gap: calc(var(--p) / 2); }
+.environs li { grid-row: 1 / 3; display: grid; grid-template-rows: subgrid; }
+.environs img { grid-row: 1; align-self: end; width: 100%; }
+.noyers { grid-column: 1; }
+.village { grid-column: 2; }
+.riviere { grid-column: 3; }
+.marche { grid-column: 4; }
+.grottes { grid-column: 5; }
+.noyers img { margin-top: 15rem; }
+.environs li > div { grid-row: 2; position: relative; padding-top: 2.25rem; }
+/* La route, puis une borne à chaque arrêt. */
+.environs ol::before { content: ""; grid-area: 2 / 1 / 3 / 6; height: 0.375rem; margin: 0.625rem calc(var(--p) / -2) 0 0; background: var(--encre); transform-origin: 0 50%; }
+.environs li > div::before { content: ""; position: absolute; top: 0.25rem; left: 0; width: 1.125rem; height: 1.125rem; border: 0.3125rem solid var(--encre); border-radius: 50%; background: var(--blanc); }
+.temps { margin: 0.125rem 0 0.5rem; font-weight: 700; }
+
+/* ---------- Les tarifs : douze planches, une par mois ---------- */
+.tarifs { padding-block: 6rem; }
+.tarifs .annonce { max-width: calc(10 * var(--p)); }
+.saisons { display: flex; align-items: flex-end; height: 26rem; margin-top: -3rem; }
+.saisons li { flex: var(--mois) 0 0; height: calc(var(--prix) / 1150 * 100%); padding: 1.125rem 1rem; background: linear-gradient(90deg, rgb(24 52 59 / 0.3) 1px, rgb(255 255 255 / 0.35) 1px 2px, transparent 2px) 0 7rem / calc(100% / var(--mois)) 100% repeat-x, var(--mur); line-height: 1.25; }
+.saisons .douce { background-color: var(--volet); }
+.saisons .ete { background-color: var(--encre); color: var(--blanc); }
+.saisons strong { display: block; font-size: clamp(1.75rem, 3.2cqw, 3.5rem); font-weight: 760; line-height: 1.05; letter-spacing: -0.03em; white-space: nowrap; }
+.saisons span { display: block; margin-top: 0.25rem; font-weight: 550; }
+.conditions { display: grid; grid-template-columns: 6fr 4fr 5fr; column-gap: var(--p); margin-top: 3rem; }
+.conditions strong { font-weight: 750; }
+
+/* ---------- La demande et l'accès ---------- */
+.reservation { display: grid; grid-template: auto 1fr / 9fr 5fr; column-gap: var(--p); padding-block: 6rem; }
+.reservation h2 { grid-column: 1 / 3; margin-bottom: 2.5rem; }
+.formulaire { align-self: start; padding: calc(var(--p) / 2); border-radius: 0.375rem; background: var(--blanc); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
+.large { grid-column: 1 / -1; }
+label { display: block; margin-bottom: 0.375rem; font-weight: 650; }
+label span { font-weight: 450; }
+input, select, textarea { display: block; width: 100%; min-height: 3.25rem; padding: 0.5rem 0.875rem; border: 2px solid var(--encre); border-radius: 0.375rem; background: var(--blanc); color: inherit; font: inherit; }
+textarea { line-height: 1.45; resize: vertical; }
+.envoi { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.envoi b { display: block; font-weight: 700; }
+button.bouton { border: 0; font-family: inherit; cursor: pointer; }
+/* La réponse après le clic, avec le mail que le propriétaire recevrait. */
+.lettre { margin-top: 2.5rem; }
+.lettre h3 { margin-bottom: 0.75rem; font-size: 1.75em; text-wrap: balance; }
+.lettre h3:focus { outline: none; } /* le focus y va seulement pour que la réponse soit lue */
+.lettre figure { margin: 1.5rem 0 0; }
+.lettre figcaption { margin-bottom: 0.375rem; font-weight: 650; }
+.objet, .corps { padding: 0.75rem 1rem; border: 2px solid var(--encre); overflow-wrap: anywhere; }
+.objet { border-radius: 0.375rem 0.375rem 0 0; font-weight: 750; }
+.corps { border-top: 0; border-radius: 0 0 0.375rem 0.375rem; white-space: pre-line; }
+.note { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--volet); }
+.acces h3 + p { margin: 0.25rem 0 1.75rem; }
+.grand-tel { font-size: 1.75em; font-weight: 760; letter-spacing: -0.02em; line-height: 1.3; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+
+.pied { display: grid; grid-template-columns: 5fr 7fr auto; align-items: baseline; gap: 1rem var(--p); padding: 3rem calc(var(--p) / 2); background: var(--encre); color: var(--blanc); font-size: 1.0625rem; }
+.pied .nom { text-decoration: none; }
+.pied a { text-underline-offset: 0.2em; }
+.pied :focus-visible { outline-color: var(--blanc); }
+
+/* La route s'allonge et les planches montent avec le défilement. Sans prise en charge, tout est déjà en place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .environs ol::before { animation: tracer linear backwards; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    .saisons li { animation: monter linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes tracer { from { transform: scale(0, 1); } }
+@keyframes monter { from { clip-path: inset(40% 0 0); } to { clip-path: inset(0); } }
+
+/* ---------- Téléphone et petite tablette ---------- */
+@media (max-width: 60rem) { @keyframes tracer { from { transform: scale(1, 0); } } @keyframes monter { from { clip-path: inset(0 40% 0 0); } to { clip-path: inset(0); } } }
+@media (max-width: 60rem) {
+  body { font-size: 1.125rem; }
+  .bandeau { height: auto; padding: 0.4375rem 0.25rem; font-size: 0.875rem; line-height: 1.4; white-space: normal; text-wrap: balance; }
+  :root { --p: 12.5cqw; }
+  .entete { height: 3.75rem; padding-inline: 1.25rem; gap: 0.75rem; white-space: nowrap; }
+  .entete nav:not(:popover-open) { display: none; }
+  .entete nav:popover-open { position: fixed; inset: 0 0 auto; width: auto; flex-direction: column; gap: 0; padding: 0.75rem 1.25rem 1.25rem; background: var(--blanc); font-size: 1.375rem; font-weight: 650; }
+  .entete nav :is(a, .mobile) { display: block; padding: 0.625rem 0; }
+  .entete .mobile { display: block; }
+  .entete nav::backdrop { background: rgb(24 52 59 / 0.55); }
+  .ouvrir-menu, .fermer { display: block; min-height: 2.75rem; padding: 0 1rem 0.125rem; border: 2px solid var(--encre); border-radius: 0.375rem; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+  .fermer { position: absolute; top: 0.75rem; right: 1.25rem; font-size: 1.125rem; }
+  .entete > .tel { display: none; }
+  .nom { font-size: clamp(1.125rem, 5.6cqw, 1.375rem); }
+  /* À l'écran : photo, vignettes, titre, bouton, prix, texte. */
+  .ouverture { display: flex; flex-direction: column; height: auto; min-height: 0; max-height: none; padding-bottom: 2rem; }
+  .fenetre { order: -2; height: 38vh; height: 38svh; min-height: 15rem; perspective: 1100px; }
+  .vignettes { order: -1; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; padding: 0.875rem 1.25rem 0; }
+  .vignettes button { font-size: clamp(0.875rem, 3.8cqw, 1rem); }
+  .vignettes img { max-height: none; }
+  .accueil { display: contents; }
+  h1 { padding: 1.125rem 1.25rem 0; font-size: clamp(1.625rem, 8.2cqw, 4rem); line-height: 1.02; }
+  .demande { padding: 1.125rem 1.25rem 0; }
+  .accueil p { order: 1; margin-top: 1.125rem; padding-inline: 1.25rem; }
+  .bouton { width: 100%; max-width: 27rem; }
+
+  h2 { font-size: clamp(1.75rem, 8.6cqw, 4rem); }
+  main section { padding-inline: 1.25rem; }
+  .maison { display: block; padding: 0 0 1rem; }
+  .maison .facade { height: 62cqw; object-position: 50% 45%; }
+  .maison h2 { padding: 2.5rem 1.25rem 1.25rem; }
+  .histoire { padding-inline: 1.25rem; }
+  .histoire img { width: 62%; margin: 2rem 0 2rem auto; }
+  .maison dl { padding: 0 1.25rem; }
+
+  .chambres { display: block; padding-block: 2.5rem 4rem; }
+  .chambres .annonce { padding: 0 0 2rem; }
+  .chambres figure + figure { margin-top: 2.75rem; }
+  .cousins img { margin-left: -1.25rem; width: calc(100% + 1.25rem); }
+  .bleue img { width: 82%; margin-left: auto; }
+  .toit img { width: 68%; }
+
+  .environs { padding-block: 3.5rem; }
+  .environs h2 { position: static; margin-bottom: 2.25rem; }
+  .environs ol { display: block; }
+  .environs li { display: block; position: relative; padding: 0 0 2.5rem 2.25rem; }
+  .environs li:last-child { padding-bottom: 0; }
+  .environs li > div { position: static; padding: 0; }
+  .environs ol::before { position: absolute; top: 0.5rem; bottom: 0; left: 0.375rem; width: 0.375rem; height: auto; margin: 0; transform-origin: 50% 0; }
+  .environs li > div::before { top: 0.375rem; }
+  .environs img { width: 74%; margin: 0 0 1rem; }
+  .noyers img { width: 100%; }
+
+  .tarifs { padding-block: 3.5rem; }
+  .saisons { display: block; height: auto; margin-top: 2rem; }
+  .saisons li { display: flex; flex-direction: column; justify-content: center; width: calc(var(--prix) / 1150 * 100%); height: calc(var(--mois) * 2.375rem); padding: 0 0.875rem; background-image: linear-gradient(rgb(24 52 59 / 0.3) 1px, rgb(255 255 255 / 0.35) 1px 2px, transparent 2px); background-size: 100% calc(100% / var(--mois)); }
+  .saisons span { margin: 0; }
+  .conditions { display: grid; grid-template-columns: none; gap: 1.125rem; margin-top: 2rem; }
+
+  .reservation { display: block; padding-block: 3.5rem; }
+  .reservation h2 { margin-bottom: 1.5rem; }
+  .formulaire { margin-inline: -0.5rem; padding: 1.25rem 1rem 1.5rem; }
+  .champ:has(#nom, #email) { grid-column: 1 / -1; }
+  .acces { margin-top: 2.5rem; }
+  [type="date"] { padding-inline: 0.625rem 0.5rem; }
+  .pied { grid-template-columns: none; padding: 2.25rem 1.25rem; }
+}
+
+/* Très petit téléphone : une date par ligne. */
+@media (max-width: 23rem) {
+  .champ:has([type="date"]) { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton:active, .vignettes button:active { transform: none; }
+  .vignettes img { transition: none; }
+}
+
+/* ---------- Démo : « Appeler » ouvre un message, sans composer le numéro inventé ---------- */
+:where(button[popovertarget="appel"]) { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
+.demo-appel { width: min(26rem, 100vw - 2.5rem); padding: 1.5rem; border: 0; border-radius: 0.375rem; background: var(--blanc); color: var(--encre); }
+.demo-appel p { margin-bottom: 1.25rem; font-weight: 550; text-wrap: balance; }
+.demo-appel .bouton { width: 100%; }
+.demo-appel::backdrop { background: rgb(24 52 59 / 0.55); }

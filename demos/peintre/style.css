@@ -1,0 +1,399 @@
+/* Démo du peintre « Jusqu’aux Plinthes ».
+   Le premier écran est un vrai mur. La photo montre un mur blanc ; .mur pose la peinture par-dessus en « produit »
+   (mix-blend-mode), donc l'ombre et le soleil restent. masque.css protège la plante, le fauteuil et la plinthe.
+   Les lettres du titre sont blanches : c'est le mur d'origine, resté sous le ruban de masquage.
+   Les petits textes et les carrés de couleur sont hors de .mur : blanc et teintes unis, sans ombre. */
+
+@font-face {
+  font-family: "Geologica";
+  src: url("polices/geologica-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* Six teintes. Le blanc y reste lisible, même en plein soleil : au moins 7:1. */
+  --sapin: #2b5a47;
+  --olive: #545420;
+  --brique: #823b27;
+  --figue: #5f3350;
+  --canard: #1d5764;
+  --ardoise: #465058;
+  --peinture: var(--sapin);
+  --blanc: #ffffff;
+  --encre: #1b1a17;
+  --rouleau: cubic-bezier(0.65, 0, 0.35, 1);
+  --sortie: cubic-bezier(0.23, 1, 0.32, 1);
+  --marge: clamp(1.25rem, 3.2vw, 3.5rem);
+}
+:root:has(.olive input:checked) { --peinture: var(--olive); }
+:root:has(.brique input:checked) { --peinture: var(--brique); }
+:root:has(.figue input:checked) { --peinture: var(--figue); }
+:root:has(.canard input:checked) { --peinture: var(--canard); }
+:root:has(.ardoise input:checked) { --peinture: var(--ardoise); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  position: relative; margin: 0; background: var(--peinture); color: var(--blanc);
+  font: 400 clamp(1.125rem, 0.8rem + 0.36vw, 1.375rem)/1.45 "Geologica", "Trebuchet MS", sans-serif;
+  transition: background-color 500ms ease;
+}
+h1, p, fieldset, legend { margin: 0; padding: 0; border: 0; }
+img { display: block; }
+a { color: inherit; }
+::selection { background: var(--blanc); color: var(--peinture); }
+
+.bandeau { height: 2.25rem; line-height: 2.25rem; background: var(--encre); font-size: 0.9375rem; text-align: center; white-space: nowrap; overflow: hidden; }
+.bandeau a { padding-block: 0.5rem; text-underline-offset: 0.2em; }
+
+/* ---------- En-tête, posé sur le mur ---------- */
+.entete { position: absolute; z-index: 2; inset: 2.25rem 0 auto; height: 5rem; padding-inline: var(--marge); display: flex; align-items: center; gap: clamp(1.5rem, 3vw, 3.5rem); font-size: 1.0625rem; font-weight: 500; }
+.entete a { text-decoration: none; }
+.nom { font-size: 1.375rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; }
+.nom span { display: block; margin-top: 0.125rem; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.entete nav { position: static; display: flex; gap: clamp(1.25rem, 2.2vw, 2.5rem); margin: 0 0 0 auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible; white-space: nowrap; }
+.ouvrir-menu, .fermer { display: none; }
+.tel { padding: 0.625rem 1rem 0.6875rem; background: var(--blanc); color: var(--peinture); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; transition: color 500ms ease, transform 160ms var(--sortie); }
+
+/* ---------- La pièce ----------
+   .piece est une boîte mesurée : cqw et cqh sont des pourcentages de sa largeur et de sa hauteur.
+   La photo est calée en bas à droite. Ces repères suivent donc les objets de la photo, à toutes les tailles. */
+.piece {
+  --fauteuil: max(24.1cqw, 42.8cqh); /* hauteur du haut du fauteuil, depuis le bas */
+  --plinthe: max(10.45cqw, 18.6cqh); /* hauteur du haut de la plinthe, depuis le bas */
+  --libre: calc(100cqw - max(37.8cqw, 67cqh)); /* bord gauche du fauteuil */
+  --ligne: calc((100cqw - max(13.4cqw, 24cqh) - var(--marge)) / 7.03); /* taille du titre pour que son point final frôle la plante */
+  /* La plus grande taille qui laisse le fauteuil et les essais de couleur libres. */
+  --titre: min(var(--ligne), (100cqh - var(--fauteuil) - 5.5rem) / 1.86, (100cqh - var(--plinthe) - 19.5rem) / 1.8);
+  position: relative; container-type: size; overflow: hidden;
+  height: calc(100vh - 2.25rem); height: calc(100svh - 2.25rem); min-height: 34rem; max-height: max(68rem, 44vw);
+}
+.vue { position: absolute; inset: 0; isolation: isolate; container-type: size; }
+.vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; }
+.mur { position: absolute; inset: 0; mix-blend-mode: multiply; -webkit-mask: var(--masque) 100% 100% / cover no-repeat; mask: var(--masque) 100% 100% / cover no-repeat; }
+
+/* Une couche de peinture : dix passages de rouleau, qui se recouvrent un peu. */
+.couche, .couche i { position: absolute; inset: 0; }
+.couche { overflow: hidden; }
+.couche i { --n: 0; inset: -3rem auto -3rem calc(var(--n) * 10% - 0.5%); width: 11%; background: var(--peinture); clip-path: polygon(0 1.1rem, 9% 0.4rem, 21% 0.9rem, 38% 0, 55% 0.7rem, 71% 0.2rem, 86% 1rem, 100% 0.5rem, 100% calc(100% - 0.8rem), 88% calc(100% - 0.2rem), 73% calc(100% - 1rem), 57% 100%, 40% calc(100% - 0.6rem), 24% calc(100% - 0.1rem), 10% calc(100% - 1.1rem), 0 calc(100% - 0.4rem)); }
+.couche i:nth-child(2) { --n: 1; } .couche i:nth-child(3) { --n: 2; } .couche i:nth-child(4) { --n: 3; }
+.couche i:nth-child(5) { --n: 4; } .couche i:nth-child(6) { --n: 5; } .couche i:nth-child(7) { --n: 6; }
+.couche i:nth-child(8) { --n: 7; } .couche i:nth-child(9) { --n: 8; } .couche i:nth-child(10) { --n: 9; }
+
+h1 {
+  position: absolute; left: calc(var(--marge) - 0.04em); top: 5.25rem;
+  font-size: var(--titre); font-weight: 900; line-height: 0.9; letter-spacing: -0.045em;
+  font-variation-settings: "SHRP" 100; /* angles vifs, comme coupés au cutter */
+  white-space: nowrap;
+}
+/* Deux lignes sur un écran large, trois sur téléphone. */
+@media (min-width: 52.01rem) { h1 span:nth-child(2)::after { content: "\a"; white-space: pre; } }
+@media (max-width: 52rem) { h1 span:nth-child(odd)::after { content: "\a"; white-space: pre; } }
+
+.accroche, .essais { position: absolute; bottom: calc(var(--plinthe) + 1.5rem); }
+.accroche { left: var(--marge); width: calc((var(--libre) - var(--marge)) * 0.43); max-width: 32rem; text-wrap: pretty; }
+.essais { left: calc(var(--marge) + (var(--libre) - var(--marge)) * 0.485); width: calc((var(--libre) - var(--marge)) * 0.485); max-width: 36rem; min-width: 0; }
+
+legend { float: left; width: 100%; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+@media (min-width: 75.01rem) { .essais legend { white-space: nowrap; } }
+.touches { clear: both; container-type: inline-size; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; padding-block: 0.625rem 0.5rem; }
+/* Les noms rétrécissent avec les carrés : sinon « Canard » et « Ardoise » se touchent. */
+.touches label { position: relative; font-size: clamp(0.8125rem, 4.2cqi, 1rem); line-height: 1.3; text-align: center; cursor: pointer; }
+.touches input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* Un essai de couleur, uni. Celui du mur a un cadre épais et une coche : on le repère même quand il se confond avec le mur. */
+.touches i { display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 0.25rem; border: 3px solid var(--blanc); background: var(--ton); transition: transform 160ms var(--sortie); }
+.touches :checked + i { border-width: 5px; }
+.touches :checked + i::after { content: ""; width: 0.875rem; height: 1.5rem; margin-top: -0.375rem; border: solid var(--blanc); border-width: 0 5px 5px 0; rotate: 45deg; }
+.touches label:has(:checked) { font-weight: 700; }
+.touches label:active i { transform: scale(0.95); }
+.sapin { --ton: var(--sapin); } .olive { --ton: var(--olive); } .brique { --ton: var(--brique); }
+.figue { --ton: var(--figue); } .canard { --ton: var(--canard); } .ardoise { --ton: var(--ardoise); }
+.essais p { font-size: 1rem; font-weight: 500; line-height: 1.35; text-wrap: pretty; }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.5rem 1.75rem 0.625rem; background: var(--blanc); color: var(--peinture); font-size: 1.0625em; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; text-align: center; text-decoration: none; transition: color 500ms ease, transform 160ms var(--sortie); }
+.accroche .bouton { margin-top: 1.25rem; }
+.bouton:active, .tel:active { transform: scale(0.97); }
+.toujours { display: none; }
+
+:focus-visible, .touches input:focus-visible + i { outline: 3px solid var(--blanc); outline-offset: 4px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .bouton:hover, .tel:hover { background: color-mix(in srgb, var(--blanc) 86%, var(--peinture)); }
+  .entete nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+  .touches label:hover i { transform: scale(1.06); }
+}
+
+/* ---------- Le rouleau ----------
+   Une bande sur deux monte, l'autre descend. La peinture arrive un peu plus foncée, puis elle sèche. */
+@media (prefers-reduced-motion: no-preference) {
+  .couche:not(.nette) i { --rang: var(--n); animation: rouler 480ms var(--rouleau) calc(var(--rang) * 45ms) backwards, secher 700ms ease calc(var(--rang) * 45ms + 420ms) backwards; }
+  .couche i:nth-child(odd) { --depart: -101%; }
+  .couche i:nth-child(even) { --depart: 101%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .couche:not(.nette) i { animation: fondre 200ms ease backwards; }
+  body, .bouton, .tel { transition-duration: 200ms; }
+}
+/* Seulement à la première visite de l'onglet (« neuf », posé en haut de index.html). Ensuite, le mur est déjà peint. */
+:root:not(.neuf) .couche:first-child i { animation: none; }
+/* Pendant ce premier passage, les textes blancs sont déjà détourés dans la couleur du mur, comme au pinceau avant le rouleau : ils se lisent sur le mur encore blanc. */
+.neuf :is(h1, .entete, .essais, .accroche) { --o: 2px; animation: detourer 1400ms linear; }
+.neuf h1 { --o: 0.045em; }
+.neuf .ouvrir-menu { animation: remplir 1400ms linear; }
+.tel, .bouton, .entete nav:popover-open { text-shadow: none; }
+@keyframes detourer { from, 72% { text-shadow: var(--o) 0 var(--peinture), calc(-1 * var(--o)) 0 var(--peinture), 0 var(--o) var(--peinture), 0 calc(-1 * var(--o)) var(--peinture), 0 0 calc(2 * var(--o)) var(--peinture), 0 0 calc(3 * var(--o)) var(--peinture), 0 0 calc(4 * var(--o)) var(--peinture), 0 0 calc(4 * var(--o)) var(--peinture), 0 0 calc(5 * var(--o)) var(--peinture); } }
+@keyframes remplir { from, 72% { background-color: var(--peinture); } }
+@keyframes rouler { from { transform: translateY(var(--depart)); } }
+@keyframes secher { from { background-color: color-mix(in srgb, var(--peinture) 82%, #000); } }
+@keyframes fondre { from { opacity: 0; } }
+
+/* ---------- Tablette et téléphone ----------
+   Le menu s'ouvre avec un bouton. La présentation passe sous la photo. « Appeler » et « Demander un devis » restent en bas de l'écran. */
+@media (max-width: 75rem), (max-width: 100rem) and (max-aspect-ratio: 7/5) {
+  body { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  .entete { justify-content: space-between; }
+  .entete > .tel { display: none; }
+  .entete nav:not(:popover-open) { display: none; }
+  .entete nav:popover-open { position: fixed; inset: 0 0 auto; width: auto; flex-direction: column; gap: 0; padding: 0.75rem var(--marge) 1.25rem; background: var(--blanc); color: var(--peinture); font-size: 1.5rem; font-weight: 700; }
+  .entete nav a { display: block; padding: 0.625rem 0; }
+  .entete nav::backdrop { background: rgb(27 26 23 / 0.6); }
+  .ouvrir-menu, .fermer { display: block; min-height: 2.75rem; padding: 0 1.125rem 0.125rem; border: 2px solid; border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1.0625rem; font-weight: 700; cursor: pointer; }
+  .fermer { position: absolute; top: 0.75rem; right: var(--marge); }
+  .fermer:focus-visible, .entete nav a:focus-visible { outline-color: currentColor; }
+
+  .piece { --titre: min(var(--ligne), (100cqh - var(--plinthe) - 19.5rem) / 1.8); height: auto; min-height: 0; max-height: none; container-type: normal; }
+  .vue { position: relative; height: calc(100vh - 7rem); height: calc(100svh - 7rem); min-height: 34rem; max-height: 68rem; }
+  .essais { inset: calc(6.25rem + 1.8 * var(--titre)) auto auto var(--marge); width: max(min(28rem, var(--libre) - var(--marge) - 1rem), 23rem); }
+  .accroche { position: static; width: auto; max-width: 40rem; padding: 1.75rem var(--marge) 2.25rem; }
+  .accroche .bouton { display: none; }
+
+  .toujours { position: fixed; z-index: 3; inset: auto 0 0; display: flex; gap: 0.625rem; padding: 0.625rem var(--marge) calc(0.625rem + env(safe-area-inset-bottom)); background: var(--blanc); }
+  .toujours .bouton { flex: 1 1 auto; padding-inline: 1rem; background: var(--peinture); color: var(--blanc); transition: background-color 500ms ease, color 500ms ease, transform 160ms var(--sortie); }
+  .toujours .contour { background: none; color: var(--peinture); box-shadow: inset 0 0 0 2px; }
+  .toujours :focus-visible { outline-color: var(--peinture); outline-offset: 2px; }
+}
+
+/* ---------- Téléphone et tablette debout ----------
+   Une autre découpe de la photo, plus haute. L'écran grandit avec les essais de couleur : le fauteuil est toujours dessous. */
+@media (max-width: 52rem) {
+  .bandeau { height: 2.75rem; padding: 0.1875rem 0.5rem; font-size: 0.875rem; line-height: 1.1875rem; white-space: normal; text-wrap: balance; }
+  .entete { top: 2.75rem; height: 4.5rem; }
+  .piece { --titre: 17.6cqw; }
+  .vue { container-type: inline-size; display: flow-root; height: auto; min-height: 0; max-height: none; }
+  h1 { top: 5rem; }
+  .essais { position: relative; inset: auto; width: auto; max-width: 34rem; margin: calc(6.25rem + 2.7 * var(--titre)) var(--marge) 80cqw; }
+  .touches label { font-size: 0.9375rem; }
+}
+@media (max-width: 27rem) { .touches label { font-size: 0.875rem; } }
+/* Très petit téléphone : les couleurs sur deux rangées, pour garder des noms lisibles. */
+@media (max-width: 23.25rem) {
+  .touches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .touches i { aspect-ratio: 2.4; }
+  .toujours .bouton { padding-inline: 0.625rem; }
+  .nom { font-size: 1.1875rem; }
+}
+
+/* ---------- Les cinq parties sous le premier écran ----------
+   Blanc, gris d'apprêt et noir. La couleur choisie en haut revient seulement par touches : titres, un mur, une légende, un rond, des cadres. */
+:root {
+  --appret: #e7e9e6; /* le mur préparé, avant la couleur */
+  --moulure: linear-gradient(#fff 0 30%, #c3c7c1 30% 36%, #f4f5f3 36% 72%, #aeb3ac 72% 80%, #fff 80%);
+}
+main > section { position: relative; background: var(--blanc); color: var(--encre); }
+main > section ::selection { background: var(--peinture); color: var(--blanc); }
+main > section :focus-visible { outline-color: var(--encre); }
+h2, h3, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h2 { color: var(--peinture); font-size: clamp(2.625rem, 5.4vw, 6rem); font-weight: 900; line-height: 0.95; letter-spacing: -0.045em; font-variation-settings: "SHRP" 100; text-wrap: balance; transition: color 500ms ease; }
+h3 { font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+main > section p, dd { text-wrap: pretty; }
+.annonce { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; gap: 2rem 4rem; padding: clamp(4.5rem, 7vw, 7rem) var(--marge) 3rem; }
+.annonce div p + p { margin-top: 0.625rem; }
+@media (min-width: 52.01rem) { .exemples .annonce { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+
+/* 1. Ce qu'on peint : un mur vu de face, avec sa corniche, sa porte à panneaux et sa plinthe. */
+.coupe li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 0.75rem 4rem; padding: 2.75rem var(--marge); }
+.coupe h3, .sol h3 { font-size: clamp(1.75rem, 3vw, 3.25rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+.coupe p, .sol p { max-width: 36em; }
+.coupe .plafonds { padding-bottom: 4.5rem; background: #f3f4f2; }
+.plafonds::after { content: ""; position: absolute; inset: auto 0 0; height: 1.75rem; background: var(--moulure); }
+.coupe .murs { padding-block: clamp(4rem, 8vw, 7.5rem); background: var(--peinture); color: var(--blanc); box-shadow: inset 0 1.25rem 1rem -1rem rgb(0 0 0 / 0.5); transition: background-color 500ms ease; }
+.interrupteur { position: absolute; top: 50%; left: 37%; width: 4.25rem; height: 4.25rem; margin-top: -2.125rem; background: #f3f4f2; box-shadow: 0 0.125rem 0.375rem rgb(0 0 0 / 0.4); }
+.interrupteur::before { content: ""; position: absolute; inset: 0.75rem; background: linear-gradient(#fff 48%, #dfe2dd 52%); box-shadow: 0 0 0 1px #b9beb7; }
+.boiseries { background: #fbfbfa; }
+.coupe .boiseries { align-items: stretch; gap: 1.5rem; padding-block: 1.5rem; }
+.coupe .boiseries > * { max-width: none; display: grid; align-content: center; padding: 2.25rem; background: #fff; box-shadow: inset 0 0 0 1px #c3c7c1, inset 0 0 0 0.5rem #f3f4f2, inset 0 0 0 calc(0.5rem + 1px) #b9beb7; }
+.coupe .plinthes { padding-top: 3.75rem; }
+.plinthes::before, .devis::after { content: ""; position: absolute; inset: 0 0 auto; height: 1.25rem; background: var(--moulure); }
+.sol { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 0.75rem 4rem; padding: 2.75rem var(--marge) 3.25rem; background: var(--encre); color: var(--blanc); }
+
+/* 2. Exemples : un nuancier. La photo de la couleur choisie est ouverte, et sa légende est peinte. */
+.nuancier { display: flex; gap: 0.25rem; height: clamp(26rem, min(44vw, 58vh), 50rem); }
+.nuancier button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 0; background: var(--blanc); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: flex-grow 600ms var(--rouleau); }
+.nuancier img { flex: 1 1 0; width: 100%; min-height: 0; object-fit: cover; object-position: var(--x, 50%) 50%; }
+.nuancier span { padding: 0.75rem 1rem 0.875rem; line-height: 1.3; white-space: nowrap; overflow: hidden; } /* le fond et le texte changent ensemble, sans transition : jamais de blanc sur blanc */
+.grande { display: none; }
+.nuancier small { display: none; font-size: 1em; }
+.nuancier [aria-pressed="true"] { flex-grow: 4; cursor: default; }
+.nuancier [aria-pressed="true"] span { background: var(--peinture); color: var(--blanc); }
+.nuancier [aria-pressed="true"] small { display: inline; }
+.nuancier :focus-visible { z-index: 1; }
+.nuancier .sapin { --x: 43%; } .nuancier .olive { --x: 58%; } .nuancier .brique { --x: 57%; }
+.nuancier .figue { --x: 34%; } .nuancier .canard { --x: 43%; } .nuancier .ardoise { --x: 71%; }
+
+/* 3. Le chantier : la photo reste en place pendant qu'on lit les réponses. */
+.chantier { display: grid; grid-template-columns: 42% minmax(0, 1fr); }
+main > .chantier { background: var(--appret); }
+.chantier figure { position: sticky; top: 0; align-self: start; height: 100vh; height: 100svh; }
+.chantier img { width: 100%; height: 100%; object-fit: cover; }
+.chantier figcaption { position: absolute; left: 0; bottom: 0; padding: 0.375rem 0.875rem 0.5rem; background: var(--encre); color: var(--blanc); font-size: 1rem; }
+.reponses { padding: clamp(4.5rem, 8vw, 8rem) var(--marge) clamp(4.5rem, 8vw, 8rem) clamp(2rem, 5vw, 5.5rem); }
+.reponses dl { margin-top: 3.25rem; }
+.reponses dl div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 0.375rem 2rem; }
+.reponses dl div + div { margin-top: 2rem; }
+dt { font-size: 1.1875em; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* 4. Où on va : le rond d'un pot de peinture. Le bord du trait est à 25 km, soit 46 % de la largeur du dessin. */
+.zone { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2rem 4rem; padding: clamp(4.5rem, 7vw, 7rem) var(--marge); }
+.trajets h2 { margin-bottom: 2.25rem; }
+.trajets p { max-width: 27em; }
+.trajets p + p { margin-top: 0.875rem; }
+.rond { position: relative; justify-self: end; width: min(100%, 44rem); aspect-ratio: 1; }
+.rond svg { position: absolute; inset: 0; color: var(--peinture); overflow: visible; transition: color 500ms ease; }
+.rond li { --r: calc(var(--d) * 1.84%); position: absolute; left: calc(50% + sin(var(--a)) * var(--r)); top: calc(50% - cos(var(--a)) * var(--r)); translate: -50% -0.375rem; font-size: 1.0625rem; line-height: 1.2; text-align: center; white-space: nowrap; }
+.rond li::before { content: ""; display: block; width: 0.625rem; height: 0.625rem; margin: 0 auto 0.25rem; border-radius: 50%; background: var(--encre); }
+.rond span { display: block; }
+.rond .centre { translate: -50% -0.875rem; font-size: 1.375rem; }
+.rond .centre b { font-weight: 900; letter-spacing: -0.03em; }
+.rond .centre::before { width: 1.75rem; height: 1.75rem; background: var(--peinture); transition: background-color 500ms ease; }
+.rond .dehors::before { background: none; box-shadow: inset 0 0 0 2px var(--encre); }
+
+/* 5. Le devis : un mur en apprêt, et un premier carré peint au rouleau pour « Appeler ». */
+.devis { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 3rem clamp(2.5rem, 5vw, 5.5rem); padding: clamp(4.5rem, 8vw, 8rem) var(--marge) calc(clamp(4.5rem, 8vw, 8rem) + 4.5rem); }
+main > .devis { background: var(--appret); }
+.devis h2 { grid-column: 1 / -1; max-width: 14em; }
+.appel { position: sticky; top: 1.5rem; padding: 3.5rem clamp(1.5rem, 3vw, 3rem) 3.75rem; background: var(--peinture); color: var(--blanc); transition: background-color 500ms ease; clip-path: polygon(0 0.8rem, 20% 0.65rem, 20% 0.15rem, 40% 0.3rem, 40% 1.1rem, 60% 0.95rem, 60% 0.4rem, 80% 0.5rem, 80% 0, 100% 0.15rem, 100% calc(100% - 0.75rem), 80% calc(100% - 0.9rem), 80% calc(100% - 0.1rem), 60% 100%, 60% calc(100% - 0.6rem), 40% calc(100% - 0.45rem), 40% calc(100% - 1.1rem), 20% calc(100% - 1rem), 20% calc(100% - 0.3rem), 0 calc(100% - 0.4rem)); }
+.appel h3, .ecrire > h3 { font-size: 1.5em; }
+.appel .bouton { width: 100%; margin-block: 1.25rem 1.5rem; min-height: 4rem; font-size: 1.1875em; font-variant-numeric: tabular-nums; }
+.appel p + p { margin-top: 0.875rem; }
+.devis .appel :focus-visible { outline-color: var(--blanc); }
+.devis form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin-top: 1.75rem; }
+.champ label, .etats legend { display: block; margin-bottom: 0.375rem; font-weight: 700; line-height: 1.25; }
+.champ input, .champ select { width: 100%; height: 3.5rem; padding: 0 0.875rem; border: 2px solid var(--peinture); border-radius: 0; background: var(--blanc); color: var(--encre); font: inherit; font-weight: 500; transition: border-color 500ms ease; }
+.etats { grid-column: 1 / -1; min-width: 0; }
+/* Les choix ont leur propre bloc : Safari ne met jamais le titre d'un fieldset dans sa grille. */
+.cases { clear: both; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 0.75rem; }
+.etats label { position: relative; font-size: 1rem; line-height: 1.25; text-align: center; cursor: pointer; text-wrap: balance; }
+.etats input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.etats svg { display: block; width: 100%; margin-bottom: 0.5rem; border: 2px solid var(--peinture); background: var(--blanc); fill: none; stroke: #7b817a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: background-color 200ms ease, border-color 500ms ease; }
+.etats :checked + svg { background: var(--peinture); stroke: color-mix(in srgb, var(--blanc) 55%, var(--peinture)); }
+.etats :focus-visible + svg { outline: 3px solid var(--encre); outline-offset: 3px; }
+.etats label:has(:checked) { font-weight: 700; }
+.etats label:has(:checked)::after { content: ""; position: absolute; top: 0.75rem; right: 1rem; width: 0.75rem; height: 1.375rem; border: solid var(--blanc); border-width: 0 5px 5px 0; rotate: 45deg; }
+.teinte { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-content: start; }
+.teinte label { grid-column: 1 / -1; }
+.teinte i { background: var(--peinture); transition: background-color 500ms ease; }
+.teinte:has(option:nth-child(n + 7):checked) i { background: repeating-linear-gradient(135deg, #aeb3ac 0 3px, var(--blanc) 3px 10px); box-shadow: inset 0 0 0 2px var(--peinture); }
+.envoi { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.5rem; }
+.envoi span { flex: 1 1 16rem; }
+.envoi b { display: block; }
+.ecrire .bouton { border: 0; border-radius: 0; background: var(--peinture); color: var(--blanc); font-family: inherit; cursor: pointer; transition: background-color 500ms ease, transform 160ms var(--sortie); }
+/* La réponse après le clic, avec le mail que le peintre recevrait. */
+.lettre { margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 2.25rem); background: var(--blanc); }
+.lettre h3 { font-size: 1.5em; }
+.lettre h3:focus { outline: none; } /* le focus y va seulement pour que la réponse soit lue */
+.lettre h3 + p { margin-top: 0.75rem; }
+.lettre figure { margin-top: 1.5rem; }
+.lettre figcaption { margin-bottom: 0.5rem; font-weight: 700; }
+.objet, .corps { padding: 0.875rem 1.125rem; border: 2px solid var(--peinture); overflow-wrap: anywhere; }
+.objet { font-weight: 800; }
+.corps { border-top: 0; white-space: pre-line; }
+
+/* La page s'arrête à la plinthe, puis au sol. */
+.devis::after { inset: auto 0 0; height: 4.5rem; background: linear-gradient(#aeb3ac 0 2px, #fff 2px 16%, #c3c7c1 16% 19%, #f4f5f3 19% 30%, #c3c7c1 30% 32%, #fff 32%); }
+.pied { display: grid; grid-template-columns: auto minmax(0, 40em) auto; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; padding: 2.5rem var(--marge) 3rem; background: var(--encre); font-size: 1.0625rem; }
+.pied .nom { text-decoration: none; }
+.pied a { text-underline-offset: 0.2em; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ecrire .bouton:hover { background: color-mix(in srgb, var(--peinture) 86%, #000); }
+  .nuancier [aria-pressed="false"]:hover { flex-grow: 1.25; }
+  .etats label:hover svg { border-color: var(--encre); }
+}
+@media (prefers-reduced-motion: reduce) { .nuancier button { transition: none; } }
+
+@media (max-width: 75rem) {
+  .reponses dl div { grid-template-columns: minmax(0, 1fr); }
+  .devis { grid-template-columns: minmax(0, 1fr); }
+  .appel { position: static; }
+  .nuancier span { padding-inline: 0.625rem; font-size: 1rem; }
+  .rond .dehors { display: none; } /* pas la place hors du rond, et le texte dit déjà quoi faire plus loin */
+}
+@media (max-width: 64rem) {
+  .zone { grid-template-columns: minmax(0, 1fr); }
+  .rond { justify-self: center; width: min(100%, 38rem); }
+}
+@media (max-width: 52rem) {
+  h2 { font-size: clamp(2.5rem, 11.4vw, 5rem); }
+  .annonce { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 4rem var(--marge) 2rem; }
+
+  .coupe li, .sol { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+  .coupe h3, .sol h3 { font-size: clamp(1.75rem, 8vw, 2.75rem); }
+  .coupe .plafonds { padding-bottom: 3.5rem; }
+  .coupe .murs { padding-block: 3.5rem; }
+  .interrupteur { top: 2.25rem; left: auto; right: var(--marge); width: 3.5rem; height: 3.5rem; margin: 0; }
+  /* Une seule porte : le nom dans le panneau du haut, le texte dans celui du bas. */
+  .coupe .boiseries { gap: 0.875rem; padding-block: 1.25rem; }
+  .coupe .boiseries > * { padding: 1.5rem 1.375rem; }
+  .coupe .plinthes { padding-top: 3rem; }
+
+  /* La photo choisie en grand, puis les six vignettes, toujours à la même place. */
+  .grande { display: grid; margin-bottom: 0.25rem; }
+  .grande > div { grid-area: 1 / 1; display: flex; flex-direction: column; color: var(--blanc); }
+  .grande img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .grande span { background: var(--ton); padding: 0.75rem var(--marge) 0.875rem; font-size: 1.125rem; line-height: 1.3; }
+  .nuancier { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: auto; }
+  .nuancier img { flex: none; height: auto; aspect-ratio: 0.72; }
+  .nuancier span { padding: 0.375rem 0 0.4375rem; font-size: min(0.875rem, 3.5vw); text-align: center; }
+  .nuancier [aria-pressed="true"] { position: relative; }
+  .nuancier [aria-pressed="true"] small { display: none; }
+  .nuancier [aria-pressed="true"] b { font-weight: 800; }
+  /* La vignette choisie : un cadre épais de sa couleur, une coche, et son nom peint. */
+  .nuancier [aria-pressed="true"] img { border: 4px solid var(--peinture); border-bottom: 0; outline: 2px solid var(--blanc); outline-offset: -6px; }
+  .nuancier [aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; top: 36%; width: 0.75rem; height: 1.375rem; margin: -0.875rem 0 0 -0.375rem; border: solid var(--blanc); border-width: 0 4px 4px 0; rotate: 45deg; filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.7)); }
+
+  main > .exemples { padding-bottom: 3.5rem; }
+  .chantier { grid-template-columns: minmax(0, 1fr); }
+  .chantier figure { position: relative; height: auto; }
+  .chantier img { height: auto; aspect-ratio: 1; object-position: 50% 80%; }
+  .reponses { padding: 3.5rem var(--marge) 4rem; }
+  .reponses dl { margin-top: 2.25rem; }
+  .reponses dl div + div { margin-top: 1.625rem; }
+
+  .zone { padding-block: 4rem; }
+  .trajets h2 { margin-bottom: 1.5rem; }
+  .rond li { font-size: 0.875rem; }
+  .rond .centre { font-size: 1.125rem; }
+
+  .devis { gap: 2.25rem; padding-top: 4rem; }
+  .appel { margin-inline: calc(var(--marge) * -1); padding-inline: var(--marge); }
+  .devis form { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+  .envoi .bouton { flex: 1 1 100%; }
+  .pied { display: block; }
+  .pied p { margin-block: 0.75rem; }
+}
+/* Petit rond : moins de communes, pour qu'aucun nom ne se touche. */
+@media (max-width: 37rem) { .rond .large { display: none; } }
+@media (max-width: 23.25rem) { .rond { width: calc(100% + 1.75rem); margin-inline: -0.875rem; } }
+
+/* ---------- Démo : « Appeler » ouvre un message, sans composer le numéro inventé ---------- */
+:where(button[popovertarget="appel"]) { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: pointer; }
+.demo-appel { width: min(26rem, 100vw - 2.5rem); padding: 1.5rem; border: 0; background: var(--blanc); color: var(--peinture); }
+.demo-appel p { margin-bottom: 1.25rem; font-weight: 500; text-wrap: balance; }
+.demo-appel .bouton { width: 100%; background: var(--peinture); color: var(--blanc); }
+.demo-appel .bouton:focus-visible { outline-color: var(--peinture); }
+.demo-appel::backdrop { background: rgb(27 26 23 / 0.6); }
+@media (hover: hover) and (pointer: fine) { .demo-appel .bouton:hover { background: color-mix(in srgb, var(--peinture) 86%, #000); } }

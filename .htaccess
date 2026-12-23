@@ -1,0 +1,30 @@
+# Réglages du serveur OVH (Apache). GitHub Pages ignore ce fichier.
+RewriteEngine On
+
+# Le contrôle qui délivre le certificat https passe toujours.
+RewriteRule ^\.well-known/ - [L]
+
+# Une seule adresse pour simonvallee.fr : https, sans www. Une autre adresse reste telle quelle : elle n'a pas forcément de certificat.
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?simonvallee\.fr$ [NC]
+RewriteRule ^ https://simonvallee.fr%{REQUEST_URI} [R=301,L]
+
+# Les fichiers et dossiers cachés (.htaccess, .htenvois, .git…) et les dossiers sans page répondent « page introuvable ».
+RewriteRule (^|/)\. - [R=404,L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html !-f
+RewriteRule ^ - [R=404,L]
+
+# Anciennes adresses. Anglais : provisoire (302), jusqu'à la nouvelle version anglaise.
+RewriteRule ^(en|demos/restaurant/en|demos/coach)(/.*)?$ / [R=302,L]
+RewriteRule ^demos/plombier(/.*)?$ /demos/peintre/ [R=301,L]
+RewriteRule ^demos/restaurant/mentions-legales\.html$ /demos/restaurant/ [R=301,L]
+
+ErrorDocument 404 /404.html
+
+# Google : seule la vraie adresse, simonvallee.fr, peut être référencée. Toute autre adresse et les démos restent dehors.
+SetEnvIfNoCase Host "^simonvallee\.fr$" vraie_adresse
+SetEnvIf Request_URI "^/demos/" demo
+Header always set X-Robots-Tag "noindex" env=!vraie_adresse
+Header always set X-Robots-Tag "noindex" env=demo

@@ -1,0 +1,93 @@
+/* « Le vôtre » : le quatrième livre. Le visiteur écrit son nom, la page blanche devient un début de site.
+   La fiche est posée sur la page de gauche du livre ouvert, ou sous l'étagère quand la place manque.
+   L'activité choisie est notée sur .ecran (data-activite) : elle habille le dos du livre et la page. */
+
+@font-face { font-family: "Besley"; font-weight: 900; font-display: swap; src: url("polices/besley-titre.woff2") format("woff2"); }
+@font-face { font-family: "Commissioner"; font-weight: 100 900; font-display: swap; src: url("../demos/gite/polices/commissioner-evasee-latin.woff2") format("woff2"); }
+@font-face { font-family: "Red Hat Display"; font-weight: 300 900; font-display: swap; src: url("polices/red-hat-display-latin-wght-normal.woff2") format("woff2"); }
+
+[data-activite="gite"] { --v-fond: #dfe9b8; --v-texte: #1f3f2b; --v-police: 800 1em/0.94 "Commissioner", Arial, sans-serif; --v-cadre: 50% 30%; }
+[data-activite="restaurant"] { --v-fond: #6a1230; --v-texte: #ffe6d3; --v-police: 900 0.88em/0.98 "Besley", Georgia, serif; --v-cadre: 50% 42%; }
+[data-activite="artisan"] { --v-fond: #ffc931; --v-texte: #1d1a12; --v-police: 800 1.06em/0.88 "Titre", Arial, sans-serif; --v-cadre: 50% 62%; }
+[data-activite="commerce"] { --v-fond: #d8c9f3; --v-texte: #2c1a4b; --v-police: 800 0.96em/0.94 "Red Hat Display", Arial, sans-serif; --v-cadre: 50% 45%; }
+[data-activite="beaute"] { --v-fond: #d5e3dd; --v-texte: #17362e; --v-police: 400 1em/0.96 "Red Hat Display", Arial, sans-serif; --v-cadre: 50% 74%; }
+[data-activite="autre"] { --v-fond: #2743c9; --v-texte: #fff; --v-police: 800 1.06em/0.88 "Titre", Arial, sans-serif; }
+
+@media (scripting: none) { .votre { display: none; } }
+
+/* ---------- Le dos ---------- */
+/* Noir tant qu’il n’a pas de nom : le plus contrasté de l’étagère, sans ajouter de vermillon. */
+.votre { --fond: var(--v-fond, var(--noir)); --texte: var(--v-texte, #fff); }
+.votre .dos span { max-height: 92%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.2; }
+/* Un curseur attend le nom. À la fin du passage automatique, le livre se soulève et le curseur clignote deux fois. */
+.sans-nom .votre .dos span::after { content: ""; display: inline-block; inline-size: 0.13em; block-size: 0.95em; margin-block-start: 0.18em; vertical-align: middle; background: var(--vermillon); }
+/* Le bandeau des livres neufs, en librairie. Il part dès que le visiteur écrit son nom. */
+.sans-nom .votre .dos { padding-bottom: calc(var(--d) * 0.75); }
+.sans-nom .votre .dos::after { content: ""; position: absolute; inset: auto 0 7%; height: calc(var(--d) * 0.5); background: linear-gradient(90deg, rgb(255 255 255 / 0.18), transparent 30% 60%, rgb(0 0 0 / 0.24)), var(--vermillon); }
+.votre.invite { transform: translate(var(--x), -0.875rem); }
+.sans-nom .votre.invite .dos span::after { animation: curseur 0.8s steps(1) 2 300ms; }
+@keyframes curseur { 50% { opacity: 0; } }
+
+/* ---------- La page de droite : le début de site ---------- */
+.votre .couverture { background: #fff; }
+.votre .page { height: 100%; aspect-ratio: auto; }
+.site { position: absolute; inset: 0 0 0 var(--fiche, 0); container-type: size; background: var(--v-fond, #fff); color: var(--v-texte, var(--noir)); transition: background-color 250ms ease, color 250ms ease; }
+.toile { display: grid; grid-template: auto auto auto auto minmax(0, 1fr) / minmax(0, 1fr); justify-items: start; height: 100%; padding: 5cqi 6cqi 0; }
+.toile p { max-width: 100%; }
+.menu { display: flex; gap: 5cqi; min-height: 1.4em; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.enseigne { width: 100%; margin-top: 5cqh; font: var(--v-police, 800 1em/0.9 "Titre", Arial, sans-serif); letter-spacing: -0.03em; text-wrap: balance; }
+[data-activite="restaurant"] .enseigne { letter-spacing: -0.02em; }
+.sans-nom .enseigne { color: #6b7378; }
+.phrase { margin-top: 3cqh; font-size: clamp(0.875rem, 4.6cqi, 1.375rem); font-weight: 500; line-height: 1.25; }
+.appel { margin-top: 3.2cqh; padding: 0.55em 1em; border-radius: 0.375rem; background: var(--v-texte); color: var(--v-fond); font-size: clamp(0.8125rem, 4cqi, 1.125rem); font-weight: 700; line-height: 1.2; }
+.appel:empty { visibility: hidden; }
+.image { grid-row: 5; position: relative; align-self: stretch; justify-self: stretch; margin: 5cqh -6cqi 0; overflow: hidden; }
+.image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--v-cadre, 50%); }
+/* « Autre » n'a pas de photo : la première lettre du nom fait l'image. */
+.image img[hidden] { display: none; }
+.image span { position: absolute; right: 2cqi; top: 0; font: 800 96cqi/0.78 "Titre", Arial, sans-serif; color: rgb(255 255 255 / 0.2); }
+@container (max-width: 18rem) {
+  .menu { display: none; }
+  .enseigne { margin-top: 1cqh; }
+  .image { margin-top: 4cqh; }
+}
+
+/* ---------- La fiche ---------- */
+.fiche { display: none; grid-column: 1 / -1; gap: 0.5rem; max-width: 34rem; margin: 1.25rem var(--marge) 1.75rem; scroll-margin-bottom: 1rem; color: var(--noir); font-size: 1.0625rem; }
+.ecran:has(#voir-votre:checked) .fiche { display: grid; }
+.fiche > label, .fiche legend { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+#nom { width: 100%; min-height: 3rem; padding: 0.5rem 0.75rem; border: 2px solid var(--noir); border-radius: 0.375rem; background: #fff; color: var(--noir); font: 600 1.1875rem/1.2 "Bricolage", Arial, sans-serif; caret-color: var(--vermillon); }
+#nom:focus-visible { outline-offset: 1px; border-radius: 0.375rem; }
+.activites { display: grid; grid-template-columns: repeat(var(--colonnes, 3), minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+.activites legend { position: static; width: auto; height: auto; margin-bottom: 0.5rem; padding: 0; overflow: visible; clip-path: none; }
+.activites label { position: relative; display: flex; }
+.activites input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.activites span { flex: 1; display: grid; place-items: center; min-height: 2.75rem; border-radius: 0.375rem; background: #e3e7ea; font-weight: 600; font-size: 1rem; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--sortie); }
+.activites input:checked + span { background: var(--noir); color: #fff; }
+.activites input:active + span { transform: scale(0.97); }
+.activites input:focus-visible + span { outline: 3px solid var(--noir); outline-offset: 3px; }
+/* Le bouton a déjà sa place : rien ne bouge quand il arrive. */
+.fiche .bouton { min-height: 2.75rem; margin-top: 0.375rem; font-size: 1.125rem; visibility: hidden; opacity: 0; transform: translateY(0.375rem); transition: background-color 150ms ease, opacity 200ms ease, transform 250ms var(--sortie), visibility 0s 200ms; }
+.fiche.pret .bouton { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+.fiche.pret .bouton:active { transform: scale(0.97); }
+/* Un seul bouton vermillon à la fois : quand le début de site est prêt, celui du haut passe en noir. */
+.ecran:has(#voir-votre:checked):has(.pret) .action { --fond-bouton: var(--noir); --texte-bouton: #fff; --survol-bouton: #33393e; }
+.rien { font-size: 1rem; line-height: 1.3; color: var(--noir-doux); }
+@media (hover: hover) and (pointer: fine) { .activites label:hover input:not(:checked) + span { background: #d3d9dd; } }
+
+/* Sur ordinateur, la fiche est la page de gauche du livre ouvert. */
+@media (min-width: 75rem) and (min-height: 35rem) and (min-aspect-ratio: 1/1) {
+  .ecran { --fiche: 42%; }
+  .site::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 1.25rem; background: linear-gradient(90deg, rgb(21 24 27 / 0.2), transparent); }
+  .fiche {
+    --colonnes: 2;
+    grid-area: 1 / 2; z-index: 3; align-self: end; align-content: center; max-width: none; width: calc(var(--l) * 0.42); height: var(--h); padding: 1rem clamp(1rem, 1.6vw, 2rem);
+    margin: 0 0 calc(var(--dessus) * -0.45) calc(var(--places) * var(--pas));
+    animation: poser 220ms ease calc(var(--duree) * 0.5) backwards;
+  }
+}
+@keyframes poser { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fiche .bouton, .fiche.pret .bouton:active, .activites input:active + span { transform: none; }
+}

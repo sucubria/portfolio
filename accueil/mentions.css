@@ -1,0 +1,39 @@
+/* Mentions légales, dans le style de la page d'accueil. Les polices et les couleurs communes viennent de commun.css. */
+@font-face { font-family: "Titre"; font-weight: 800; font-display: swap; src: url("polices/bricolage-titre.woff2") format("woff2"); }
+:root { --u: #2b5a47; --jaune: #f7bd3d; background: var(--u); }
+
+.haut { padding: 0 var(--marge) clamp(2.5rem, 5vw, 5rem); background: var(--u); color: #fff; }
+.entete { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.25rem; }
+.entete a:last-child { padding-block: 0.7rem; font-weight: 600; text-underline-offset: 0.28em; }
+h1 { margin: clamp(1.5rem, 4vw, 4rem) 0 0 -0.03em; font: 800 clamp(3rem, 8.5vw, 8.5rem)/0.9 "Titre", Arial, sans-serif; letter-spacing: -0.03em; }
+.haut p { max-width: 34em; margin-top: 1.25rem; font-size: 1.1667em; text-wrap: pretty; }
+.haut ::selection { background: #fff; color: var(--u); }
+
+main { font-size: clamp(1.125rem, 1.25vw, 1.375rem); }
+section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.25rem clamp(2rem, 5vw, 6rem); padding: clamp(2.75rem, 5vw, 5rem) var(--marge); }
+section:nth-of-type(even) { background: #fff; }
+h2 { font-size: clamp(1.625rem, 2.6vw, 2.75rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+h3 { margin: 2.25rem 0 0; font-size: 1.1667em; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+section > div { max-width: 44rem; }
+section > div > :first-child { margin-top: 0; }
+section p, section ul { margin: 0.625rem 0 0; line-height: 1.5; text-wrap: pretty; }
+section ul { padding-left: 1.1em; }
+section li + li { margin-top: 0.3em; }
+section a { text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+dl { margin: 0; }
+p + dl { margin-top: 1.5rem; }
+dl div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0.125rem 1.5rem; padding-block: 0.75rem; border-bottom: 1px solid rgb(21 24 27 / 0.2); line-height: 1.4; }
+dl div:first-child { padding-top: 0; }
+dt { color: var(--noir-doux); }
+dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* À remplir ou à confirmer avant la mise en ligne : plus aucune de ces étiquettes ne doit rester. */
+.manque { display: inline-block; padding: 0.1em 0.5em 0.15em; border-radius: 0.25rem; background: var(--jaune); color: var(--noir); font-weight: 700; }
+
+.pied { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.75rem var(--marge); background: color-mix(in srgb, var(--u) 38%, #000); color: var(--mur); }
+.haut :focus-visible, .pied :focus-visible { outline-color: #fff; }
+
+@media (max-width: 52rem) {
+  section { grid-template-columns: minmax(0, 1fr); }
+  .nom span { display: none; }
+}
+@media (max-width: 32rem) { dl div { grid-template-columns: minmax(0, 1fr); } }

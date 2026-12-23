@@ -3,427 +3,419 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simon Vallée — Création de sites web à Saint-Nazaire</title>
-  <meta name="description" content="Développeur web indépendant : sites vitrines, sites de restaurant et pages pour indépendants. Rapides, adaptés au mobile, en français, anglais ou bilingues.">
+  <title>Simon Vallée, création de sites internet à Saint-Nazaire</title>
+  <meta name="description" content="Un site d’une page pour votre entreprise, en ligne en 3 semaines. 390 €, textes compris, domaine et hébergement inclus 1 an. Partout en France.">
   <link rel="canonical" href="https://simonvallee.fr/">
-  <link rel="alternate" hreflang="fr" href="https://simonvallee.fr/">
-  <link rel="alternate" hreflang="en" href="https://simonvallee.fr/en/">
-  <link rel="alternate" hreflang="x-default" href="https://simonvallee.fr/">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f4ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e161f" media="(prefers-color-scheme: dark)">
-
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Simon Vallée — Création de sites web">
-  <meta property="og:title" content="Simon Vallée — Création de sites web à Saint-Nazaire">
-  <meta property="og:description" content="Sites vitrines, sites de restaurant et pages pour indépendants : rapides, adaptés au mobile, en français, anglais ou bilingues.">
+  <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://simonvallee.fr/">
-  <meta property="og:image" content="https://simonvallee.fr/assets/img/og-image.png">
+  <meta property="og:title" content="Vous avez le métier, je fais le site.">
+  <meta property="og:description" content="Un site d’une page pour votre entreprise, en ligne en 3 semaines. Par Simon Vallée, à Saint-Nazaire.">
+  <meta property="og:image" content="https://simonvallee.fr/partage.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:image:alt" content="Vous avez le métier, je fais le site. À côté, la démo d’un site de peintre.">
   <meta name="twitter:card" content="summary_large_image">
-
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/portfolio.css">
-  <script>document.documentElement.classList.add("js");</script>
-  <script src="assets/js/main.js" defer></script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Simon Vallée — Création de sites web",
-    "description": "Création de sites web pour artisans, restaurants et indépendants, en français, anglais ou bilingues.",
-    "url": "https://simonvallee.fr/",
-    "image": "https://simonvallee.fr/assets/img/og-image.png",
-    "email": "contact@simonvallee.fr",
-    "founder": { "@type": "Person", "name": "Simon Vallée", "jobTitle": "Développeur web indépendant" },
-    "address": { "@type": "PostalAddress", "addressLocality": "Saint-Nazaire", "postalCode": "44600", "addressCountry": "FR" },
-    "knowsLanguage": ["fr", "en"],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Offres",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Site vitrine" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Site restaurant" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Page pour indépendant" } }
-      ]
-    }
-  }
-  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#2b5a47">
+  <!-- Le fond de chaque univers. Ici et pas dans univers.css : l’écran a la bonne couleur avant même l’arrivée des autres fichiers. -->
+  <style>
+    :root { --sapin: #2b5a47; --olive: #545420; --brique: #823b27; --figue: #5f3350; --canard: #1d5764; --ardoise: #465058; --peinture: var(--sapin); --u: var(--peinture); background: var(--u); }
+    [data-peinture="olive"], :root:not([data-univers]):has(#mur-olive:checked) { --peinture: var(--olive); }
+    [data-peinture="brique"], :root:not([data-univers]):has(#mur-brique:checked) { --peinture: var(--brique); }
+    [data-peinture="figue"], :root:not([data-univers]):has(#mur-figue:checked) { --peinture: var(--figue); }
+    [data-peinture="canard"], :root:not([data-univers]):has(#mur-canard:checked) { --peinture: var(--canard); }
+    [data-peinture="ardoise"], :root:not([data-univers]):has(#mur-ardoise:checked) { --peinture: var(--ardoise); }
+    [data-univers="restaurant"], :root:not([data-univers]):has(#voir-restaurant:checked) { --u: #f6c63f; }
+    [data-univers="gite"], :root:not([data-univers]):has(#voir-gite:checked) { --u: #b7cfe0; }
+    [data-univers="votre"] { --u: var(--v-fond, #f1f3f4); }
+  </style>
+  <!-- Peintre au départ. Liens directs : /#gite, #restaurant, #votre, ou une couleur du peintre comme #brique.
+       Après un retour ou une actualisation : le livre gardé par univers.js, et la dernière couleur du peintre, même choisie dans sa démo. -->
+  <script>{
+    const racine = document.documentElement, lien = location.hash.slice(1), garde = history.state ?? {}, TEINTES = ['sapin', 'olive', 'brique', 'figue', 'canard', 'ardoise'];
+    let teinte; try { teinte = sessionStorage.getItem('peinture'); } catch { /* stockage refusé : la page marche sans */ }
+    racine.classList.toggle('retour', Boolean(garde.univers || teinte)); // déjà venu dans cet onglet : rien ne bouge à l'arrivée
+    racine.dataset.univers = garde.univers ?? (['restaurant', 'gite', 'votre'].includes(lien) ? lien : 'peintre');
+    racine.dataset.peinture = [garde.univers ? null : lien, teinte, garde.peinture].find((t) => TEINTES.includes(t)) ?? 'sapin';
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(racine).getPropertyValue('--u').trim();
+  }</script>
+  <link rel="preload" href="accueil/polices/bricolage-titre.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="accueil/commun.css">
+  <link rel="stylesheet" href="accueil/a.css">
+  <link rel="stylesheet" href="accueil/votre.css">
+  <link rel="stylesheet" href="accueil/suite.css">
+  <link rel="stylesheet" href="accueil/univers.css">
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-      <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 4h18l-1.5 6h-15z"/><path d="M9 20v-5h6v5"/></symbol>
-      <symbol id="i-utensils" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.2-3 3.8-3 7v3h3"/></symbol>
-      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
-      <symbol id="i-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-      <symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="m5 8.5 7 1.5 7-1.5M12 10v5m0 0-3 6m3-6 3 6"/></symbol>
-      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
-      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
-      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    </defs>
-  </svg>
-
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
-
-  <header class="site-header">
-    <div class="wrap site-header__inner">
-      <a class="brand" href="./" aria-label="Simon Vallée, accueil">
-        <span class="brand__mark" aria-hidden="true">SV</span>
-        <span>Simon Vallée<span class="brand__tagline">Création de sites web</span></span>
-      </a>
-      <nav class="nav" id="menu" aria-label="Navigation principale">
-        <ul class="nav__list">
-          <li><a href="#offres">Offres</a></li>
-          <li><a href="#demos">Démos</a></li>
-          <li><a href="#methode">Méthode</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Langue du site">
-        <span aria-current="true">FR</span>
-        <a href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
+  <main>
+  <div class="ecran" id="haut">
+    <header class="entete">
+      <a class="nom" href="#haut">Simon Vallée<span>, création de sites</span></a>
+      <nav aria-label="Menu"><a href="#exemples">Exemples</a><a href="#prix">Prix</a></nav>
+    </header>
+    <div class="etal">
+      <div class="bloc">
+        <h1>Vous avez <br>le métier, <br>je fais <br>le site.</h1>
+        <p class="quoi">Un site d’une page pour votre entreprise, en ligne en 3&nbsp;semaines.</p>
+        <div class="action">
+          <figure class="photo">
+            <svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="29" r="18"/><path d="M10 80c0-19 15-28 38-28s38 9 38 28z"/></svg>
+            <span>Photo à&nbsp;venir</span>
+            <figcaption>Simon</figcaption>
+          </figure>
+          <p class="prix">390&nbsp;€, domaine et <br>hébergement inclus 1&nbsp;an</p>
+          <a class="bouton" href="#ecrire">Écrire à Simon</a>
+        </div>
       </div>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>
-        <svg aria-hidden="true"><use href="#i-menu"/></svg>
-        <span class="visually-hidden">Menu</span>
-      </button>
-    </div>
-  </header>
 
-  <main id="contenu">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__grid">
-        <div>
-          <p class="eyebrow">Développeur web indépendant</p>
-          <h1 id="hero-title">Un site web clair, rapide et <em>à votre image</em>.</h1>
-          <p class="hero__lead">Je crée des sites pour les artisans, les restaurants et les indépendants&nbsp;: pensés pour le mobile, bien référencés sur Google, en français, en anglais ou bilingues.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="mailto:contact@simonvallee.fr?subject=Projet%20de%20site%20web">
-              <svg aria-hidden="true"><use href="#i-mail"/></svg>
-              Parlons de votre projet
+      <p class="indice">Un site pour chaque métier. Touchez un livre.</p>
+      <fieldset class="scene" id="exemples">
+        <legend>Choisir un exemple de site</legend>
+        <div class="livre peintre">
+          <input type="radio" name="exemple" id="voir-peintre" autocomplete="off" checked>
+          <div class="volume">
+            <label class="dos" for="voir-peintre"><span>Peintre</span></label>
+            <a class="couverture" href="demos/peintre/" tabindex="-1" aria-hidden="true">
+              <span class="page">
+                <!-- Le mur prend la couleur choisie ; l’image, par-dessus, montre tout le reste sur fond transparent. -->
+                <span class="peinture"></span>
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="accueil/img/univers/peintre-objets-telephone.webp" width="780" height="1220">
+                  <source media="(min-aspect-ratio: 39/20)" srcset="accueil/img/univers/peintre-objets-large-1120.webp 1120w, accueil/img/univers/peintre-objets-large-1680.webp 1680w" sizes="(max-width: 60rem) 78vw, 52vw" width="1680" height="1200">
+                  <img src="accueil/img/univers/peintre-objets-haute-1120.webp" srcset="accueil/img/univers/peintre-objets-haute-1120.webp 1120w, accueil/img/univers/peintre-objets-haute-1680.webp 1680w" sizes="(max-width: 60rem) 78vw, 52vw" width="1680" height="1400" alt="" fetchpriority="high">
+                </picture>
+              </span>
             </a>
-            <a class="btn btn--ghost" href="#demos">Voir les démos</a>
           </div>
-          <ul class="checks">
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Devis gratuit</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sans abonnement imposé</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vous restez propriétaire</li>
-          </ul>
         </div>
-
-        <div class="mockup" aria-hidden="true">
-          <div class="browser">
-            <div class="browser__bar"><i></i><i></i><i></i><span class="browser__url"></span></div>
-            <div class="browser__body">
-              <div class="sk-hero">
-                <span class="sk-line"></span>
-                <span class="sk-line" style="width:85%"></span>
-                <span class="sk-line" style="width:55%"></span>
-                <span class="sk-btn"></span>
-              </div>
-              <div class="sk-cards">
-                <div class="sk-card"><i></i><span class="sk-line"></span><span class="sk-line" style="width:70%"></span></div>
-                <div class="sk-card"><i></i><span class="sk-line"></span><span class="sk-line" style="width:60%"></span></div>
-                <div class="sk-card"><i></i><span class="sk-line"></span><span class="sk-line" style="width:75%"></span></div>
-              </div>
-              <span class="sk-line" style="width:90%"></span>
-              <span class="sk-line" style="width:65%"></span>
+        <div class="livre restaurant">
+          <input type="radio" name="exemple" id="voir-restaurant" autocomplete="off">
+          <div class="volume">
+            <label class="dos" for="voir-restaurant"><span>Restaurant</span></label>
+            <a class="couverture" href="demos/restaurant/" tabindex="-1" aria-hidden="true">
+              <span class="page">
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="accueil/img/restaurant-livre-telephone.webp" width="780" height="1220">
+                  <source media="(min-aspect-ratio: 39/20)" srcset="accueil/img/univers/restaurant-large-1120.webp 1120w, accueil/img/univers/restaurant-large-1680.webp 1680w" sizes="(max-width: 60rem) 78vw, 52vw" width="1680" height="1200">
+                  <img src="accueil/img/univers/restaurant-haute-1120.webp" srcset="accueil/img/univers/restaurant-haute-1120.webp 1120w, accueil/img/univers/restaurant-haute-1680.webp 1680w" sizes="(max-width: 60rem) 78vw, 52vw" width="1680" height="1400" alt="" fetchpriority="low">
+                </picture>
+                <picture class="assiette">
+                  <source media="(max-width: 40rem)" srcset="accueil/img/restaurant-assiette-telephone.webp" width="340" height="340">
+                  <img src="accueil/img/univers/restaurant-assiette.webp" width="760" height="760" alt="" fetchpriority="low">
+                </picture>
+              </span>
+            </a>
+            <div class="voisines" aria-hidden="true">
+              <img src="demos/restaurant/img/tomates-420.webp" width="420" height="420" alt="" fetchpriority="low" style="--x: 3%; --y: 29.6%; --r: 12deg">
+              <img src="demos/restaurant/img/poisson-420.webp" width="420" height="420" alt="" fetchpriority="low" style="--x: 4.5%; --y: 55.5%; --r: 205deg">
             </div>
           </div>
-          <span class="float-badge float-badge--1"><svg><use href="#i-bolt"/></svg>Chargement rapide</span>
-          <span class="float-badge float-badge--3"><svg><use href="#i-globe"/></svg>FR · EN</span>
-          <span class="float-badge float-badge--2"><svg><use href="#i-mobile"/></svg>Pensé pour le mobile</span>
+        </div>
+        <div class="livre gite">
+          <input type="radio" name="exemple" id="voir-gite" autocomplete="off">
+          <div class="volume">
+            <label class="dos" for="voir-gite"><span>Gîte</span></label>
+            <a class="couverture" href="demos/gite/" tabindex="-1" aria-hidden="true">
+              <span class="page">
+                <picture>
+                  <source media="(max-width: 40rem)" srcset="accueil/img/gite-livre-telephone.webp" width="780" height="1220">
+                  <source media="(min-aspect-ratio: 39/20)" srcset="accueil/img/univers/gite-large-1120.webp 1120w, accueil/img/univers/gite-large-1680.webp 1680w" sizes="(max-width: 60rem) 78vw, 52vw" width="1680" height="1200">
+                  <img src="accueil/img/univers/gite-haute-1120.webp" srcset="accueil/img/univers/gite-haute-1120.webp 1120w, accueil/img/univers/gite-haute-1680.webp 1680w" sizes="(max-width: 60rem) 78vw, 52vw" width="1680" height="1400" alt="" fetchpriority="low">
+                </picture>
+                <span class="fenetre"><span class="volet"></span><span class="volet"></span></span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="livre votre">
+          <input type="radio" name="exemple" id="voir-votre" autocomplete="off">
+          <div class="volume">
+            <label class="dos" for="voir-votre"><span>Essayez le vôtre</span></label>
+            <div class="couverture">
+              <div class="page">
+                <div class="site" role="img" aria-label="Aperçu de votre début de site">
+                  <div class="toile">
+                    <p class="menu"></p>
+                    <p class="enseigne"></p>
+                    <p class="phrase"></p>
+                    <p class="appel"></p>
+                    <div class="image"><img alt="" hidden><span></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Les couleurs de la démo du peintre. Hors du livre : un bouton coché dans un livre le tiendrait ouvert. -->
+        <fieldset class="teintes">
+          <legend>Touchez une couleur<span class="large">, on repeint le mur</span>.</legend>
+          <div>
+            <label style="--ton: var(--sapin)"><input type="radio" name="teinte" id="mur-sapin" value="sapin" aria-label="Sapin" autocomplete="off" checked><i></i><span>Sapin</span></label>
+            <label style="--ton: var(--olive)"><input type="radio" name="teinte" id="mur-olive" value="olive" aria-label="Olive" autocomplete="off"><i></i><span>Olive</span></label>
+            <label style="--ton: var(--brique)"><input type="radio" name="teinte" id="mur-brique" value="brique" aria-label="Brique" autocomplete="off"><i></i><span>Brique</span></label>
+            <label style="--ton: var(--figue)"><input type="radio" name="teinte" id="mur-figue" value="figue" aria-label="Figue" autocomplete="off"><i></i><span>Figue</span></label>
+            <label style="--ton: var(--canard)"><input type="radio" name="teinte" id="mur-canard" value="canard" aria-label="Canard" autocomplete="off"><i></i><span>Canard</span></label>
+            <label style="--ton: var(--ardoise)"><input type="radio" name="teinte" id="mur-ardoise" value="ardoise" aria-label="Ardoise" autocomplete="off"><i></i><span>Ardoise</span></label>
+          </div>
+        </fieldset>
+      </fieldset>
+      <script>{
+        const { univers, peinture } = document.documentElement.dataset;
+        document.getElementById(`voir-${univers}`).checked = document.getElementById(`mur-${peinture}`).checked = true;
+        document.documentElement.classList.add('posee'); // les livres se montrent une fois le bon ouvert
+      }</script>
+      <div class="planche">
+        <div class="etiquettes">
+          <p class="pour-gite">Démo&nbsp;: gîte inventé <a href="demos/gite/">Ouvrir la démo<span class="cache"> du gîte</span></a></p>
+          <p class="pour-restaurant">Démo&nbsp;: restaurant inventé <a href="demos/restaurant/">Ouvrir la démo<span class="cache"> du restaurant</span></a></p>
+          <p class="pour-peintre"><span>Démo&nbsp;: peintre inventé <small>Repeindre votre propre photo&nbsp;: option à 60&nbsp;€</small></span> <a href="demos/peintre/">Ouvrir la démo<span class="cache"> du peintre</span></a></p>
+          <p class="pour-votre">Aperçu&nbsp;: photo et textes d’exemple</p>
         </div>
       </div>
-    </section>
+      <form class="fiche">
+        <label for="nom">Le nom de votre entreprise</label>
+        <input type="text" id="nom" maxlength="60" autocomplete="off" spellcheck="false" enterkeyhint="done">
+        <fieldset class="activites">
+          <legend>Votre activité</legend>
+          <label><input type="radio" name="activite" value="gite" autocomplete="off"><span>Gîte</span></label>
+          <label><input type="radio" name="activite" value="restaurant" autocomplete="off"><span>Restaurant</span></label>
+          <label><input type="radio" name="activite" value="artisan" autocomplete="off"><span>Artisan</span></label>
+          <label><input type="radio" name="activite" value="commerce" autocomplete="off"><span>Commerce</span></label>
+          <label><input type="radio" name="activite" value="beaute" autocomplete="off"><span>Beauté</span></label>
+          <label><input type="radio" name="activite" value="autre" autocomplete="off"><span>Autre</span></label>
+        </fieldset>
+        <p class="laquelle" hidden><label for="laquelle">Laquelle&nbsp;?</label> <input type="text" id="laquelle" maxlength="60" autocomplete="off" enterkeyhint="done"></p>
+        <fieldset class="couleurs">
+          <legend>Votre couleur</legend>
+          <label title="Brique"><input type="radio" name="couleur" value="#a63d2a" aria-label="Brique" autocomplete="off"><i style="--ton: #a63d2a"></i></label>
+          <label title="Safran"><input type="radio" name="couleur" value="#f0a830" aria-label="Safran" autocomplete="off"><i style="--ton: #f0a830"></i></label>
+          <label title="Sauge"><input type="radio" name="couleur" value="#bccdb2" aria-label="Sauge" autocomplete="off"><i style="--ton: #bccdb2"></i></label>
+          <label title="Lagon"><input type="radio" name="couleur" value="#0e6470" aria-label="Lagon" autocomplete="off"><i style="--ton: #0e6470"></i></label>
+          <label title="Nuit"><input type="radio" name="couleur" value="#22335f" aria-label="Nuit" autocomplete="off"><i style="--ton: #22335f"></i></label>
+          <label title="Prune"><input type="radio" name="couleur" value="#5e2a50" aria-label="Prune" autocomplete="off"><i style="--ton: #5e2a50"></i></label>
+          <label class="perso"><input type="color" value="#2b5a47" aria-label="Une autre couleur" autocomplete="off"><i>Autre</i></label>
+        </fieldset>
+        <a class="bouton" href="#ecrire">Écrire avec ces infos</a>
+        <p class="rien">Rien ne quitte votre appareil ici.</p>
+        <p class="cache" role="status"></p>
+      </form>
+      <p class="mention"><span class="large">Textes compris, et le site est à vous. Après la première année, environ 47&nbsp;€ par&nbsp;an, payés directement à OVH, l’hébergeur, pas à moi.</span><span class="etroit">Textes compris. Ensuite, environ 47&nbsp;€ par&nbsp;an à OVH, l’hébergeur.</span> <span class="uni">Tarif des 3&nbsp;premiers clients.</span><!-- Téléphone, livre du peintre ouvert : l’étagère est trop étroite pour cette précision. --><span class="en-plus"><br>Peintre&nbsp;: repeindre votre propre photo, option à 60&nbsp;€.</span></p>
+    </div>
+  </div>
 
-    <div class="strip">
-      <ul class="wrap strip__list">
-        <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Basé à Saint-Nazaire (44)</li>
-        <li><svg aria-hidden="true"><use href="#i-globe"/></svg>Sites en français, anglais ou bilingues</li>
-        <li><svg aria-hidden="true"><use href="#i-access"/></svg>Accessibles et adaptés au mobile</li>
-      </ul>
+  <section class="tarif" id="prix">
+    <div class="chapeau">
+      <div>
+        <h2>Ce que vous avez pour 390&nbsp;€</h2>
+        <p class="lancement">C’est le tarif des 3&nbsp;premiers clients. Ensuite, la même page coûtera 490&nbsp;€.</p>
+      </div>
+      <div class="base">
+        <h3>À 390&nbsp;€, je pars d’une base</h3>
+        <p>C’est une page que j’ai déjà créée, comme les trois exemples. Je l’adapte à votre activité, avec vos photos, vos couleurs et vos textes. <strong>Une idée originale, créée de zéro pour vous, est sur devis.</strong></p>
+      </div>
     </div>
 
-    <section class="section" id="offres" aria-labelledby="offres-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Offres</p>
-          <h2 id="offres-title">Trois offres simples, adaptées à votre activité</h2>
-          <p>Chaque site est livré clé en main&nbsp;: design sur mesure, adaptation au mobile, référencement local de base, mentions légales et formulaire de contact. Sites en français, anglais ou bilingues.</p>
-        </div>
+    <!-- .large : pas sur téléphone, car déjà dit ailleurs. .etroit : sur téléphone seulement. -->
+    <div class="plan">
+      <!-- --y : la hauteur de la partie dont on parle, dans l’image de la page. -->
+      <ul class="legendes">
+        <li style="--y: 0"><strong>Votre&nbsp;adresse en&nbsp;.fr</strong> Avec l’hébergement, inclus 1&nbsp;an.</li>
+        <li style="--y: 10.5"><strong>Une page, 6&nbsp;parties au plus</strong> Adaptée à votre activité.</li>
+        <li style="--y: 22"><strong>Vos textes</strong> Écrits à partir de vos réponses à un questionnaire.</li>
+        <li style="--y: 43"><strong>La version téléphone</strong> La même page, faite pour un petit écran.</li>
+        <li class="large" style="--y: 83.5"><strong>Un formulaire testé</strong> Vos clients vous écrivent depuis la page.</li>
+        <li class="large" style="--y: 97"><strong>Vos mentions légales</strong> Je les prépare, vous les validez.</li>
+      </ul>
+      <figure class="exemple">
+        <a href="demos/gite/">
+          <img class="longue" src="accueil/img/gite-page-800.webp" srcset="accueil/img/gite-page-400.webp 400w, accueil/img/gite-page-800.webp 800w" sizes="(max-width: 40rem) 26vw, (max-width: 70rem) 24vw, 23rem" width="800" height="3556" loading="lazy" alt="La page entière de la démo du gîte : l’accueil, la maison, les chambres, les environs, les tarifs et la demande de dates.">
+          <img class="petite" src="accueil/img/gite-page-telephone.webp" width="720" height="1477" loading="lazy" alt="La démo du gîte sur un téléphone.">
+        </a>
+        <figcaption>Démo&nbsp;: gîte inventé</figcaption>
+      </figure>
 
-        <div class="cards">
-          <article class="card">
-            <div class="card__icon" aria-hidden="true"><svg><use href="#i-store"/></svg></div>
-            <h3>Site vitrine</h3>
-            <p class="card__for">Artisans, commerçants, TPE</p>
-            <p>Présentez vos services, votre zone d’intervention et vos avis clients, et laissez vos clients vous appeler en un geste depuis leur téléphone.</p>
-            <ul class="card__list">
-              <li>Jusqu’à 5 pages</li>
-              <li>Bouton d’appel et demande de devis</li>
-              <li>Référencement local (Google, fiche d’établissement)</li>
-              <li>Mentions légales et RGPD</li>
-            </ul>
-            <div class="card__foot">
-              <span class="lang-note"><svg aria-hidden="true"><use href="#i-globe"/></svg>Sites en français, anglais ou bilingues</span>
-              <a class="link-arrow" href="demos/plombier/">Exemple&nbsp;: artisan plombier</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__icon" aria-hidden="true"><svg><use href="#i-utensils"/></svg></div>
-            <h3>Site restaurant</h3>
-            <p class="card__for">Restaurants, bars, cafés, crêperies</p>
-            <p>Votre carte, vos horaires, une galerie qui donne faim et la réservation en ligne. Idéal en version bilingue pour accueillir une clientèle touristique ou internationale.</p>
-            <ul class="card__list">
-              <li>Carte et menus faciles à mettre à jour</li>
-              <li>Horaires, accès et plan</li>
-              <li>Galerie photos</li>
-              <li>Formulaire de réservation</li>
-            </ul>
-            <div class="card__foot">
-              <span class="lang-note"><svg aria-hidden="true"><use href="#i-globe"/></svg>Sites en français, anglais ou bilingues</span>
-              <a class="link-arrow" href="demos/restaurant/">Exemple&nbsp;: bistrot bilingue</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__icon" aria-hidden="true"><svg><use href="#i-user"/></svg></div>
-            <h3>Page pour indépendant</h3>
-            <p class="card__for">Coachs, consultants, thérapeutes, freelances</p>
-            <p>Une page unique et soignée qui présente votre approche, vos offres et vos témoignages, avec une prise de rendez-vous simple.</p>
-            <ul class="card__list">
-              <li>Page unique, rapide à parcourir</li>
-              <li>Offres et tarifs clairs</li>
-              <li>Témoignages clients</li>
-              <li>Prise de rendez-vous</li>
-            </ul>
-            <div class="card__foot">
-              <span class="lang-note"><svg aria-hidden="true"><use href="#i-globe"/></svg>Sites en français, anglais ou bilingues</span>
-              <a class="link-arrow" href="demos/coach/">Exemple&nbsp;: coach anglophone</a>
-            </div>
-          </article>
-        </div>
-
-        <ul class="included" aria-label="Inclus dans chaque offre">
-          <li>Inclus partout&nbsp;:</li>
-          <li>Design sur mesure</li>
-          <li>Adapté au mobile</li>
-          <li>Accessibilité</li>
-          <li>Référencement de base</li>
-          <li>Hébergement sans frais possible</li>
-          <li>Prise en main</li>
+      <div class="conditions">
+        <h3>Compris aussi</h3>
+        <ul>
+          <li>2&nbsp;séries de retouches, à partir de vos listes</li>
+          <li>Le titre et la description que Google affiche</li>
+          <li class="etroit">Un formulaire testé et vos mentions légales</li>
+          <li class="large">La mise en ligne</li>
+          <li>Tous les fichiers du site et un guide d’une page</li>
+          <li>Pendant 15&nbsp;jours, je corrige mes erreurs gratuitement</li>
         </ul>
+        <h3>Pas compris</h3>
+        <p><strong>Les photos, le logo, la réservation et le paiement en ligne.</strong> Vous m’envoyez vos photos. Pour réserver, vos clients vous écrivent, ou passent par l’outil que vous utilisez déjà.</p>
+        <h3>Le site est à vous</h3>
+        <p>L’adresse en .fr est à votre nom et vous recevez tous les fichiers. <strong>La première année d’adresse et d’hébergement est comprise dans le prix.</strong> Ensuite, vous payez environ 47&nbsp;€ par&nbsp;an directement à OVH, l’hébergeur, pas à moi. Rien d’autre n’est obligatoire.</p>
       </div>
-    </section>
 
-    <section class="section section--alt" id="demos" aria-labelledby="demos-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Démos</p>
-          <h2 id="demos-title">Trois sites, trois métiers, trois langues</h2>
-          <p>Ces sites de démonstration montrent ce que je peux réaliser pour vous. Les entreprises, les noms et les coordonnées sont fictifs.</p>
-        </div>
-
-        <div class="cards">
-          <article class="demo-card">
-            <span class="lang-tag"><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="visually-hidden">Langue du site :</span> Français</span>
-            <div class="preview preview--plumber" aria-hidden="true">
-              <p class="preview__name">Kerflux</p>
-              <span class="preview__line"></span>
-              <span class="preview__btn"></span>
-            </div>
-            <div class="demo-card__body">
-              <h3><a href="demos/plombier/">Kerflux Plomberie</a></h3>
-              <p>Un artisan plombier&nbsp;: un site qui rassure et fait sonner le téléphone.</p>
-              <ul class="tags" aria-label="Contenu">
-                <li>Services</li><li>Zone d’intervention</li><li>Avis clients</li><li>Bouton d’appel</li>
-              </ul>
-              <span class="link-arrow" aria-hidden="true">Voir la démo</span>
-            </div>
-          </article>
-
-          <article class="demo-card">
-            <span class="lang-tag"><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="visually-hidden">Langues du site :</span> Bilingue FR · EN</span>
-            <div class="preview preview--restaurant" aria-hidden="true">
-              <p class="preview__name">Salicorne</p>
-              <span class="preview__line"></span>
-              <span class="preview__btn"></span>
-            </div>
-            <div class="demo-card__body">
-              <h3><a href="demos/restaurant/">Salicorne — bistrot marin</a></h3>
-              <p>Un restaurant face au port, en français et en anglais pour la clientèle touristique.</p>
-              <ul class="tags" aria-label="Contenu">
-                <li>Menu</li><li>Horaires</li><li>Galerie photos</li><li>Réservation</li>
-              </ul>
-              <span class="link-arrow" aria-hidden="true">Voir la démo</span>
-            </div>
-          </article>
-
-          <article class="demo-card">
-            <span class="lang-tag"><svg aria-hidden="true"><use href="#i-globe"/></svg><span class="visually-hidden">Langue du site :</span> English</span>
-            <div class="preview preview--coach" aria-hidden="true">
-              <p class="preview__name">Tidewise</p>
-              <span class="preview__line"></span>
-              <span class="preview__btn"></span>
-            </div>
-            <div class="demo-card__body">
-              <h3><a href="demos/coach/">Tidewise Coaching</a></h3>
-              <p>Une coach indépendante qui accompagne une clientèle internationale, en anglais.</p>
-              <ul class="tags" aria-label="Contenu">
-                <li>Présentation</li><li>Offres</li><li>Témoignages</li><li>Rendez-vous</li>
-              </ul>
-              <span class="link-arrow" aria-hidden="true">Voir la démo</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="a-propos" aria-labelledby="about-title">
-      <div class="wrap about">
-        <div class="about__visual" aria-hidden="true">
-          <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax slice">
-            <path d="M0 150 Q25 138 50 150 T100 150 T150 150 T200 150 V200 H0Z" style="fill:var(--accent);opacity:.25"/>
-            <path d="M0 165 Q25 153 50 165 T100 165 T150 165 T200 165 V200 H0Z" style="fill:var(--accent);opacity:.45"/>
-            <path d="M0 180 Q25 170 50 180 T100 180 T150 180 T200 180 V200 H0Z" style="fill:var(--accent)"/>
-          </svg>
-          <span class="about__initials">SV</span>
-        </div>
-        <div>
-          <p class="eyebrow">À propos</p>
-          <h2 id="about-title">Bonjour, je suis Simon.</h2>
-          <p>Développeur web installé à Saint-Nazaire, j’accompagne les professionnels qui veulent un site efficace, sans jargon ni abonnement compliqué.</p>
-          <p>Je travaille en direct avec vous, de la première discussion à la mise en ligne, et je reste disponible ensuite pour faire évoluer votre site. Je peux aussi rédiger ou adapter vos contenus en anglais pour toucher une clientèle internationale.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="methode" aria-labelledby="methode-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Méthode</p>
-          <h2 id="methode-title">Un projet simple, en quatre étapes</h2>
-        </div>
-        <ol class="steps">
-          <li>
-            <h3>Échange</h3>
-            <p>On parle de votre activité, de vos clients et de vos objectifs. Gratuit et sans engagement.</p>
-          </li>
-          <li>
-            <h3>Proposition</h3>
-            <p>Je vous envoie un devis clair et une première maquette de la page d’accueil.</p>
-          </li>
-          <li>
-            <h3>Création</h3>
-            <p>Je construis le site et vous le validez page par page, sur ordinateur comme sur mobile.</p>
-          </li>
-          <li>
-            <h3>Mise en ligne</h3>
-            <p>Nom de domaine, référencement, prise en main&nbsp;: votre site est prêt à recevoir vos clients.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="values-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Engagements</p>
-          <h2 id="values-title">Ce que vous obtenez, quel que soit le projet</h2>
-        </div>
-        <ul class="values">
-          <li>
-            <svg aria-hidden="true"><use href="#i-bolt"/></svg>
-            <h3>Rapide</h3>
-            <p>Des pages légères qui s’affichent vite, même avec une connexion mobile moyenne.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true"><use href="#i-access"/></svg>
-            <h3>Accessible</h3>
-            <p>Contrastes lisibles, navigation au clavier, textes alternatifs&nbsp;: un site utilisable par tous.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true"><use href="#i-search"/></svg>
-            <h3>Visible</h3>
-            <p>Titres, descriptions et données structurées pour que Google comprenne votre activité.</p>
-          </li>
-          <li>
-            <svg aria-hidden="true"><use href="#i-key"/></svg>
-            <h3>À vous</h3>
-            <p>Pas d’abonnement caché&nbsp;: le site, ses contenus et votre nom de domaine vous appartiennent.</p>
-          </li>
+      <div class="complet">
+        <h3>Plusieurs pages&nbsp;? 690&nbsp;€</h3>
+        <p>Jusqu’à 4&nbsp;pages, en ligne en 5&nbsp;semaines. Le reste est pareil<span class="large">&nbsp;: textes, retouches, adresse et hébergement inclus 1&nbsp;an</span>. Après les 3&nbsp;premiers clients, ce sera 850&nbsp;€.</p>
+        <!-- La même démo, découpée en quatre pages. --haut : le début de la partie montrée, sur 5690. -->
+        <ul class="feuilles large">
+          <li style="--haut: 0">Accueil</li>
+          <li style="--haut: 1844">Chambres</li>
+          <li style="--haut: 2796">Environs</li>
+          <li style="--haut: 3620">Tarifs</li>
         </ul>
+        <p>Au-delà de 4&nbsp;pages, <a href="#ecrire">écrivez-moi</a>, je vous fais un devis.</p>
       </div>
-    </section>
+    </div>
 
-    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Questions fréquentes</p>
-          <h2 id="faq-title">Vous vous demandez peut-être…</h2>
-        </div>
-        <div class="faq">
-          <details>
-            <summary>Combien coûte un site&nbsp;?</summary>
-            <p>Chaque projet est différent&nbsp;: après un premier échange, je vous envoie un devis gratuit et détaillé, sans surprise.</p>
-          </details>
-          <details>
-            <summary>Faut-il payer un abonnement&nbsp;?</summary>
-            <p>Non. Mes sites sont statiques&nbsp;: ils peuvent être hébergés gratuitement ou pour quelques euros. Seul le nom de domaine (environ 10 à 15&nbsp;€ par an) est à prévoir.</p>
-          </details>
-          <details>
-            <summary>Combien de temps faut-il pour créer mon site&nbsp;?</summary>
-            <p>En général quelques semaines. Le délai dépend surtout de la préparation des contenus (textes, photos, carte, tarifs), pour laquelle je peux vous aider.</p>
-          </details>
-          <details>
-            <summary>Pourquoi un site en anglais ou bilingue&nbsp;?</summary>
-            <p>Dans les zones touristiques, une partie de la clientèle est étrangère, surtout en saison. Une version anglaise rassure ces visiteurs et les aide à réserver ou à vous appeler.</p>
-          </details>
-          <details>
-            <summary>Pourrai-je modifier mon site moi-même&nbsp;?</summary>
-            <p>Oui&nbsp;: je vous montre comment mettre à jour les informations courantes (horaires, carte, tarifs). Si vous préférez, je m’en charge pour vous.</p>
-          </details>
-        </div>
-      </div>
-    </section>
+    <details class="options">
+      <summary>Les options et le suivi facultatif à 25&nbsp;€ par mois</summary>
+      <dl>
+        <div><dt>Version anglaise</dt><dd>90&nbsp;€ pour une page, 190&nbsp;€ pour un site complet. Vous validez les textes.</dd></div>
+        <div><dt>Une page en plus</dt><dd>120&nbsp;€, texte compris.</dd></div>
+        <div><dt>Une série de retouches en plus</dt><dd>60&nbsp;€.</dd></div>
+        <div><dt>Le suivi facultatif, 25&nbsp;€ par mois</dt><dd>Votre site marche aussi sans lui. Chaque mois, je contrôle le site et le formulaire, je garde une copie de sauvegarde et je fais jusqu’à 30&nbsp;minutes de petites modifications. Les minutes non utilisées ne se reportent pas. Vous arrêtez par simple e-mail, à la fin du mois payé. Il ne comprend pas les 47&nbsp;€ par&nbsp;an d’OVH, que vous payez à part dès la deuxième année.</dd></div>
+      </dl>
+    </details>
+  </section>
 
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="contact">
-          <h2 id="contact-title">Un projet de site&nbsp;? Parlons-en.</h2>
-          <p>Décrivez-moi votre activité et vos besoins en quelques lignes&nbsp;: je vous réponds avec des idées concrètes et un devis gratuit.</p>
-          <a class="btn btn--primary" href="mailto:contact@simonvallee.fr?subject=Projet%20de%20site%20web">
-            <svg aria-hidden="true"><use href="#i-mail"/></svg>
-            <span>contact@<wbr>simonvallee.fr</span>
-          </a>
-          <p class="contact__meta">Devis gratuit et sans engagement.</p>
+  <section class="deroule" id="deroule">
+    <div class="tete">
+      <h2>Tout se passe par écrit</h2>
+      <p>Vous répondez quand vous avez le temps, et ce qu’on décide reste noté. Voici les quatre messages qui comptent.</p>
+    </div>
+    <ol class="boite">
+      <li>
+        <p class="de">De vous</p>
+        <div class="objet"><h3>Le questionnaire rempli</h3><p>Avec vos photos, votre logo si vous en avez un, et l’acompte de 156&nbsp;€.</p></div>
+        <p class="quand">Le départ</p>
+      </li>
+      <li class="ouvert">
+        <p class="de">De Simon</p>
+        <div class="objet">
+          <h3>Votre maquette</h3>
+          <p>Un premier aperçu de votre page, avec vos textes, vos photos et vos couleurs. C’est là que vous décidez.</p>
+          <dl>
+            <div><dt>Elle vous plaît</dt><dd>Vous me dites ce qu’il faut changer, et je termine la page.</dd></div>
+            <div><dt>Vous préférez arrêter</dt><dd>Un simple e-mail suffit. Vos 156&nbsp;€, non remboursables, paient le travail déjà fait, et <strong>vous ne me devez rien de&nbsp;plus.</strong></dd></div>
+          </dl>
         </div>
+        <p class="quand">7&nbsp;jours ouvrés après</p>
+      </li>
+      <li>
+        <p class="de">De vous</p>
+        <div class="objet"><h3>Vos corrections</h3><p>Une liste de ce qu’il faut changer. Je corrige, vous relisez, et vous pouvez en envoyer une deuxième.</p></div>
+        <p class="quand">Quand vous voulez</p>
+      </li>
+      <li>
+        <p class="de">De Simon</p>
+        <div class="objet"><h3>Votre site est en ligne</h3><p>Vous voyez d’abord votre site terminé sur un lien privé. Une fois le reste réglé, je le mets en ligne.</p></div>
+        <p class="quand">3&nbsp;semaines après le&nbsp;départ</p>
+      </li>
+    </ol>
+    <div class="regles">
+      <div>
+        <h3 id="paiements">Vous payez en deux fois</h3>
+        <table aria-labelledby="paiements">
+          <thead><tr><td></td><th scope="col">Au départ</th><th scope="col">Avant la mise en ligne</th><th scope="col">Total</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Une page</th><td>156&nbsp;€</td><td>234&nbsp;€</td><td>390&nbsp;€</td></tr>
+            <tr><th scope="row">Plusieurs pages</th><td>276&nbsp;€</td><td>414&nbsp;€</td><td>690&nbsp;€</td></tr>
+          </tbody>
+        </table>
       </div>
-    </section>
+      <div>
+        <h3>Les délais</h3>
+        <p>3&nbsp;semaines pour une page, 5&nbsp;semaines pour plusieurs. Le délai commence quand j’ai tout reçu. Si une réponse tarde, la date recule d’autant.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="moi" id="simon">
+    <div class="presentation">
+      <h2>Moi, c’est Simon.</h2>
+      <p>Je suis indépendant à Saint-Nazaire, et étudiant. Je crée des sites pour les petites entreprises, partout en France.</p>
+      <p>Du premier message à la mise en ligne, c’est moi qui vous réponds, sous un jour ouvré. Je prends peu de projets en même temps.</p>
+      <p>Vous seriez parmi mes 3&nbsp;premiers clients. Le prix est plus bas pour cette raison, et vous jugez sur la maquette avant d’aller plus loin.</p>
+    </div>
+    <figure class="photo portrait">
+      <svg viewBox="0 0 96 80" aria-hidden="true"><circle cx="48" cy="29" r="18"/><path d="M10 80c0-19 15-28 38-28s38 9 38 28z"/></svg>
+      <span>Photo à&nbsp;venir</span>
+      <figcaption>Simon Vallée</figcaption>
+    </figure>
+  </section>
+
+  <section class="questions" id="questions">
+    <h2>Avant de m’écrire</h2>
+    <div class="reponses">
+      <div><h3>Le site est à moi&nbsp;?</h3><p>Oui. L’adresse, par exemple votre-nom.fr, est à votre nom, et vous recevez tous les fichiers. Vous gardez tout, même si on ne travaille plus ensemble.</p></div>
+      <div><h3>Et après la première année&nbsp;?</h3><p>La première année d’adresse et d’hébergement est comprise dans le prix. Ensuite, vous payez environ 47&nbsp;€ par&nbsp;an directement à OVH, l’hébergeur, pas à moi. Tant que c’est payé, le site reste en ligne.</p></div>
+      <div><h3>Et si je veux changer quelque chose plus tard&nbsp;?</h3><p>Vous m’écrivez, je modifie. Une série de retouches coûte 60&nbsp;€. Si vous changez souvent de petites choses, il y a aussi un suivi facultatif à 25&nbsp;€ par mois, en plus des 47&nbsp;€ par&nbsp;an d’OVH. Vous avez les fichiers&nbsp;: quelqu’un d’autre peut prendre la suite.</p></div>
+      <div><h3>Je n’ai ni logo ni belles photos, c’est gênant&nbsp;?</h3><p>Pour le logo, non&nbsp;: votre nom, bien écrit, suffit. Pour les photos, il en faut quelques-unes. Prises au téléphone, en plein jour, elles peuvent suffire.</p></div>
+      <div><h3>Mon métier n’est pas dans vos exemples&nbsp;?</h3><p>Ce n’est pas un problème. Dites-moi ce que vous faites, je crée un site adapté à votre activité.</p></div>
+    </div>
+  </section>
+
+  <section class="ecrire" id="ecrire">
+    <h2>Votre message est déjà commencé</h2>
+    <!-- method="dialog" : sans JavaScript, le bouton ne fait rien et aucune donnée ne passe dans l’adresse. L’envoi : demande.js, puis envoyer.php. -->
+    <form class="message" method="dialog">
+      <p class="trous">
+        Bonjour Simon, mon entreprise s’appelle
+        <input type="text" name="nom" aria-label="Le nom de votre entreprise" placeholder="son nom" maxlength="60" autocomplete="organization" spellcheck="false" required pattern=".*\S.*"><span class="point">.</span>
+        C’est
+        <select name="activite" aria-label="Votre activité" required>
+          <option value="" selected>votre activité</option>
+          <option value="gite">un gîte</option>
+          <option value="restaurant">un restaurant</option>
+          <option value="peintre">une entreprise de peinture</option>
+          <option value="artisan">une entreprise artisanale</option>
+          <option value="commerce">un commerce</option>
+          <option value="beaute">un salon de beauté</option>
+          <option value="autre">une autre activité</option>
+        </select><span class="autre-activite" hidden>&nbsp;:
+        <input type="text" name="autre" aria-label="Laquelle&nbsp;?" placeholder="laquelle&nbsp;?" maxlength="60" autocomplete="off" pattern=".*\S.*"></span><span class="point">.</span>
+        Je voudrais
+        <select name="site" aria-label="Le site que vous voulez">
+          <option>un site d’une page</option>
+          <option>un site de plusieurs pages</option>
+          <option>un conseil pour choisir</option>
+        </select><span class="point">.</span>
+        <span class="choisie" hidden>J’ai choisi la couleur <span><b><i></i><span class="ton"></span></b>. <button type="button">Enlever<span class="cache"> la couleur</span></button></span></span>
+        Vous pouvez me répondre à
+        <input type="email" name="email" aria-label="Votre adresse e-mail" placeholder="votre e-mail" autocomplete="email" spellcheck="false" maxlength="254" required pattern=".+@.+\..+" title="Une adresse complète, comme nom@exemple.fr"><span class="point">.</span>
+      </p>
+      <label class="ajout">Autre chose à me dire&nbsp;? <span>(facultatif)</span>
+        <textarea name="ajout" rows="2" maxlength="2000"></textarea>
+      </label>
+      <!-- Contre les robots : une case que personne ne voit et qui doit rester vide. -->
+      <p class="cache" aria-hidden="true"><label>Laissez cette case vide <input type="text" name="sujet" tabindex="-1" autocomplete="off"></label></p>
+      <p class="envoi"><button class="bouton" type="submit">Envoyer ma demande</button> <span>Elle arrive directement dans ma boîte mail.</span></p>
+    </form>
+    <div class="echec" role="alert" hidden>
+      <p><strong>L’envoi n’a pas marché.</strong> Votre texte est toujours là. Réessayez dans un moment, ou écrivez-moi&nbsp;:</p>
+      <p class="contact"><a class="adresse" href="mailto:contact@simonvallee.fr">contact@<wbr>simonvallee.fr</a> <button class="bouton clair copier" type="button" aria-live="polite">Copier l’adresse</button></p>
+    </div>
+    <div class="lettre" hidden>
+      <h2 tabindex="-1">C’est envoyé. Je vous réponds sous un jour ouvré.</h2>
+      <h3>Votre demande</h3>
+      <dl></dl>
+    </div>
+    <aside>
+      <h3>Ou écrivez-moi directement</h3>
+      <p class="contact"><a class="adresse" href="mailto:contact@simonvallee.fr">contact@<wbr>simonvallee.fr</a> <button class="bouton clair copier" type="button" aria-live="polite">Copier l’adresse</button></p>
+      <p>Je réponds sous un jour ouvré. Votre adresse me sert seulement à vous répondre.</p>
+    </aside>
+    <noscript><p>La phrase a besoin de JavaScript. Écrivez-moi à l’adresse ci-dessus.</p></noscript>
+  </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <p>© <span data-year>2026</span> Simon Vallée · Création de sites web</p>
-      <ul>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-        <li><a href="en/" hreflang="en" lang="en">English version</a></li>
-      </ul>
-    </div>
+  <footer class="pied">
+    <p>Simon Vallée, entrepreneur individuel à Saint-Nazaire</p>
+    <p><a href="mentions-legales.html">Mentions légales</a></p>
   </footer>
+
+  <script src="accueil/votre.js"></script>
+  <script src="accueil/univers.js"></script>
+  <script src="accueil/demande.js"></script>
 </body>
 </html>

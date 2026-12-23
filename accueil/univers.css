@@ -1,0 +1,266 @@
+/* La page d'accueil prend les couleurs du livre ouvert.
+   Ce fichier passe après commun.css, a.css, votre.css et suite.css.
+   Un univers = une dizaine de couleurs, notées ici et nulle part ailleurs. La place des textes ne bouge jamais. */
+
+/* ---------- Les quatre univers ---------- */
+/* data-univers est posé par le script tout en haut de la page, donc avant le premier affichage. Sans JavaScript, c'est :has() qui choisit. */
+@font-face { font-family: "Geologica"; font-weight: 500 700; font-display: swap; src: url("polices/geologica-couleurs.woff2") format("woff2"); } /* la police de la démo du peintre, seulement les lettres utiles */
+:root {
+  /* --u, le fond de l'écran, et les six couleurs du peintre sont en haut de index.html. Le reste de l'univers en découle. */
+  --u-encre: #fff; --bascule: 130ms; /* le texte sur le fond, et quand il change sur téléphone et dans la version calme */
+  --u-bouton: #f7bd3d; --u-survol: #ffd06a; --u-sur-bouton: color-mix(in srgb, var(--u) 47%, #000); /* le jaune du fauteuil */
+  --u-planche: #f4f2ec; --u-dessus: #fff; --u-sur-planche: color-mix(in srgb, var(--u) 64%, #000); /* une plinthe blanche */
+  --u-profond: color-mix(in srgb, var(--u) 38%, #000); --u-point: #f7bd3d; /* la touche discrète, sous le premier écran */
+  --u-image: url("img/univers/peintre-lumiere.webp"); --u-place: 0 0; --u-taille: cover; --u-melange: multiply;
+}
+[data-univers="restaurant"], :root:not([data-univers]):has(#voir-restaurant:checked) {
+  --u-encre: #4a0d22; --bascule: 100ms;
+  --u-bouton: #4a0d22; --u-survol: #6d1833; --u-sur-bouton: #fff;
+  --u-planche: #6a1230; --u-dessus: #8f2a4b; --u-sur-planche: #ffeecb;
+  --u-profond: #2a0813; --u-point: #f6c63f;
+  /* La nappe : le tissage, puis les plis du repassage. */
+  --u-image:
+    linear-gradient(90deg, transparent calc(19vw - 0.75rem), rgb(74 13 34 / 0.05) 19vw, rgb(255 255 255 / 0.22) 19vw, transparent calc(19vw + 0.625rem)),
+    linear-gradient(0deg, transparent calc(32% - 0.75rem), rgb(74 13 34 / 0.05) 32%, rgb(255 255 255 / 0.22) 32%, transparent calc(32% + 0.625rem)),
+    repeating-linear-gradient(0deg, rgb(74 13 34 / 0.018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 3px);
+  --u-place: 0 0; --u-taille: auto; --u-melange: normal;
+}
+[data-univers="gite"], :root:not([data-univers]):has(#voir-gite:checked) {
+  --u-encre: #18343b; --bascule: 80ms;
+  --u-bouton: #a81f55; --u-survol: #c22a66; --u-sur-bouton: #fff;
+  --u-planche: #e3d0b0; --u-dessus: #f3e6cf; --u-sur-planche: #18343b; /* l'appui de fenêtre en pierre */
+  --u-profond: #10262c; --u-point: #b7cfe0;
+}
+[data-univers="votre"] {
+  /* Avant le choix : la page de Simon, sans métier. Ensuite, la couleur du visiteur. */
+  --u-encre: var(--v-texte, #15181b); --bascule: 80ms;
+  --u-bouton: var(--v-texte, #f0502d); --u-survol: color-mix(in srgb, var(--u-bouton) 86%, var(--u)); --u-sur-bouton: var(--v-fond, #15181b);
+  --u-planche: var(--v-texte, #f0502d); --u-dessus: color-mix(in srgb, var(--u-planche) 78%, #fff); --u-sur-planche: var(--v-fond, #15181b);
+  --u-profond: color-mix(in srgb, var(--v-fond, #15181b) 14%, #15181b); --u-point: var(--v-fond, #f0502d);
+  --u-image: none;
+}
+
+/* ---------- Le premier écran ---------- */
+body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de défilement */
+.ecran {
+  --ratio: 1.2; --fond-bouton: var(--u-bouton); --texte-bouton: var(--u-sur-bouton); --survol-bouton: var(--u-survol);
+  background: var(--u-image) var(--u-place) / var(--u-taille), var(--u); background-blend-mode: var(--u-melange); color: var(--u-encre);
+}
+[data-univers="gite"] .ecran, :root:not([data-univers]):has(#voir-gite:checked) .ecran {
+  /* Les planches ont la largeur de celles de la démo, et tombent en face. */
+  --p: calc(var(--l) / 16); --gauche: calc(100cqw - var(--air) - var(--places) * var(--pas) - var(--l));
+  --u-image:
+    linear-gradient(90deg, rgb(24 52 59 / 0.13) 1px, rgb(255 255 255 / 0.28) 1px 2px, transparent 2px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.13) 33.4%, transparent 0),
+    linear-gradient(90deg, rgb(24 52 59 / 0.035) 20%, transparent 0);
+  background: var(--u);
+  background-image: var(--u-image); background-position: var(--gauche) 0; background-size: var(--p) 100%, calc(3 * var(--p)) 100%, calc(5 * var(--p)) 100%;
+}
+.planche { background: linear-gradient(var(--u-dessus) var(--dessus), var(--u-planche) 0); color: var(--u-sur-planche); }
+.etiquettes a { text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.ecran :focus-visible, .livre:has(:focus-visible) :is(.couverture, .dos) { outline-color: var(--u-encre); }
+.planche :focus-visible { outline-color: var(--u-sur-planche); outline-offset: 0; }
+.ecran ::selection { background: var(--u-encre); color: var(--u); }
+.ecran .photo { color: var(--noir); }
+.mention { color: var(--u-sur-planche); }
+@media (max-width: 59.99rem), (max-aspect-ratio: 1/1) { .mention { color: inherit; } } /* sous l'étagère, donc sur le mur */
+@media (min-width: 60rem) and (min-aspect-ratio: 1/1) { .mention { max-width: calc(100% - 31 * clamp(1rem, 1.2vw, 1.4375rem)); font-size: clamp(1rem, min(1.2vw, 0.4 * var(--tranche)), 1.4375rem); } } /* deux lignes tiennent toujours dans l'étagère, sans toucher l'étiquette */
+@media (min-width: 60rem) and (max-width: 74.99rem) and (min-aspect-ratio: 1/1) { .ecran { --tranche: 3.875rem; } } /* ici, il en faut trois */
+
+/* ---------- Les livres : la démo ouverte reste à la même place, les trois autres se rangent à droite ---------- */
+.livre { --rang: calc(var(--i) - 1); --x: calc(var(--l) + (var(--rang) + 1) * var(--pas)); }
+.livre:has(~ .livre :checked) { --rang: var(--i); --x: calc(var(--l) + (var(--rang) + 1) * var(--pas)); }
+.livre:has(:checked) { --x: 0px; }
+@media (hover: hover) and (pointer: fine) { .livre:has(input:hover):has(~ .livre :checked) { --angle: 83deg; } }
+/* Le livre a la couleur du mur derrière lui : une ombre suffit pour le détacher, sans cadre. */
+.couverture { box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(0 0 0 / 0.38), 0 0.125rem 0.5rem rgb(0 0 0 / 0.16); }
+.fenetre { inset: 8.146% 13.672% 0 27.748%; }
+.assiette { left: 26.69%; top: 20.214%; width: 45.429%; height: 54.515%; }
+
+/* Deux assiettes des voisins dépassent du livre, sur la nappe de la page. */
+.voisines { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 120ms ease; }
+.livre:has(:checked) .voisines { opacity: 1; transition: opacity 200ms ease calc(var(--duree) * 0.8); }
+.voisines img { position: absolute; left: var(--x); top: var(--y); width: 16.72%; height: auto; translate: -50% -50%; rotate: var(--r); filter: drop-shadow(0 0.1em 0.1em rgb(74 13 34 / 0.35)) drop-shadow(0 0.5em 0.6em rgb(74 13 34 / 0.28)); }
+
+/* Le mur du peintre : la couleur, avec les ombres de la photo par-dessus. */
+.peintre { --fond: var(--peinture); }
+.peinture { position: absolute; inset: 0; background: url("img/univers/peintre-ombres-haute.webp") 0 0 / 100% 100%, var(--peinture); background-blend-mode: multiply; }
+.peinture + picture { position: relative; display: block; height: 100%; }
+/* La peinture fraîche est un peu plus foncée : ce voile noir s'efface quand elle sèche (univers.js). Pas sur téléphone ni dans Safari, qui le met devant les textes. */
+.ecran { position: relative; isolation: isolate; }
+.bandes .ecran::before, .bandes .peinture::before { content: ""; position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.bandes .ecran::before { z-index: -1; }
+
+/* Les six couleurs, posées sur le mur de la démo, au-dessus du fauteuil. */
+.teintes {
+  position: absolute; z-index: 3; left: calc(var(--l) * 0.031); bottom: calc(var(--h) * 0.445); width: min(max(var(--l) * 0.42, 19rem), var(--l) * 0.76, 27rem);
+  color: #fff; font: 600 clamp(0.75rem, calc(var(--l) * 0.02), 1.125rem)/1.25 "Geologica", "Trebuchet MS", sans-serif;
+  visibility: hidden; opacity: 0; transition: opacity 120ms ease, visibility 0s 120ms;
+}
+.ecran:has(#voir-peintre:checked) .teintes { visibility: visible; opacity: 1; transition: opacity 200ms ease calc(var(--duree) * 0.8), visibility 0s calc(var(--duree) * 0.8); }
+.teintes legend { position: static; float: left; width: 100%; height: auto; margin-bottom: 0.5em; padding: 0; overflow: visible; clip-path: none; }
+.teintes div { clear: both; container-type: inline-size; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-inline: -0.1875rem; }
+.teintes label { position: relative; padding-inline: 0.1875rem; font-size: clamp(0.75rem, 4cqi, 1rem); font-weight: 500; line-height: 1.3; text-align: center; }
+.teintes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.teintes i { display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 0.1875rem; border: max(2px, 0.6cqi) solid #fff; background: var(--ton); transition: transform 160ms var(--sortie); }
+.teintes :checked + i { border-width: max(3px, 1cqi); }
+.teintes :checked + i::after { content: ""; width: 26%; height: 46%; margin-top: -14%; border: solid #fff; border-width: 0 max(3px, 1cqi) max(3px, 1cqi) 0; rotate: 45deg; }
+.teintes label:has(:checked) { font-weight: 700; }
+.teintes label:active i { transform: scale(0.95); }
+.teintes :focus-visible + i { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .teintes label:hover i { transform: scale(1.06); } }
+/* Trop étroit pour six noms : seul celui de la couleur choisie reste. */
+@container (max-width: 17.5rem) { .teintes label:not(:has(:checked)) span { visibility: hidden; } .teintes label span { display: block; margin-inline: -1rem; } }
+
+/* La phrase au-dessus des livres. */
+.indice { grid-area: 1 / 2; align-self: end; justify-self: end; margin: -6rem var(--air) calc(var(--h) - var(--dessus) * 0.45 + 0.75rem) 0; /* le -6rem : elle ne pousse jamais l'étagère */ font-weight: 600; line-height: 1.2; white-space: nowrap; }
+
+/* L'invitation : une seule fois, les livres fermés se soulèvent l'un après l'autre. */
+.invite .livre:not(:has(:checked)) { transform: translate(var(--x), -0.75rem); transition-delay: calc(var(--rang) * 80ms); }
+
+/* ---------- Le changement d'univers ---------- */
+/* L'ancienne page et la nouvelle sont deux images entières : la nouvelle passe par bandes. Chaque lettre reste donc toujours sur son propre fond. */
+.scene { view-transition-name: livres; }
+.fiche { view-transition-name: fiche; }
+/* Une nouvelle couleur de mur : le rouleau passe sur tout l'écran, la démo comprise. */
+.repeint .scene, .repeint .fiche { view-transition-name: none; }
+::view-transition { pointer-events: none; }
+:root:active-view-transition { touch-action: pan-y pinch-zoom; } /* un livre qu'on fait glisser pendant l'animation compte aussi (univers.js) */
+::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(livres), ::view-transition-old(fiche) { display: none; }
+/* Téléphone, Safari et version calme : la page n'est jamais remplacée par une image. L'ancien fond reste un instant par-dessus le nouveau, derrière les textes, puis s'efface (univers.js).
+   Le texte change de couleur en chemin, quand les deux fonds se lisent. */
+@property --reste { syntax: "<number>"; inherits: false; initial-value: 1; }
+.ancienne { position: absolute; top: 0; left: 0; opacity: var(--reste); pointer-events: none; }
+.ecran > .ancienne { z-index: -1; }
+:root:not(.bandes) :is(.ecran, .planche) { transition: color 0s var(--bascule); }
+:root:not(.bandes) .tarif { transition: background-color 200ms linear; }
+.prete:not(.bandes) { transition: background-color 400ms linear; } /* le tour de la page, visible derrière les barres de Safari */
+:root:not(.bandes) .ecran .bouton { transition: background-color 200ms linear, color 0s var(--bascule), transform 160ms var(--sortie); }
+
+/* À l'arrivée, le bon livre est déjà ouvert : rien ne glisse et rien ne change de couleur. Les volets du gîte s'ouvrent seulement à la première visite. */
+[data-univers]:not(.posee) .scene { visibility: hidden; }
+[data-univers]:not(.prete) :is(.ecran, .planche, .tarif, .bouton, .etiquettes p, .livre, .volume, .couverture, .assiette, .voisines, .teintes), [data-univers]:not(.prete) .couverture::after, .retour:not(.prete) .volet { transition: none !important; }
+
+/* ---------- « Essayez le vôtre » : la couleur ---------- */
+/* Sa fiche est toujours en noir sur blanc, quelle que soit la couleur choisie autour. */
+.fiche { --fond-bouton: var(--noir); --texte-bouton: #fff; --survol-bouton: #33393e; padding: 1rem; border-radius: 0.375rem; background: #fff; }
+.fiche :focus-visible { outline-color: var(--noir); }
+/* « Autre » : la question et sa case, sur une seule ligne. */
+.laquelle { display: flex; align-items: center; gap: 0.75rem; }
+.laquelle[hidden] { display: none; }
+.laquelle label { font-weight: 700; white-space: nowrap; }
+.laquelle input { flex: 1; width: 0; min-height: 2.75rem; padding: 0.25rem 0.75rem; border: 2px solid var(--noir); border-radius: 0.375rem; background: #fff; color: var(--noir); font: 600 1.0625rem/1.2 "Bricolage", Arial, sans-serif; }
+.laquelle input:focus-visible { outline-offset: 1px; border-radius: 0.375rem; }
+.ecran:has(#voir-votre:checked):has(.pret) .action { --fond-bouton: var(--u-bouton); --texte-bouton: var(--u-sur-bouton); --survol-bouton: var(--u-survol); }
+@media (min-width: 75rem) and (min-height: 35rem) and (min-aspect-ratio: 1/1) { .fiche { margin-left: 0; padding: 0.5rem clamp(1rem, 1.6vw, 2rem); border-radius: 0; background: none; } }
+.couleurs { display: flex; gap: 0.375rem; margin-top: 0.125rem; }
+.couleurs legend { position: static; width: auto; height: auto; margin-bottom: 0.375rem; padding: 0; overflow: visible; clip-path: none; }
+.couleurs label { position: relative; flex: 1; }
+.couleurs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.couleurs i { display: block; height: 2.5rem; border-radius: 0.375rem; background: var(--ton); box-shadow: inset 0 0 0 1px rgb(21 24 27 / 0.15); transition: transform 160ms var(--sortie); }
+.couleurs :checked + i, .couleurs .perso.pris i { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--noir); }
+.couleurs :focus-visible + i { outline: 3px solid var(--noir); outline-offset: 6px; }
+.couleurs label:active i { transform: scale(0.95); }
+.couleurs .perso { flex: 1.9; }
+.couleurs .perso i { display: grid; place-items: center; background: var(--ton, #e3e7ea); color: var(--sur-ton, var(--noir)); font-style: normal; font-weight: 600; font-size: 1rem; }
+
+/* Écran bas : la fiche doit tenir dans la hauteur du livre. */
+@media (min-width: 75rem) and (min-height: 35rem) and (max-height: 46rem) and (min-aspect-ratio: 1/1) {
+  .fiche { gap: 0.375rem; font-size: 1rem; }
+  #nom { min-height: 2.5rem; padding-block: 0.25rem; }
+  .activites, .activites legend { gap: 0.375rem; margin-top: 0; margin-bottom: 0.25rem; }
+  .activites span { min-height: 2.125rem; }
+  .couleurs i { height: 1.75rem; }
+  .fiche .bouton { min-height: 2.375rem; margin-top: 0.25rem; }
+}
+@media (min-width: 75rem) and (min-height: 35rem) and (max-height: 42rem) and (min-aspect-ratio: 1/1) { .fiche { --colonnes: 3; } .activites span { font-size: 0.8125rem; } }
+
+/* ---------- La suite de la page : une touche de la couleur active ---------- */
+.tarif, .pied { background: var(--u-profond); }
+.legendes li::after { background: var(--u-point); box-shadow: 0 0 0 2px var(--u-profond); }
+.exemple .petite { box-shadow: 0 0 0 0.3125rem var(--u-profond); }
+.message:not(:has(~ .lettre:not([hidden]))) .bouton { --fond-bouton: var(--u-bouton); --texte-bouton: var(--u-sur-bouton); --survol-bouton: var(--u-survol); }
+.trous :is(input, select), .ecrire textarea { caret-color: var(--noir); }
+
+/* Sur la feuille blanche, le bouton prend la couleur du visiteur : avec une couleur foncée, il était blanc sur blanc. */
+[data-univers="votre"] .message .bouton[type="submit"] { --fond-bouton: var(--v-fond, #f0502d); --texte-bouton: var(--v-texte, #15181b); --survol-bouton: color-mix(in srgb, var(--fond-bouton) 86%, var(--texte-bouton)); box-shadow: inset 0 0 0 1px rgb(21 24 27 / 0.15); }
+
+/* Deux paiements dans un petit tableau, et les délais à part. */
+.regles { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 5vw, 6rem); margin: 1.5rem 0 0 calc(8rem + clamp(1rem, 3vw, 3rem)); }
+.regles h3 { font-size: 1.2222em; }
+.regles p { margin-top: 0.75rem; line-height: 1.45; }
+.regles table { width: 100%; margin-top: 0.5rem; border-collapse: collapse; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.regles :is(th, td) { padding: 0.75rem 0 0.75rem 1rem; border-bottom: 1px solid rgb(21 24 27 / 0.25); text-align: right; vertical-align: bottom; }
+.regles tr > :first-child { padding-left: 0; text-align: left; }
+.regles thead th { color: var(--noir-doux); font-weight: 500; }
+.regles td:last-child { font-weight: 800; }
+.regles tbody tr:last-child > * { border-bottom: 0; }
+
+/* La couleur choisie dans « Essayez le vôtre », reprise dans la demande. */
+.choisie > span { white-space: nowrap; }
+.choisie i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.25em; border-radius: 0.15em; background: var(--ton); box-shadow: inset 0 0 0 1px rgb(21 24 27 / 0.15); vertical-align: -0.06em; }
+.choisie button { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--noir-doux); font: 600 1.125rem/1.2 "Bricolage", Arial, sans-serif; letter-spacing: 0; text-decoration: underline 1px; text-underline-offset: 0.28em; vertical-align: 0.15em; cursor: pointer; }
+
+/* L'adresse et son bouton, puis les deux suites possibles : l'échec, ou « C'est envoyé ». */
+.contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.ecrire .copier { width: auto; min-height: 2.75rem; padding: 0.375rem 1rem; font-size: 1rem; }
+@media (scripting: none) { .copier { display: none; } }
+.ecrire .bouton:disabled { opacity: 0.6; cursor: default; }
+.echec { grid-column: 1; margin-top: 1.5rem; padding: 1.25rem; border: 2px solid var(--noir); border-radius: 0.375rem; scroll-margin-block: 1.5rem; }
+.echec .contact { margin-top: 0.75rem; }
+.ecrire .lettre { grid-row: 2; margin-top: 0; }
+.lettre h2:focus { outline: none; } /* le focus y va seulement pour que la réponse soit lue */
+.lettre dl { margin-top: 1rem; font-size: 1.1111em; }
+.lettre dl div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 1.5rem; padding-block: 0.75rem; border-bottom: 1px solid rgb(21 24 27 / 0.2); }
+.lettre dt { color: var(--noir-doux); }
+.lettre dd { font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
+@media (max-width: 70rem) { .regles { margin-left: 0; } .ecrire .lettre { grid-row: auto; } }
+
+/* ---------- Formes ---------- */
+@media (min-aspect-ratio: 39/20) and (min-width: 40.01rem) {
+  .ecran { --ratio: 1.4; }
+  .peinture { background-image: url("img/univers/peintre-ombres-large.webp"); }
+  .fenetre { inset: 9.5% 13.672% 0 27.748%; }
+  .voisines img { width: 16.06%; }
+  .assiette { left: 27.506%; top: 16.611%; width: 43.798%; height: 61.318%; }
+}
+/* Écran large et bas : il n'y a plus de place au-dessus des livres, la phrase monte à côté du menu. */
+@media (min-aspect-ratio: 39/20) and (min-width: 60rem) { .indice { align-self: start; display: flex; align-items: center; height: var(--entete); margin: calc(var(--entete) * -1) calc(var(--air) + 12rem) 0 0; } }
+@media (max-width: 59.99rem), (max-aspect-ratio: 1/1) {
+  .indice { align-self: start; margin: 1.5rem var(--marge) 0; font-size: 1.125rem; }
+  .indice + .scene { margin-top: 0.75rem; }
+}
+@media (max-width: 40rem) {
+  /* Le titre tient sur deux lignes : les livres restent dans le premier écran. */
+  h1 { font-size: 11vw; white-space: nowrap; }
+  h1 br:not(:nth-of-type(2)) { display: none; }
+  .indice { margin-top: 1.25rem; font-size: min(1rem, (100vw - 2 * var(--marge)) / 22); }
+  .indice + .scene { margin-top: 0.625rem; }
+  .peinture { background-image: url("img/univers/peintre-ombres-telephone.webp"); }
+  .teintes { left: calc(var(--l) * 0.055); bottom: 0.375rem; width: calc(var(--l) * 0.9); }
+  /* La démo part du bord de l'écran. Huit planches, comme dans la démo sur téléphone. */
+  .ecran {
+    --l: calc(100vw - var(--marge) - var(--places) * var(--pas));
+    --h: max(clamp(15rem, 30svh, 20rem), var(--l) * 0.805 + 3.375rem); /* le titre du peintre, puis les couleurs dessous : même sur un écran bas, ils ne se touchent pas */
+  }
+  .scene { margin-left: 0; }
+  [data-univers="gite"] .ecran, :root:not([data-univers]):has(#voir-gite:checked) .ecran { --p: calc(var(--l) / 8); --gauche: 0px; }
+  .fenetre { inset: 9.836% 0 40.328%; }
+  .assiette { left: 45.142%; top: 47.077%; width: 41.063%; height: 26.252%; }
+  .voisines { display: none; }
+  .ecran:not(:has(#voir-peintre:checked)) .en-plus { visibility: hidden; } /* l'option du peintre reste avec sa démo, et garde sa place : rien ne se décale */
+  /* L'offre : la démo du gîte sur un téléphone, et les quatre textes à côté. */
+  .plan { grid-template-columns: minmax(0, 1fr) 41vw; column-gap: 1.125rem; align-items: center; }
+  .exemple { align-self: center; }
+  .exemple .longue { display: none; }
+  .exemple .petite { display: block; position: static; width: 100%; margin: 0; border-radius: 0.75rem; box-shadow: none; }
+  .exemple figcaption { padding-top: 0.5rem; text-align: center; }
+  .legendes { align-content: center; gap: 1.125rem; font-size: 1.0625rem; line-height: 1.25; }
+  .legendes strong { font-size: 1.125rem; text-wrap: balance; }
+  .regles { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .regles :is(th, td) { padding-left: 0.625rem; }
+  .lettre dl div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { :is(.couleurs, .teintes) label:is(:active, :hover) i { transform: none; } }

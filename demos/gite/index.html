@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Démo : gîte inventé, à ne pas référencer. Photos et licences : mentions légales du site. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sans cette ligne, un iPhone transforme le numéro inventé en lien d’appel. -->
+  <meta name="format-detection" content="telephone=no">
+  <title>Maison Contrevent, gîte pour 6 personnes en Périgord (démo)</title>
+  <meta name="description" content="Démo d'un site de gîte. La Maison Contrevent est inventée.">
+  <meta name="theme-color" content="#18343b">
+  <link rel="preload" href="polices/commissioner-evasee-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="bandeau"><strong>Démo.</strong> Ce gîte est inventé. <a href="../../#gite">Revenir au site de Simon Vallée</a></p>
+
+  <header class="entete mur">
+    <a class="nom" href="#haut">Maison Contrevent</a>
+    <button class="ouvrir-menu" type="button" popovertarget="menu">Menu</button>
+    <nav id="menu" aria-label="Menu" popover>
+      <button class="fermer" type="button" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+      <a href="#maison">La maison</a>
+      <a href="#chambres">Les chambres</a>
+      <a href="#environs">Les environs</a>
+      <a href="#tarifs">Les tarifs</a>
+      <a class="mobile" href="#demande">Demander vos dates</a>
+      <button class="mobile" type="button" popovertarget="appel">05 36 49 17 42</button>
+    </nav>
+    <button class="tel" type="button" popovertarget="appel">05 36 49 17 42</button>
+  </header>
+
+  <main id="haut">
+    <div class="ouverture mur">
+      <div class="accueil">
+        <h1>Poussez les contrevents, la terrasse est déjà au soleil.</h1>
+        <p>Ici, un volet s’appelle un contrevent. Derrière, vous avez une maison en pierre pour 6 personnes, trois chambres et deux citronniers qu’on rentre l’hiver.</p>
+      </div>
+
+      <div class="demande">
+        <a class="bouton" href="#demande">Demander vos dates</a>
+        <p>De 690 € à 1 150 € la semaine, selon la saison.</p>
+      </div>
+
+      <div class="fenetre">
+        <div class="vues">
+          <img class="vue ouverte" src="img/terrasse-1440.webp" srcset="img/terrasse-800.webp 800w, img/terrasse-1440.webp 1440w" sizes="(max-width: 60rem) 100vw, 50vw" width="1440" height="1800" fetchpriority="high" alt="La terrasse au soleil : deux citronniers en pot devant les portes aux volets bleus.">
+          <img class="vue" src="img/table-1440.webp" srcset="img/table-800.webp 800w, img/table-1440.webp 1440w" sizes="(max-width: 60rem) 100vw, 50vw" width="1440" height="1800" loading="lazy" alt="La table du jardin, avec un saladier de tomates, des fraises et une bouteille bleue.">
+          <img class="vue" src="img/chambre-1440.webp" srcset="img/chambre-800.webp 800w, img/chambre-1440.webp 1440w" sizes="(max-width: 60rem) 100vw, 50vw" width="1440" height="1800" loading="lazy" alt="La chambre bleue : une tête de lit blanche sculptée et des gravures anciennes au mur.">
+          <img class="vue" src="img/jardin-1440.webp" srcset="img/jardin-800.webp 800w, img/jardin-1440.webp 1440w" sizes="(max-width: 60rem) 100vw, 50vw" width="1440" height="1800" loading="lazy" alt="Une fenêtre aux volets bleus au-dessus d’un massif d’hortensias roses.">
+        </div>
+        <div class="volet gauche" aria-hidden="true"></div>
+        <div class="volet droite" aria-hidden="true"></div>
+      </div>
+
+      <div class="vignettes" role="group" aria-label="Choisir la photo">
+        <button type="button" aria-pressed="true"><span><img src="img/terrasse-vignette.webp" width="320" height="240" alt=""></span>Terrasse</button>
+        <button type="button" aria-pressed="false"><span><img src="img/table-vignette.webp" width="320" height="240" alt=""></span>Table</button>
+        <button type="button" aria-pressed="false"><span><img src="img/chambre-vignette.webp" width="320" height="240" alt=""></span>Chambre</button>
+        <button type="button" aria-pressed="false"><span><img src="img/jardin-vignette.webp" width="320" height="240" alt=""></span>Jardin</button>
+      </div>
+    </div>
+
+    <section id="maison" class="maison">
+      <img class="facade" src="img/facade-800.webp" srcset="img/facade-800.webp 800w, img/facade-1100.webp 1100w" sizes="(max-width: 60rem) 100vw, 38vw" width="1100" height="1540" loading="lazy" alt="La façade en pierre et ses volets bleu pâle, un arbre contre le mur.">
+      <h2>Dehors il fait chaud. Dedans, les murs gardent le frais.</h2>
+      <div class="histoire">
+        <p>C’était la maison d’Odette, notre grand-tante. Nous avons refait le toit, l’électricité et la cuisine. Nous avons gardé ses casseroles, qui cuisent mieux que les nôtres.</p>
+        <p>Nous habitons au bout du chemin : assez près pour vous prêter une échelle, assez loin pour vous laisser tranquilles.</p>
+        <img src="img/cuisine-600.webp" srcset="img/cuisine-600.webp 600w, img/cuisine-1000.webp 1000w" sizes="(max-width: 60rem) 60vw, 24vw" width="1000" height="1250" loading="lazy" alt="Un coin de la cuisine : des fleurs dans un pichet, une casserole en cuivre accrochée au mur.">
+      </div>
+      <dl>
+        <dt>Pour cuisiner</dt>
+        <dd>Une grande cuisine ouverte sur le séjour, avec four, plaque à induction, lave-vaisselle et cafetière à filtre. On tient à huit autour de la table.</dd>
+        <dt>Pour se laver</dt>
+        <dd>Une douche en bas, une baignoire à l’étage et deux toilettes. Le lave-linge est sous l’escalier.</dd>
+        <dt>Dehors</dt>
+        <dd>La terrasse au sud, un barbecue, six transats et un jardin fermé. Deux voitures se garent devant.</dd>
+        <dt>Avec des petits</dt>
+        <dd>Lit bébé, chaise haute et barrière d’escalier. Dites-le-nous avant, on installe tout.</dd>
+        <dt>Pour l’hiver et pour le travail</dt>
+        <dd>Un poêle à bois, des radiateurs partout, et la fibre. Le wifi passe mal au fond du jardin.</dd>
+        <dt>Ce qu’il n’y a pas</dt>
+        <dd>Ni piscine, ni climatisation, ni télévision. Autant le savoir avant.</dd>
+      </dl>
+    </section>
+
+    <section id="chambres" class="chambres">
+      <div class="annonce">
+        <h2>Six places, et personne sur le canapé.</h2>
+        <p>Les lits sont faits quand vous arrivez. Les draps et les serviettes sont compris.</p>
+      </div>
+      <!-- Les lits sont dessinés à la même échelle : 1 unité = 1 cm. -->
+      <figure class="cousins">
+        <img src="img/cousins-800.webp" srcset="img/cousins-800.webp 800w, img/cousins-1400.webp 1400w" sizes="(max-width: 60rem) 100vw, 46vw" width="1400" height="934" loading="lazy" alt="Un lit aux draps de lin bleu, une chaise en bois en guise de table de nuit.">
+        <figcaption>
+          <svg viewBox="0 0 160 200" aria-hidden="true"><path d="M1 1h158v198H1z"/><path d="M14 14h60v36H14zM86 14h60v36H86z"/></svg>
+          <h3>La chambre des cousins</h3>
+          <p>À l’étage. Un lit de 160, assez large pour deux cousins qui bougent.</p>
+        </figcaption>
+      </figure>
+      <figure class="bleue">
+        <img src="img/chambre-800.webp" srcset="img/chambre-800.webp 800w, img/chambre-1440.webp 1440w" sizes="(max-width: 60rem) 80vw, 32vw" width="1440" height="1800" loading="lazy" alt="La chambre bleue : une tête de lit blanche sculptée et des gravures anciennes au mur.">
+        <figcaption>
+          <svg viewBox="0 0 160 200" aria-hidden="true"><path d="M1 1h158v198H1z"/><path d="M14 14h60v36H14zM86 14h60v36H86z"/></svg>
+          <h3>La bleue</h3>
+          <p>En bas, côté jardin. Un lit de 160. Le soleil arrive vers huit heures, sauf si vous tirez le contrevent.</p>
+        </figcaption>
+      </figure>
+      <figure class="toit">
+        <img src="img/toit-600.webp" srcset="img/toit-600.webp 600w, img/toit-1000.webp 1000w" sizes="(max-width: 60rem) 70vw, 22vw" width="1000" height="1250" loading="lazy" alt="Un lit blanc en fer sous un plafond en pente, contre un mur de planches blanches.">
+        <figcaption>
+          <svg viewBox="0 0 140 200" aria-hidden="true"><path d="M1 1h138v198H1z"/><path d="M12 14h52v36H12zM76 14h52v36H76z"/></svg>
+          <h3>Sous le toit</h3>
+          <p>À l’étage. Un lit de 140 et un plafond en pente : les grands se lèvent du côté droit.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="environs" class="environs">
+      <h2>Le pain est à huit minutes à pied.</h2>
+      <ol>
+        <li class="noyers">
+          <img src="img/noyers-600.webp" srcset="img/noyers-600.webp 600w, img/noyers-1000.webp 1000w" sizes="(max-width: 60rem) 80vw, 22vw" width="1000" height="667" loading="lazy" alt="Un chemin blanc bordé de noyers, au soleil.">
+          <div><h3>Les noyers</h3><p class="temps">2 min à pied</p>
+          <p>Le chemin part derrière la maison. La boucle prend une heure, sans une voiture.</p></div>
+        </li>
+        <li class="village">
+          <div><h3>Roquevignac</h3><p class="temps">8 min à pied</p>
+          <p>Une boulangerie, une épicerie et un café. Tout ferme le lundi : prenez votre pain le dimanche.</p></div>
+        </li>
+        <li class="riviere">
+          <img src="img/canoes-600.webp" srcset="img/canoes-600.webp 600w, img/canoes-900.webp 900w" sizes="(max-width: 60rem) 60vw, 18vw" width="900" height="1170" loading="lazy" alt="Des canoës rouges et verts tirés sur la rive.">
+          <div><h3>La rivière</h3><p class="temps">10 min en voiture</p>
+          <p>On loue des canoës d’avril à octobre. Partez avant dix heures, vous serez seuls.</p></div>
+        </li>
+        <li class="marche">
+          <img src="img/marche-600.webp" srcset="img/marche-600.webp 600w, img/marche-1000.webp 1000w" sizes="(max-width: 60rem) 60vw, 18vw" width="1000" height="1000" loading="lazy" alt="Des cagettes de tomates rouges, vertes et jaunes sur un étal.">
+          <div><h3>Le marché</h3><p class="temps">20 min en voiture</p>
+          <p>Le samedi matin. Pour les tomates, choisissez l’étal le plus en désordre.</p></div>
+        </li>
+        <li class="grottes">
+          <div><h3>Grottes et châteaux</h3><p class="temps">35 min en voiture</p>
+          <p>L’été, réservez les grottes avant de venir. On vous donne notre liste.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="tarifs" class="tarifs">
+      <div class="annonce">
+        <h2>Le prix suit la saison, pas le nombre de dormeurs.</h2>
+        <p>Vous louez toute la maison, pour une semaine, que vous soyez deux ou six.</p>
+      </div>
+      <!-- --mois : largeur de la planche. --prix : sa hauteur, à l'échelle des vrais prix. -->
+      <ol class="saisons">
+        <li style="--mois: 3; --prix: 690"><strong>690 €</strong> <span>Janvier à mars</span></li>
+        <li class="douce" style="--mois: 3; --prix: 860"><strong>860 €</strong> <span>Avril à juin</span></li>
+        <li class="ete" style="--mois: 2; --prix: 1150"><strong>1 150 €</strong> <span>Juillet et août</span></li>
+        <li class="douce" style="--mois: 2; --prix: 860"><strong>860 €</strong> <span>Septembre, octobre</span></li>
+        <li style="--mois: 2; --prix: 690"><strong>690 €</strong> <span>Novembre, décembre</span></li>
+      </ol>
+      <div class="conditions">
+        <p class="compris"><strong>Dans le prix :</strong> les draps, les serviettes, l’électricité, le bois du poêle, le wifi et le ménage de fin de séjour.</p>
+        <p><strong>En plus :</strong> la taxe de séjour, au tarif de la commune, et 30 € la semaine si vous venez avec un chien.</p>
+        <p><strong>Pour réserver :</strong> 30 % d’acompte, le reste un mois avant. La caution est de 400 €, rendue sous une semaine.</p>
+      </div>
+    </section>
+
+    <section id="demande" class="reservation mur">
+      <h2>Dites-nous quand vous venez.</h2>
+      <div class="formulaire">
+        <!-- method="dialog" : sans JavaScript, le bouton ne fait rien et aucune donnée ne passe dans l’adresse. -->
+        <form method="dialog">
+          <p class="champ"><label for="arrivee">Arrivée</label><input id="arrivee" name="arrivee" type="date" required></p>
+          <p class="champ"><label for="depart">Départ</label><input id="depart" name="depart" type="date" required></p>
+          <p class="champ"><label for="adultes">Adultes</label><select id="adultes" name="adultes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></p>
+          <p class="champ"><label for="enfants">Enfants</label><select id="enfants" name="enfants"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></p>
+          <p class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required></p>
+          <p class="champ"><label for="email">Votre e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></p>
+          <p class="champ large"><label for="mot">Une question, un chien, un bébé ? <span>(facultatif)</span></label><textarea id="mot" name="mot" rows="3"></textarea></p>
+          <p class="envoi large"><button class="bouton" type="submit">Envoyer ma demande</button> <span><b>Le séjour est réservé seulement après notre confirmation.</b> Démo : rien ne sera envoyé.</span></p>
+        </form>
+        <div class="lettre" hidden>
+          <h3 tabindex="-1">Ceci est une démo : rien n’a été envoyé.</h3>
+          <p>Sur votre vrai site, cette demande arriverait dans votre boîte mail, et vous confirmeriez au client.</p>
+          <figure>
+            <figcaption>Aperçu du mail reçu</figcaption>
+            <p class="objet" id="objet"></p>
+            <p class="corps" id="message"></p>
+          </figure>
+        </div>
+        <noscript><p class="note">Le formulaire a besoin de JavaScript. Vous pouvez aussi nous appeler.</p></noscript>
+      </div>
+      <div class="acces">
+        <h3>Arriver et repartir</h3>
+        <p>Du samedi 16 h au samedi 10 h. Hors juillet et août, proposez un autre jour.</p>
+        <h3>En voiture</h3>
+        <p>Comptez environ deux heures depuis Bordeaux ou Toulouse. À Roquevignac, prenez à gauche après le lavoir. C’est la maison aux volets bleus. L’adresse exacte vient avec la confirmation.</p>
+        <h3>En train</h3>
+        <p>La gare est à 25 minutes. Donnez-nous l’heure du train, on vient vous chercher.</p>
+        <h3>Par téléphone</h3>
+        <p><button class="grand-tel" type="button" popovertarget="appel">05 36 49 17 42</button><br>Plutôt le soir, après 18 h.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <a class="nom" href="#haut">Maison Contrevent</a>
+    <p>Le gîte, le village, les prix et le numéro de téléphone sont inventés. Démo réalisée par Simon Vallée, qui crée des sites adaptés à votre activité. <a href="../../#gite">Revenir à son site</a></p>
+    <a href="#haut">Remonter en haut</a>
+  </footer>
+
+  <!-- « Appeler » ne compose pas le numéro inventé : il ouvre ce message. Pour un vrai client, remettre un lien tel: avec son numéro. -->
+  <div class="demo-appel" id="appel" popover role="dialog" aria-labelledby="appel-texte">
+    <p id="appel-texte">Démo&nbsp;: sur votre vrai site, ce bouton appellerait votre entreprise.</p>
+    <button class="bouton" type="button" popovertarget="appel" popovertargetaction="hide" autofocus>Fermer</button>
+  </div>
+  <script src="page.js"></script>
+</body>
+</html>

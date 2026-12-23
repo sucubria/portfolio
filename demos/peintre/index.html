@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- Démo : entreprise inventée, à ne pas référencer. Photos et licences : mentions légales du site. -->
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sans cette ligne, un iPhone transforme le numéro inventé en lien d’appel. -->
+  <meta name="format-detection" content="telephone=no">
+  <title>Jusqu’aux Plinthes, peintres en bâtiment à Montaubray (démo)</title>
+  <meta name="description" content="Démo d'un site de peintre en bâtiment. Jusqu’aux Plinthes est une entreprise inventée.">
+  <meta name="theme-color" content="#2b5a47">
+  <!-- Le mur blanc se repeint seulement à la première visite. Sans ce script, il est déjà peint. -->
+  <script>try { if (!sessionStorage.getItem('mur-peint')) document.documentElement.classList.add('neuf'); sessionStorage.setItem('mur-peint', 'oui'); } catch { /* stockage refusé */ }</script>
+  <link rel="preload" href="polices/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="masque.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <p class="bandeau"><strong>Démo.</strong> Cette entreprise est inventée. <a href="../../#peintre">Revenir au site de Simon Vallée</a></p>
+
+  <header class="entete">
+    <a class="nom" href="#haut">Jusqu’aux Plinthes <span>Peinture en bâtiment</span></a>
+    <button class="ouvrir-menu" type="button" popovertarget="menu">Menu</button>
+    <nav id="menu" aria-label="Menu" popover>
+      <button class="fermer" type="button" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+      <a href="#travaux">Ce qu’on peint</a>
+      <a href="#exemples">Exemples</a>
+      <a href="#chantier">Le chantier</a>
+      <a href="#zone">Où on va</a>
+    </nav>
+    <button class="tel" type="button" popovertarget="appel">Appeler le 06&nbsp;39&nbsp;98&nbsp;25&nbsp;60</button>
+  </header>
+
+  <main id="haut">
+    <div class="piece">
+      <div class="vue">
+        <picture>
+          <source media="(max-width: 52rem)" srcset="img/piece-telephone.webp" width="1200" height="2790">
+          <img src="img/piece-1440.webp" srcset="img/piece-1440.webp 1440w, img/piece-2560.webp 2560w" sizes="max(100vw, 178vh)" width="2560" height="1442" fetchpriority="high" alt="Exemple de pièce : un grand mur traversé par le soleil d’une fenêtre, une plinthe blanche, un fauteuil jaune et une plante.">
+        </picture>
+        <!-- Tout ce qui est dans .mur est peint sur le mur de la photo : la lumière, les ombres, la plante et le fauteuil passent devant. Seulement la couleur et le titre. -->
+        <div class="mur">
+          <div class="couche" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h1><span>Ce mur</span> <span>était</span> <span>blanc</span> <span>ce matin.</span></h1>
+        </div>
+        <fieldset class="essais">
+          <legend>Touchez une couleur, on repeint le mur.</legend>
+          <div class="touches">
+            <label class="sapin"><input type="radio" id="mur-sapin" name="couleur" autocomplete="off" value="Vert sapin" checked><i></i>Sapin</label>
+            <label class="olive"><input type="radio" id="mur-olive" name="couleur" autocomplete="off" value="Vert olive"><i></i>Olive</label>
+            <label class="brique"><input type="radio" id="mur-brique" name="couleur" autocomplete="off" value="Rouge brique"><i></i>Brique</label>
+            <label class="figue"><input type="radio" id="mur-figue" name="couleur" autocomplete="off" value="Violet figue"><i></i>Figue</label>
+            <label class="canard"><input type="radio" id="mur-canard" name="couleur" autocomplete="off" value="Bleu canard"><i></i>Canard</label>
+            <label class="ardoise"><input type="radio" id="mur-ardoise" name="couleur" autocomplete="off" value="Gris ardoise"><i></i>Ardoise</label>
+          </div>
+          <!-- Lien direct vers une couleur, comme /demos/peintre/#brique. Après une actualisation ou un retour, la dernière couleur choisie. Le mur a la bonne couleur dès le premier affichage. -->
+          <script>{
+            const touche = (nom) => document.querySelector(`.touches input[id="mur-${String(nom).replace(/\W/g, '')}"]`), lien = touche(location.hash.slice(1));
+            let gardee; try { gardee = touche(sessionStorage.getItem('peinture')); } catch { /* stockage refusé */ }
+            const arrivee = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+            const choisie = arrivee ? lien ?? gardee : gardee ?? lien;
+            if (choisie) choisie.checked = true;
+          }</script>
+          <p>Votre écran change un peu les couleurs. Avant de choisir, on fait un essai chez vous, sur le mur.</p>
+        </fieldset>
+      </div>
+
+      <div class="accroche">
+        <p>Peintres en bâtiment à Montaubray et 25&nbsp;km autour. On bouche les trous, on peint, on remet les meubles et on balaie.</p>
+        <a class="bouton" href="#devis">Demander un devis</a>
+      </div>
+    </div>
+
+    <!-- Un mur vu de face, du haut vers le bas : les lignes suivent l’ordre du chantier. -->
+    <section class="travaux" id="travaux">
+      <div class="annonce">
+        <h2>Du plafond aux&nbsp;plinthes.</h2>
+        <p>On descend toujours dans cet ordre. Une goutte du plafond ne tombe jamais sur un mur fini.</p>
+      </div>
+      <ol class="coupe">
+        <li class="plafonds"><h3>Les plafonds</h3><p>On bouche les fissures, puis on passe deux couches de blanc mat. Une auréole d’humidité&nbsp;? On cherche d’où elle vient avant de la couvrir.</p></li>
+        <li class="murs"><h3>Les murs</h3><p>On décolle le vieux papier peint, on bouche, on ponce et on dépoussière. Ensuite, une sous-couche et deux couches de couleur. Les caches des prises, on les démonte.</p><i class="interrupteur" aria-hidden="true"></i></li>
+        <li class="boiseries"><h3>Les portes, les fenêtres et les radiateurs</h3><p>On dégraisse et on ponce avant de laquer. Les poignées, on les démonte aussi. La nuit, vos portes restent ouvertes pour sécher.</p></li>
+        <li class="plinthes"><h3>Les plinthes</h3><p>En dernier, au pinceau et à genoux. C’est là qu’on voit si un chantier est fini. D’où notre nom.</p></li>
+      </ol>
+      <div class="sol"><h3>Ce qu’on ne fait pas</h3><p>Les façades, les toitures, les sols et la pose de papier peint. On vous le dit ici, ça vous évite un appel.</p></div>
+    </section>
+
+    <!-- La photo ouverte est celle de la couleur choisie : style.css s’en occupe. page.js permet de choisir en touchant une photo. -->
+    <section class="exemples" id="exemples">
+      <div class="annonce">
+        <h2>Votre couleur, avec des meubles devant.</h2>
+        <div>
+          <p><strong>Ce sont des photos d’illustration, pas nos chantiers.</strong> Touchez-en une, toute la page prend une couleur proche.</p>
+          <p>Démo&nbsp;: sur votre vrai site, on verrait vos chantiers, avec l’accord de vos clients.</p>
+        </div>
+      </div>
+      <!-- Sur téléphone seulement : la photo choisie, en grand. Les six vignettes dessous ne changent jamais de place. -->
+      <div class="grande" aria-hidden="true"><div class="sapin"><img src="img/sapin-700.webp" srcset="img/sapin-700.webp 700w, img/sapin-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 45vw" width="1200" height="1200" loading="lazy" alt="Photo d’illustration : une salle à manger claire aux murs verts, avec une plinthe blanche, une table en bois et un lustre doré."><span><b>Sapin</b> <small>dans une salle à manger</small></span></div></div>
+      <div class="nuancier" role="group" aria-label="Choisir une couleur avec une photo">
+        <button type="button" class="sapin" value="Vert sapin" aria-pressed="true"><img src="img/sapin-700.webp" srcset="img/sapin-700.webp 700w, img/sapin-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 45vw" width="1200" height="1200" loading="lazy" alt="Photo d’illustration : une salle à manger claire aux murs verts, avec une plinthe blanche, une table en bois et un lustre doré."><span><b>Sapin</b> <small>dans une salle à manger</small></span></button>
+        <button type="button" class="olive" value="Vert olive" aria-pressed="false"><img src="img/olive-700.webp" srcset="img/olive-700.webp 700w, img/olive-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 45vw" width="1200" height="1200" loading="lazy" alt="Photo d’illustration : une chambre au mur vert olive, avec une petite table et un miroir rond."><span><b>Olive</b> <small>dans une chambre</small></span></button>
+        <button type="button" class="brique" value="Rouge brique" aria-pressed="false"><img src="img/brique-700.webp" srcset="img/brique-700.webp 700w, img/brique-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 45vw" width="1200" height="1200" loading="lazy" alt="Photo d’illustration : un mur rouge brique et sa plinthe blanche, avec des branches fleuries sur un tabouret."><span><b>Brique</b> <small>dans une entrée</small></span></button>
+        <button type="button" class="figue" value="Violet figue" aria-pressed="false"><img src="img/figue-700.webp" srcset="img/figue-700.webp 700w, img/figue-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 45vw" width="1200" height="1200" loading="lazy" alt="Photo d’illustration : un mur violet figue près d’une fenêtre, avec un vase de fleurs."><span><b>Figue</b> <small>près d’une fenêtre</small></span></button>
+        <button type="button" class="canard" value="Bleu canard" aria-pressed="false"><img src="img/canard-700.webp" srcset="img/canard-700.webp 700w, img/canard-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 45vw" width="1200" height="1200" loading="lazy" alt="Photo d’illustration : un petit bureau aux murs et aux étagères bleu canard."><span><b>Canard</b> <small>dans un bureau</small></span></button>
+        <button type="button" class="ardoise" value="Gris ardoise" aria-pressed="false"><img src="img/ardoise-700.webp" srcset="img/ardoise-700.webp 700w, img/ardoise-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 45vw" width="1200" height="1200" loading="lazy" alt="Photo d’illustration : une chambre au mur gris ardoise, avec une lampe ronde."><span><b>Ardoise</b> <small>dans une chambre</small></span></button>
+      </div>
+    </section>
+
+    <section class="chantier" id="chantier">
+      <figure>
+        <img src="img/canape-700.webp" srcset="img/canape-700.webp 700w, img/canape-1200.webp 1200w" sizes="(max-width: 52rem) 100vw, 42vw" width="1200" height="1500" loading="lazy" alt="Un salon pendant des travaux : le canapé et le fauteuil sont sous une bâche transparente.">
+        <figcaption>Photo d’illustration</figcaption>
+      </figure>
+      <div class="reponses">
+        <h2>Le soir, vous retrouvez votre canapé.</h2>
+        <dl>
+          <div><dt>Et la poussière&nbsp;?</dt><dd>La ponceuse est branchée sur un aspirateur. On couvre le sol, on scotche le bas des portes et on balaie tous les soirs.</dd></div>
+          <div><dt>Et mes meubles&nbsp;?</dt><dd>On les pousse au milieu, sous une bâche. On prend une photo avant, pour tout remettre à la même place. Vous rangez seulement ce qui est fragile.</dd></div>
+          <div><dt>Vous venez à quelle heure&nbsp;?</dt><dd>De 8&nbsp;h à 17&nbsp;h, du lundi au vendredi. Si on a dix minutes de retard, vous recevez un message.</dd></div>
+          <div><dt>Ça va sentir&nbsp;?</dt><dd>Un peu, le premier soir. On travaille avec des peintures à l’eau et on aère. Pour une chambre, prévoyez de dormir une nuit dans une autre pièce.</dd></div>
+          <div><dt>Et si ça prend du retard&nbsp;?</dt><dd>La date de fin est écrite sur le devis. Si un mur sèche mal, on vous le dit le jour même, avec la nouvelle date.</dd></div>
+          <div><dt>Et si le prix change&nbsp;?</dt><dd>Jamais sans vous. Si on trouve un problème sous le papier peint, on s’arrête, on vous le montre et on écrit le prix. On continue seulement si vous signez.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="zone" id="zone">
+      <div class="trajets">
+        <h2>On tourne autour du pot, jusqu’à 25&nbsp;km.</h2>
+        <p>Au milieu, c’est Montaubray et notre atelier. Dans le rond, le déplacement est compris dans le devis.</p>
+        <p>Vous êtes juste au bord&nbsp;? Appelez, on ne sortira pas le mètre.</p>
+        <p>Vous êtes plus loin&nbsp;? Pour une maison entière, on fait la route. Pour un seul mur, non.</p>
+      </div>
+      <!-- Le rond laissé par un pot de peinture. Son bord est à 25 km : chaque commune est placée à sa distance (--d) et dans sa direction (--a, 0 = nord). -->
+      <div class="rond">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <filter id="bave" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+          <!-- Deux cercles un peu décalés : le trait est plus épais là où le pot a coulé. -->
+          <g fill="currentColor" filter="url(#bave)">
+            <path fill-rule="evenodd" d="M9 200a191 191 0 1 0 382 0a191 191 0 1 0 -382 0ZM22 195a182 182 0 1 0 364 0a182 182 0 1 0 -364 0Z"/>
+            <circle cx="62" cy="372" r="5"/><circle cx="47" cy="357" r="2.5"/>
+          </g>
+        </svg>
+        <ul aria-label="Distances depuis Montaubray">
+          <li class="centre" style="--d:0;--a:0deg"><b>Montaubray</b></li>
+          <li class="large" style="--d:12;--a:100deg"><b>Fontaubray</b> <span>12&nbsp;km</span></li>
+          <li style="--d:13;--a:187deg"><b>Les Ormettes</b> <span>13&nbsp;km</span></li>
+          <li class="large" style="--d:16;--a:138deg"><b>Pont-l’Orge</b> <span>16&nbsp;km</span></li>
+          <li style="--d:16;--a:310deg"><b>Lormeval</b> <span>16&nbsp;km</span></li>
+          <li class="large" style="--d:15;--a:245deg"><b>Clairvignes</b> <span>15&nbsp;km</span></li>
+          <li style="--d:17;--a:52deg"><b>Castelorme</b> <span>17&nbsp;km</span></li>
+          <li style="--d:20;--a:0deg"><b>Saint-Aubrin</b> <span>20&nbsp;km</span></li>
+          <li class="dehors" style="--d:34;--a:43deg"><b>Sainte-Ombrine</b> <span>34&nbsp;km</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="devis" id="devis">
+      <h2>Le prix, on le donne devant vos murs.</h2>
+      <div class="appel">
+        <h3>Le plus simple, c’est d’appeler.</h3>
+        <button class="bouton" type="button" popovertarget="appel">Appeler le 06&nbsp;39&nbsp;98&nbsp;25&nbsp;60</button>
+        <p>Du lundi au vendredi, de 8&nbsp;h à 18&nbsp;h. Si on est en haut de l’escabeau, laissez un message. On rappelle le soir même.</p>
+        <p>Ensuite, on passe voir vos murs et on vous envoie un devis écrit. La visite et le devis sont gratuits, et vous pouvez dire non.</p>
+      </div>
+      <div class="ecrire">
+        <h3>Ou envoyez votre demande, même quand on est sur l’escabeau.</h3>
+        <!-- method="dialog" : sans JavaScript, le bouton ne fait rien et aucune donnée ne passe dans l’adresse. -->
+        <form id="demande" method="dialog">
+          <p class="champ"><label for="piece">Ce qu’il faut peindre</label><select id="piece" name="piece" required><option value="">Choisissez</option><option>Une chambre</option><option>Un salon</option><option>Une cuisine</option><option>Une salle de bains</option><option>Une entrée ou un couloir</option><option>Une cage d’escalier</option><option>Plusieurs pièces</option></select></p>
+          <p class="champ"><label for="surface">Surface au sol, à peu près</label><select id="surface" name="surface" required><option value="">Choisissez</option><option>Moins de 10&nbsp;m²</option><option>10 à 20&nbsp;m²</option><option>20 à 40&nbsp;m²</option><option>Plus de 40&nbsp;m²</option><option>Je ne sais pas</option></select></p>
+          <fieldset class="etats">
+            <legend>Vos murs aujourd’hui</legend>
+            <div class="cases">
+              <label><input type="radio" name="etat" value="Propres" required><svg viewBox="0 0 80 56" aria-hidden="true"></svg>Propres</label>
+              <label><input type="radio" name="etat" value="Avec des trous"><svg viewBox="0 0 80 56" aria-hidden="true"><path d="M20 15h.1M52 11h.1M36 33h.1M63 37h.1M15 42h.1" stroke-width="6"/><path d="M20 19v5M63 41v4"/></svg>Avec des trous</label>
+              <label><input type="radio" name="etat" value="Fissurés ou tachés"><svg viewBox="0 0 80 56" aria-hidden="true"><path d="M22 -2l5 11-7 9 9 10-5 8 6 9-4 13M29 28l10 3 4 6"/><path d="M55 12c5-4 14-2 15 4s-2 10-8 10-12-9-7-14Z"/></svg>Fissurés ou tachés</label>
+              <label><input type="radio" name="etat" value="Avec du papier peint"><svg viewBox="0 0 80 56" aria-hidden="true"><path d="M13 -2v60M27 -2v60M41 -2v60M55 -2v32M69 -2v18M80 14L50 58" /></svg>Avec du papier peint</label>
+            </div>
+          </fieldset>
+          <p class="champ teinte"><label for="couleur">Votre couleur</label><i aria-hidden="true"></i><select id="couleur" name="couleur" autocomplete="off"><option>Vert sapin</option><option>Vert olive</option><option>Rouge brique</option><option>Violet figue</option><option>Bleu canard</option><option>Gris ardoise</option><option>Une autre couleur</option><option>Je ne sais pas encore</option></select></p>
+          <p class="champ"><label for="commune">Votre commune</label><input id="commune" name="commune" autocomplete="address-level2" required pattern=".*\S.*" maxlength="60"></p>
+          <p class="champ"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required pattern=".*\S.*" maxlength="60"></p>
+          <p class="champ"><label for="tel">Votre téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" required maxlength="24"></p>
+          <p class="envoi"><button class="bouton" type="submit">Envoyer ma demande</button> <span><b>Le prix est donné seulement après avoir vu vos murs.</b> Démo&nbsp;: rien ne sera envoyé.</span></p>
+        </form>
+        <noscript><p>Cette demande a besoin de JavaScript. Vous pouvez aussi nous appeler.</p></noscript>
+        <div class="lettre" hidden>
+          <h3 tabindex="-1">Ceci est une démo&nbsp;: rien n’a été envoyé.</h3>
+          <p>Sur votre vrai site, cette demande arriverait dans votre boîte mail, et vous rappelleriez le client.</p>
+          <figure>
+            <figcaption>Aperçu du mail reçu</figcaption>
+            <p class="objet" id="objet"></p>
+            <p class="corps" id="message"></p>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <a class="nom" href="#haut">Jusqu’aux Plinthes</a>
+    <p>L’entreprise, les communes, les horaires et le numéro de téléphone sont inventés. Démo réalisée par Simon Vallée, qui crée des sites adaptés à votre activité. <a href="../../#peintre">Revenir à son site</a></p>
+    <a href="#haut">Remonter en haut</a>
+  </footer>
+
+  <!-- « Appeler » ne compose pas le numéro inventé : il ouvre ce message. Pour un vrai client, remettre un lien tel: avec son numéro. -->
+  <div class="demo-appel" id="appel" popover role="dialog" aria-labelledby="appel-texte">
+    <p id="appel-texte">Démo&nbsp;: sur votre vrai site, ce bouton appellerait votre entreprise.</p>
+    <button class="bouton" type="button" popovertarget="appel" popovertargetaction="hide" autofocus>Fermer</button>
+  </div>
+
+  <!-- Sur téléphone, ces deux boutons restent toujours en bas de l’écran. -->
+  <div class="toujours">
+    <button class="bouton contour" type="button" popovertarget="appel">Appeler</button>
+    <a class="bouton" href="#devis">Demander un devis</a>
+  </div>
+</body>
+</html>

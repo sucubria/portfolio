@@ -2,412 +2,220 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Salicorne — Bistrot marin face au port de Saint-Nazaire</title>
-  <meta name="description" content="Bistrot marin à Saint-Nazaire : cuisine du marché, poissons de la criée et produits de la presqu’île. Menu du midi, terrasse face au port, réservation en ligne.">
-  <!-- Démonstration : restaurant fictif, exclu des moteurs de recherche. -->
+  <!-- Démo : restaurant inventé, à ne pas référencer. Photos et licences : mentions légales du site. -->
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://simonvallee.fr/demos/restaurant/">
-  <link rel="alternate" hreflang="fr" href="https://simonvallee.fr/demos/restaurant/">
-  <link rel="alternate" hreflang="en" href="https://simonvallee.fr/demos/restaurant/en/">
-  <link rel="alternate" hreflang="x-default" href="https://simonvallee.fr/demos/restaurant/">
-  <meta name="theme-color" content="#10241f">
-  <meta property="og:type" content="restaurant.restaurant">
-  <meta property="og:title" content="Salicorne — Bistrot marin à Saint-Nazaire">
-  <meta property="og:description" content="Cuisine du marché et produits de la mer, face au port. Réservation en ligne.">
-  <meta property="og:url" content="https://simonvallee.fr/demos/restaurant/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=70">
-  <meta property="og:locale" content="fr_FR">
-  <meta property="og:locale:alternate" content="en_GB">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preload" href="../../assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sans cette ligne, un iPhone transforme le numéro inventé en lien d’appel. -->
+  <meta name="format-detection" content="telephone=no">
+  <title>Aux Deux Pareils, restaurant à Vaubrèche (démo)</title>
+  <meta name="description" content="Démo d'un site de restaurant. Aux Deux Pareils est un restaurant inventé.">
+  <meta name="theme-color" content="#4a0d22">
+  <link rel="preload" href="polices/savate-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="polices/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="../../assets/css/demo-banner.css">
-  <script>document.documentElement.classList.add("js");</script>
-  <script src="../../assets/js/main.js" defer></script>
-  <script src="../../assets/js/forms.js" defer></script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Salicorne",
-    "description": "Bistrot marin à Saint-Nazaire (restaurant fictif de démonstration).",
-    "url": "https://simonvallee.fr/demos/restaurant/",
-    "telephone": "+33261913780",
-    "servesCuisine": ["Française", "Poissons et fruits de mer"],
-    "priceRange": "€€",
-    "acceptsReservations": "True",
-    "menu": "https://simonvallee.fr/demos/restaurant/#carte",
-    "image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=70",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "3 quai de l’Exemple",
-      "postalCode": "44600",
-      "addressLocality": "Saint-Nazaire",
-      "addressCountry": "FR"
-    },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "12:00", "closes": "14:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "19:00", "closes": "22:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "14:30" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "19:00", "closes": "22:30" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "15:00" }
-    ]
-  }
-  </script>
+  <script src="horaires.js" defer></script>
+  <script src="page.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <p class="bandeau"><strong>Démo.</strong> Ce restaurant est inventé. <a href="../../#restaurant">Revenir au site de Simon Vallée</a></p>
 
-  <aside class="demo-banner" aria-label="Site de démonstration">
-    <span class="demo-banner__tag">Démo</span>
-    <span>Site de démonstration — restaurant fictif. Réalisé par <a href="../../">Simon Vallée</a>.</span>
-  </aside>
-
-  <header class="header">
-    <div class="wrap header__inner">
-      <a class="logo" href="./">
-        <strong>Salicorne</strong>
-        <small>Bistrot marin · Saint-Nazaire</small>
-      </a>
-      <nav class="nav" id="menu" aria-label="Navigation principale">
-        <ul>
-          <li><a href="#carte">La carte</a></li>
-          <li><a href="#horaires">Horaires &amp; accès</a></li>
-          <li><a href="#galerie">Galerie</a></li>
-          <li><a href="#reserver">Réserver</a></li>
-        </ul>
-      </nav>
-      <div class="lang" role="group" aria-label="Langue">
-        <span aria-current="true">FR</span>
-        <a href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>
-      </div>
-      <a class="btn btn--primary" href="#reserver">Réserver</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" data-nav-toggle>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        <span class="visually-hidden">Menu</span>
-      </button>
-    </div>
+  <header class="entete">
+    <a class="nom" href="#haut">Aux Deux Pareils</a>
+    <button class="ouvrir-menu" type="button" popovertarget="menu">Menu</button>
+    <nav id="menu" aria-label="Menu" popover>
+      <button class="fermer" type="button" popovertarget="menu" popovertargetaction="hide">Fermer</button>
+      <a href="#carte">La carte</a>
+      <a href="#maison">La maison</a>
+      <a href="#venir">Venir</a>
+      <a class="mobile" href="#reserver">Réserver une table</a>
+      <button class="mobile" type="button" popovertarget="appel">04 65 71 28 40</button>
+    </nav>
+    <button class="tel" type="button" popovertarget="appel">04 65 71 28 40</button>
   </header>
 
-  <main id="contenu">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__media" data-fallback-box>
-        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1600&amp;q=70"
-             srcset="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w,
-                     https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=1600&amp;q=70 1600w,
-                     https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&amp;fit=crop&amp;w=2400&amp;q=65 2400w"
-             sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" data-fallback>
-      </div>
-      <div class="wrap">
-        <div class="hero__content">
-          <p class="hero__kicker">Bistrot marin · Saint-Nazaire</p>
-          <h1 id="hero-title">Cuisine du marché, <em>face au port</em></h1>
-          <p class="hero__lead">Poissons de la criée, légumes de la presqu’île et vins de Loire, servis sans chichis dans une salle lumineuse ouverte sur les quais.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary" href="#reserver">Réserver une table</a>
-            <a class="btn btn--light" href="#carte">Voir la carte</a>
-          </div>
-          <ul class="hero__facts">
-            <li>Du mardi au dimanche</li>
-            <li>Terrasse face au port</li>
-            <li>Menu du midi 21&nbsp;€</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <main id="haut">
+    <div class="table">
+      <h1><span>La même chose</span> <span>que le voisin,</span> <span>s’il vous plaît.</span></h1>
 
-    <section class="section" aria-labelledby="story-title">
-      <div class="wrap story">
-        <div class="story__text">
-          <p class="kicker">La maison</p>
-          <h2 id="story-title">Le goût de l’estuaire</h2>
-          <p>Chaque matin, notre cheffe choisit le poisson à la criée, les légumes chez les maraîchers voisins et le sel à Guérande.</p>
-          <p>La carte change au rythme des arrivages et des saisons&nbsp;: une cuisine franche, généreuse, pensée pour être partagée. Le midi, un menu court et rapide&nbsp;; le soir, on prend le temps, le regard tourné vers les bateaux.</p>
-          <p class="signature">Louise, cheffe de Salicorne</p>
+      <div class="pratique">
+        <p class="etat" id="etat">Ouvert midi et soir.</p>
+        <p>Du mardi au samedi, de 12&nbsp;h à&nbsp;14&nbsp;h et de 19&nbsp;h à&nbsp;21&nbsp;h&nbsp;30.</p>
+        <a class="bouton" href="#reserver">Réserver une table</a>
+      </div>
+
+      <div class="scene">
+        <div class="place">
+          <img class="fourchette" src="img/fourchette.webp" width="152" height="873" alt="">
+          <div class="assiette" id="assiette">
+            <img src="img/poulet-720.webp" srcset="img/poulet-720.webp 720w, img/poulet-1100.webp 1100w" sizes="(max-width: 60rem) 90vw, 40vw" width="1100" height="1100" fetchpriority="high" alt="Votre assiette : une cuisse de poulet rôtie, des carottes et des brocolis.">
+          </div>
+          <img class="couteau" src="img/couteau.webp" width="146" height="927" alt="">
         </div>
-        <div class="story__art" aria-hidden="true">
-          <svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice">
-            <defs>
-              <g id="stem"><rect x="-6" y="-22" width="12" height="22" rx="6"/><rect x="-5.5" y="-44" width="11" height="21" rx="5.5"/><rect x="-5" y="-65" width="10" height="20" rx="5"/><rect x="-4.5" y="-85" width="9" height="19" rx="4.5"/><rect x="-4" y="-103" width="8" height="17" rx="4"/></g>
-            </defs>
-            <circle cx="138" cy="72" r="30" fill="#c8553d"/>
-            <g fill="#8fb28a">
-              <use href="#stem" transform="translate(100 252)"/>
-              <use href="#stem" transform="translate(100 208) rotate(-32) scale(.8)"/>
-              <use href="#stem" transform="translate(100 186) rotate(28) scale(.7)"/>
-              <use href="#stem" transform="translate(70 252) rotate(-14) scale(.9)"/>
-              <use href="#stem" transform="translate(66 214) rotate(-44) scale(.6)"/>
-              <use href="#stem" transform="translate(134 252) rotate(16) scale(.85)"/>
-              <use href="#stem" transform="translate(146 220) rotate(42) scale(.55)"/>
-            </g>
-            <g fill="none" stroke="#f5efe4" stroke-linecap="round" opacity=".35" stroke-width="2">
-              <path d="M20 232 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-              <path d="M30 242 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/>
-            </g>
-          </svg>
+
+        <div class="voisins" id="voisins" role="group" aria-label="Les assiettes des voisins : choisir la même">
+          <button type="button" class="tomates" aria-pressed="false" data-alt="des tomates, de la mozzarella et du basilic"><img src="img/tomates-420.webp" width="420" height="420" alt=""><span><b>Tomates, mozzarella et pesto</b> <i>9&nbsp;€</i></span></button>
+          <button type="button" class="poulet" aria-pressed="true" data-alt="une cuisse de poulet rôtie, des carottes et des brocolis"><img src="img/poulet-420.webp" width="420" height="420" alt=""><span><b>Cuisse de poulet rôtie, carottes et brocolis</b> <i>16&nbsp;€</i></span></button>
+          <button type="button" class="poisson" aria-pressed="false" data-alt="un poisson grillé entier, des citrons et une petite salade"><img src="img/poisson-420.webp" width="420" height="420" alt=""><span><b>Poisson du jour, grillé entier au citron</b> <i>21&nbsp;€</i></span></button>
+          <button type="button" class="tartare" aria-pressed="false" data-alt="un tartare de bœuf, un jaune d’œuf et des frites"><img src="img/tartare-420.webp" width="420" height="420" alt=""><span><b>Tartare de bœuf et frites</b> <i>18&nbsp;€</i></span></button>
+          <button type="button" class="crevettes" aria-pressed="false" data-alt="des crevettes sautées et des tomates cerises"><img src="img/crevettes-420.webp" width="420" height="420" alt=""><span><b>Crevettes sautées, tomates cerises</b> <i>19&nbsp;€</i></span></button>
+          <button type="button" class="fraises" aria-pressed="false" data-alt="une tartine à la crème et des fraises"><img src="img/fraises-420.webp" width="420" height="420" alt=""><span><b>Tartine de brioche, crème et fraises</b> <i>8&nbsp;€</i></span></button>
         </div>
       </div>
-    </section>
 
-    <section class="section section--sand" id="carte" aria-labelledby="carte-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="kicker">La carte</p>
-          <h2 id="carte-title">Au fil des saisons</h2>
-          <p>Carte d’automne — elle évolue selon les arrivages du jour.</p>
-        </div>
+      <div class="commande">
+        <p class="plat" id="plat" aria-live="polite"><span>Cuisse de poulet rôtie, carottes et brocolis</span> <strong>16&nbsp;€</strong></p>
+        <p>Chez nous, les tables se touchent presque. Une assiette vous fait envie&nbsp;? Touchez-la, on vous sert la même.</p>
+      </div>
+    </div>
 
-        <div class="menu-lunch">
-          <strong>Menu du midi — 21&nbsp;€</strong>
-          <p>Du mardi au vendredi · entrée + plat ou plat + dessert · 26&nbsp;€ le menu complet</p>
-        </div>
+    <section class="carte" id="carte">
+      <div class="annonce">
+        <h2>Ce que mangent les voisins.</h2>
+        <p>La carte est courte. On a essayé d’enlever le poulet&nbsp;: les voisins ont protesté.</p>
+      </div>
+      <img class="coin haricots" src="img/haricots-420.webp" srcset="img/haricots-420.webp 420w, img/haricots-720.webp 720w" sizes="(max-width: 60rem) 60vw, 26vw" width="720" height="720" loading="lazy" alt="Vue d’en haut, la salade de haricots rouges, maïs et oignon.">
+      <img class="coin tiramisu" src="img/tiramisu-420.webp" srcset="img/tiramisu-420.webp 420w, img/tiramisu-720.webp 720w" sizes="20vw" width="720" height="720" loading="lazy" alt="Vu d’en haut, le tiramisu et sa feuille de menthe.">
 
-        <div class="menu">
-          <div>
-            <h3>Entrées</h3>
-            <ul>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Huîtres de Pen-Bé n°3, les six</span><span class="dish__price">14&nbsp;€</span></div>
-                <p>Mignonnette à l’échalote, pain de seigle et beurre demi-sel</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Tartare de maigre</span><span class="dish__price">13&nbsp;€</span></div>
-                <p>Pomme verte, salicorne et huile de livèche</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Sardines marinées</span><span class="dish__price">11&nbsp;€</span></div>
-                <p>Condiment citron-câpres, pickles d’oignon rouge</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Velouté de potimarron <abbr class="veg" title="Végétarien">V</abbr></span><span class="dish__price">9&nbsp;€</span></div>
-                <p>Noisettes torréfiées, crème crue</p>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3>Plats</h3>
-            <ul>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Poisson du jour de la criée</span><span class="dish__price">24&nbsp;€</span></div>
-                <p>Beurre blanc nantais, légumes du marché</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Cotriade du bistrot</span><span class="dish__price">23&nbsp;€</span></div>
-                <p>Soupe de poissons à la bretonne, pommes de terre, croûtons et rouille</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Moules de bouchot marinières</span><span class="dish__price">18&nbsp;€</span></div>
-                <p>Frites maison et mayonnaise aux herbes</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Risotto aux champignons <abbr class="veg" title="Végétarien">V</abbr></span><span class="dish__price">19&nbsp;€</span></div>
-                <p>Cèpes et champignons de Paris, vieux parmesan</p>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3>Desserts</h3>
-            <ul>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Far breton aux pruneaux</span><span class="dish__price">8&nbsp;€</span></div>
-                <p>Caramel au beurre salé de Guérande</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Tarte fine aux pommes</span><span class="dish__price">9&nbsp;€</span></div>
-                <p>Glace vanille maison</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Mousse au chocolat noir</span><span class="dish__price">8&nbsp;€</span></div>
-                <p>Fleur de sel et tuile croustillante</p>
-              </li>
-              <li class="dish">
-                <div class="dish__top"><span class="dish__name">Fromages affinés</span><span class="dish__price">10&nbsp;€</span></div>
-                <p>Sélection de notre fromager, confiture de cerises noires</p>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <p class="menu-note">Prix nets, service compris. Liste des allergènes disponible sur demande. Vins de Loire au verre et en bouteille.</p>
+      <div class="entrees">
+        <h3>Entrées</h3>
+        <ul>
+          <li data-plat="tomates"><b>Tomates, mozzarella et pesto</b> <i>9&nbsp;€</i></li>
+          <li><b>Salade de haricots rouges, maïs et oignon</b> <i>8&nbsp;€</i></li>
+          <li><b>Œufs mayonnaise</b> <i>6&nbsp;€</i></li>
+        </ul>
+      </div>
+      <div class="plats">
+        <h3>Plats</h3>
+        <ul>
+          <li data-plat="poulet"><b>Cuisse de poulet rôtie, carottes et brocolis</b> <i>16&nbsp;€</i> <span class="repere">Dans votre assiette</span></li>
+          <li data-plat="tartare"><b>Tartare de bœuf et frites</b> <i>18&nbsp;€</i></li>
+          <li data-plat="crevettes"><b>Crevettes sautées, tomates cerises</b> <i>19&nbsp;€</i></li>
+          <li data-plat="poisson"><b>Poisson du jour, grillé entier au citron</b> <i>21&nbsp;€</i></li>
+          <li><b>Omelette aux champignons, salade verte</b> <i>13&nbsp;€</i></li>
+        </ul>
+      </div>
+      <div class="desserts">
+        <h3>Desserts</h3>
+        <ul>
+          <li data-plat="fraises"><b>Tartine de brioche, crème et fraises</b> <i>8&nbsp;€</i></li>
+          <li><b>Tiramisu</b> <i>7&nbsp;€</i></li>
+          <li><b>Trois fromages et du pain</b> <i>8&nbsp;€</i></li>
+        </ul>
+      </div>
+
+      <div class="precisions">
+        <p><strong>Allergènes&nbsp;:</strong> la liste, plat par plat, est à l’entrée de la salle. Une allergie&nbsp;? Appelez-nous avant de venir. En cuisine aussi, tout se touche&nbsp;: on ne peut pas garantir l’absence de traces.</p>
+        <p><strong>Viandes&nbsp;:</strong> bœuf et poulet nés, élevés et abattus en France.</p>
+        <p><strong>Compris&nbsp;:</strong> le service, le pain et la carafe d’eau. Pour les enfants, une demi-assiette à moitié prix.</p>
       </div>
     </section>
 
-    <section class="section section--dark" id="horaires" aria-labelledby="horaires-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="kicker">Horaires &amp; accès</p>
-          <h2 id="horaires-title">Venir nous voir</h2>
-        </div>
-        <div class="info">
-          <table class="hours">
-            <caption>Horaires d’ouverture</caption>
-            <tbody>
-              <tr class="closed"><th scope="row">Lundi</th><td>Fermé</td></tr>
-              <tr><th scope="row">Mardi – vendredi</th><td>12&nbsp;h – 14&nbsp;h · 19&nbsp;h – 22&nbsp;h</td></tr>
-              <tr><th scope="row">Samedi</th><td>12&nbsp;h – 14&nbsp;h&nbsp;30 · 19&nbsp;h – 22&nbsp;h&nbsp;30</td></tr>
-              <tr><th scope="row">Dimanche</th><td>12&nbsp;h – 15&nbsp;h</td></tr>
-            </tbody>
-          </table>
-          <div>
-            <h3>Adresse</h3>
-            <address>
-              Salicorne<br>
-              3 quai de l’Exemple<br>
-              44600 Saint-Nazaire<br>
-              <a href="tel:+33261913780">02 61 91 37 80</a> · <a href="mailto:bonjour@salicorne.example">bonjour@salicorne.example</a>
-            </address>
-            <ul>
-              <li>Sur le port, à quelques minutes à pied de la base sous-marine</li>
-              <li>Parking gratuit à proximité, arrêt de bus à 200&nbsp;m</li>
-              <li>Salle accessible aux personnes à mobilité réduite</li>
-            </ul>
-            <p style="margin-top:1.25rem"><a href="https://www.openstreetmap.org/?mlat=47.2735&amp;mlon=-2.2045#map=16/47.2735/-2.2045">Voir le plan (OpenStreetMap)</a></p>
-          </div>
-        </div>
+    <section class="maison" id="maison">
+      <h2>Entre deux tables, la place d’un coude.</h2>
+      <div class="salle">
+        <img src="img/tables-1000.webp" srcset="img/tables-1000.webp 1000w, img/tables-2000.webp 2000w" sizes="(max-width: 60rem) 115vw, 66vw" width="2000" height="1290" loading="lazy" alt="Vues d’en haut, deux tables rondes presque collées, avec leurs chaises jaunes. Le même plat est servi sur chacune.">
+        <img class="pareille" src="img/poulet-420.webp" width="420" height="420" loading="lazy" alt="">
+        <img class="pareille" src="img/poulet-420.webp" width="420" height="420" loading="lazy" alt="">
+      </div>
+      <div class="recit">
+        <p>Au début, on avait bien écarté les tables. Les gens se penchaient quand même pour voir l’assiette d’à côté, puis nous demandaient la même.</p>
+        <p>Alors on a tout rapproché, et changé le nom. Ici, on sert souvent deux pareils.</p>
+        <p>La salle a 12 petites tables et 24 places. Envie de calme&nbsp;? Demandez la table de la fenêtre, elle n’a qu’un voisin.</p>
       </div>
     </section>
 
-    <section class="section" id="galerie" aria-labelledby="galerie-title">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="kicker">Galerie</p>
-          <h2 id="galerie-title">Un avant-goût</h2>
-        </div>
-        <div class="gallery">
-          <figure data-fallback-box>
-            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=70"
-                 srcset="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w,
-                         https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w,
-                         https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w"
-                 sizes="(max-width: 44rem) 100vw, 50vw" alt="Assiette joliment dressée par la cheffe" width="900" height="600" loading="lazy" decoding="async" data-fallback>
-            <figcaption>Une assiette de la cheffe</figcaption>
-          </figure>
-          <figure data-fallback-box>
-            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&amp;fit=crop&amp;w=900&amp;q=70"
-                 srcset="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w,
-                         https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w"
-                 sizes="(max-width: 44rem) 50vw, 50vw" alt="Pavé de poisson grillé et légumes de saison" width="900" height="600" loading="lazy" decoding="async" data-fallback>
-            <figcaption>Le poisson du jour</figcaption>
-          </figure>
-          <figure data-fallback-box>
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=900&amp;q=70"
-                 srcset="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w,
-                         https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&amp;fit=crop&amp;w=900&amp;q=70 900w"
-                 sizes="(max-width: 44rem) 50vw, 50vw" alt="La salle du restaurant, tables dressées" width="900" height="600" loading="lazy" decoding="async" data-fallback>
-            <figcaption>La salle</figcaption>
-          </figure>
-          <figure data-fallback-box>
-            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=700&amp;q=70"
-                 srcset="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=500&amp;q=70 500w,
-                         https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w"
-                 sizes="(max-width: 44rem) 50vw, 33vw" alt="Verres de vin servis à table" width="700" height="700" loading="lazy" decoding="async" data-fallback>
-            <figcaption>Vins de Loire</figcaption>
-          </figure>
-          <figure data-fallback-box>
-            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=700&amp;q=70"
-                 srcset="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=500&amp;q=70 500w,
-                         https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w"
-                 sizes="(max-width: 44rem) 50vw, 33vw" alt="Plats à partager sur une table en bois" width="700" height="700" loading="lazy" decoding="async" data-fallback>
-            <figcaption>À partager</figcaption>
-          </figure>
-          <figure data-fallback-box>
-            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=700&amp;q=70"
-                 srcset="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=500&amp;q=70 500w,
-                         https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w"
-                 sizes="(max-width: 44rem) 50vw, 33vw" alt="Assiette de légumes frais et colorés" width="700" height="700" loading="lazy" decoding="async" data-fallback>
-            <figcaption>Légumes du marché</figcaption>
-          </figure>
-        </div>
-        <p class="credit">Photos&nbsp;: <a href="https://unsplash.com">Unsplash</a> (licence Unsplash).</p>
-      </div>
+    <section class="venir" id="venir">
+      <h2>Depuis la fontaine, suivez l’odeur du poulet.</h2>
+      <!-- Le plan est dessiné au feutre sur la nappe en papier. Le milieu (x de 410 à 870) contient tout ce qu'il faut sur téléphone. -->
+      <svg class="plan" viewBox="0 0 1280 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan : le restaurant est au coin de la place de la Fontaine. La gare est à 9 minutes à pied par la rue Basse. Le parking des Tanneurs est à 3 minutes à pied.">
+        <defs>
+          <g id="rues">
+            <path d="M-20 424 C 120 392 270 428 410 380 S 548 322 578 270"/>
+            <path d="M-20 130 C 180 176 330 88 552 182"/>
+            <path d="M545 -20 C 580 36 566 82 584 126"/>
+            <path d="M726 266 C 754 308 776 334 812 356 S 1080 446 1300 398"/>
+            <path d="M748 196 C 890 226 1040 118 1300 164"/>
+            <path d="M206 -20 C 236 120 176 260 232 404"/>
+            <path d="M1012 170 C 984 262 1036 330 1010 408 S 998 470 1008 500"/>
+          </g>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#rues" stroke-width="35"/>
+          <path d="M556 122 C 620 116 690 118 744 120 C 758 122 762 132 760 146 C 757 190 762 226 759 262 C 758 276 750 280 736 279 C 680 276 620 281 560 278 C 546 277 541 270 542 256 C 545 214 539 176 541 138 C 541 127 546 122 556 122 Z" stroke-width="9"/>
+          <use href="#rues" stroke="#fff" stroke-width="26"/>
+          <path d="M556 122 C 620 116 690 118 744 120 C 758 122 762 132 760 146 C 757 190 762 226 759 262 C 758 276 750 280 736 279 C 680 276 620 281 560 278 C 546 277 541 270 542 256 C 545 214 539 176 541 138 C 541 127 546 122 556 122 Z" fill="#fff" stroke="none"/>
+          <g class="trajet"><path d="M452 366 C 536 334 556 296 570 254 S 606 158 712 150"/><path d="M800 348 C 764 316 736 282 734 238 S 740 184 746 160"/></g>
+          <g stroke-width="4.5">
+            <circle cx="646" cy="208" r="21"/><path d="M646 215 C 640 204 641 199 646 192 C 651 199 652 204 646 215 Z"/>
+            <path d="M426 398 L 500 395 L 502 439 L 425 441 Z M417 399 L 462 370 L 510 396 M453 440 L 452 418 L 474 417 L 475 440"/>
+            <path d="M290 460 C 380 456 470 463 580 458 M292 474 C 390 470 480 476 578 472 M330 453 L 328 481 M392 452 L 393 481 M455 454 L 453 482 M520 454 L 522 480"/>
+            <path d="M796 352 L 844 350 C 851 350 853 354 853 360 L 854 400 C 854 407 851 409 845 409 L 799 410 C 792 410 790 407 790 401 L 789 361 C 789 355 791 352 796 352 Z" fill="#fff"/><path d="M813 397 L 812 364 C 834 359 838 383 813 382"/>
+            <path d="M80 252 C 78 226 128 222 132 250 C 134 280 82 282 80 252 Z M106 274 L 107 308 M140 292 C 140 268 180 270 180 291 C 180 314 141 314 140 292 Z M160 309 L 159 336"/>
+            <path d="M1100 250 C 1100 218 1156 220 1156 249 C 1157 282 1101 280 1100 250 Z M1128 274 L 1127 314 M1168 292 C 1168 266 1212 266 1212 291 C 1212 316 1169 317 1168 292 Z M1190 311 L 1191 340 M1070 308 C 1069 286 1106 286 1106 307 C 1106 328 1071 328 1070 308 Z M1088 323 L 1088 348"/>
+            <path d="M330 212 L 387 208 L 388 256 L 332 258 Z M404 222 L 443 224 L 441 263 L 403 261 Z M340 22 L 411 20 L 409 66 L 342 64 Z M898 42 L 960 38 L 962 96 L 896 98 Z M976 60 L 1022 58 L 1021 100 L 977 99 Z M880 252 L 951 248 L 953 296 L 882 298 Z M60 40 L 141 43 L 140 82 L 62 80 Z M1084 42 L 1176 38 L 1174 92 L 1086 90 Z"/>
+          </g>
+          <g class="deux" stroke-width="5.5"><circle cx="734" cy="126" r="22"/><circle cx="779" cy="121" r="22"/></g>
+        </g>
+        <g class="mots" fill="currentColor">
+          <text class="ici" x="745" y="78" text-anchor="middle">Aux Deux Pareils</text>
+          <text x="650" y="258" text-anchor="middle">la fontaine</text>
+          <text x="516" y="432">Gare</text>
+          <text x="549" y="372" class="temps">9 min</text>
+          <text x="426" y="331" transform="rotate(-17 426 331)">rue Basse</text>
+          <text x="822" y="438" text-anchor="middle">Parking</text>
+          <text x="786" y="312" class="temps">3 min</text>
+        </g>
+      </svg>
+      <address>7, place de la Fontaine<br>Vaubrèche</address>
+      <dl>
+        <div><dt>Horaires</dt><dd>Du mardi au samedi, de 12&nbsp;h à&nbsp;14&nbsp;h et de 19&nbsp;h à&nbsp;21&nbsp;h&nbsp;30. Fermé le dimanche et le lundi.</dd></div>
+        <div><dt>En train</dt><dd>Neuf minutes à pied. Prenez la rue Basse jusqu’à la fontaine.</dd></div>
+        <div><dt>En voiture</dt><dd>La place est piétonne. Le parking des Tanneurs est gratuit, à trois minutes.</dd></div>
+        <div><dt>En fauteuil ou avec une poussette</dt><dd>Il y a une marche à l’entrée. Appelez-nous, on installe la rampe.</dd></div>
+        <div><dt>Pour payer</dt><dd>Carte, espèces et titres-restaurant. Pas de chèque.</dd></div>
+      </dl>
     </section>
 
-    <section class="section section--sand" id="reserver" aria-labelledby="reserver-title">
-      <div class="wrap booking">
-        <div class="booking__intro">
-          <p class="kicker">Réservation</p>
-          <h2 id="reserver-title">Réserver une table</h2>
-          <p>Remplissez le formulaire&nbsp;: nous vous confirmons votre réservation par e-mail ou par téléphone dans les meilleurs délais.</p>
-          <p>Pour un groupe de plus de 8 personnes ou une réservation le jour même, appelez-nous&nbsp;:</p>
-          <a class="booking__phone" href="tel:+33261913780">02 61 91 37 80</a>
+    <section class="reserver" id="reserver">
+      <h2>Dites-le comme au téléphone.</h2>
+      <p class="appel"><button class="bouton" type="button" popovertarget="appel">Appeler le restaurant</button> <strong>04&nbsp;65&nbsp;71&nbsp;28&nbsp;40</strong> <span>Vous êtes plus de huit&nbsp;? Appelez-nous.</span></p>
+      <h3>Ou envoyez votre demande, même quand on est fermés.</h3>
+      <!-- method="dialog" : sans JavaScript, le bouton ne fait rien et aucune donnée ne passe dans l’adresse. -->
+      <form id="demande" method="dialog">
+        <div class="phrase">
+          <div class="bout"><span>Bonjour, une table pour</span> <label><select name="couverts" required><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select> <small>Personnes</small></label></div>
+          <div class="bout"><span>le</span> <label><input name="jour" type="date" required aria-describedby="refus"> <small>Jour, du mardi au samedi</small></label></div>
+          <div class="bout"><span>à</span> <label><select name="heure" required><option value="">…</option></select> <small>Heure d’arrivée</small></label></div>
+          <div class="ligne"><p class="refus" id="refus" role="alert"></p></div>
+          <div class="bout"><span>au nom de</span> <label><input name="nom" autocomplete="name" required pattern=".*\S.*" maxlength="60"> <small>Votre nom</small></label></div>
+          <div class="bout"><span>Mon numéro&nbsp;:</span> <label><input name="tel" type="tel" autocomplete="tel" required maxlength="24"> <small>Votre téléphone</small></label></div>
         </div>
-
-        <form class="form" data-form data-subject="Demande de réservation — Salicorne (démo)" data-from-name="Site Salicorne (démo)" action="https://api.web3forms.com/submit" method="post">
-          <div class="field field--full">
-            <label for="nom">Nom</label>
-            <input id="nom" name="nom" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="email">E-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="field">
-            <label for="tel">Téléphone</label>
-            <input id="tel" name="telephone" type="tel" autocomplete="tel" required>
-          </div>
-          <div class="field">
-            <label for="date">Date</label>
-            <input id="date" name="date" type="date" required>
-          </div>
-          <div class="field">
-            <label for="heure">Heure</label>
-            <select id="heure" name="heure" required>
-              <option value="">Choisissez…</option>
-              <optgroup label="Déjeuner">
-                <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
-              </optgroup>
-              <optgroup label="Dîner">
-                <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option>
-              </optgroup>
-            </select>
-          </div>
-          <div class="field field--full">
-            <label for="couverts">Nombre de personnes</label>
-            <select id="couverts" name="couverts" required>
-              <option value="">Choisissez…</option>
-              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
-            </select>
-          </div>
-          <div class="field field--full">
-            <label for="message">Message <span class="opt">(facultatif)</span></label>
-            <textarea id="message" name="message" placeholder="Allergies, occasion particulière, préférence pour la terrasse…"></textarea>
-          </div>
-          <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="form__legal">Le restaurant est fermé le lundi. Vos coordonnées servent uniquement à gérer votre réservation. <a href="mentions-legales.html#donnees">En savoir plus</a>.</p>
-          <button class="btn btn--primary" type="submit">Envoyer ma demande</button>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-        </form>
+        <label class="meme"><input name="meme" type="checkbox"> <img class="pareille" src="img/poulet-420.webp" width="420" height="420" loading="lazy" alt=""> <span>Gardez-moi la même chose que le voisin&nbsp;: <b id="meme">cuisse de poulet rôtie, carottes et brocolis</b>.</span></label>
+        <p class="envoi"><button class="bouton" type="submit">Envoyer ma demande</button> <span><b>La table est réservée seulement après notre confirmation.</b> Démo&nbsp;: rien ne sera envoyé.</span></p>
+      </form>
+      <noscript><p>Cette demande a besoin de JavaScript. Vous pouvez aussi nous appeler.</p></noscript>
+      <div class="lettre" hidden>
+        <h3 tabindex="-1">Ceci est une démo&nbsp;: rien n’a été envoyé.</h3>
+        <p>Sur votre vrai site, cette demande arriverait dans votre boîte mail, et vous confirmeriez au client.</p>
+        <figure>
+          <figcaption>Aperçu du mail reçu</figcaption>
+          <p class="objet" id="objet"></p>
+          <p class="corps" id="message"></p>
+        </figure>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__grid">
-        <div>
-          <a class="logo" href="./"><strong>Salicorne</strong><small>Bistrot marin · Saint-Nazaire</small></a>
-          <p>Cuisine du marché et produits de la mer, face au port.</p>
-        </div>
-        <div>
-          <h2>Contact</h2>
-          <p>3 quai de l’Exemple<br>44600 Saint-Nazaire<br><a href="tel:+33261913780">02 61 91 37 80</a></p>
-        </div>
-        <div>
-          <h2>Horaires</h2>
-          <p>Du mardi au samedi, midi et soir<br>Dimanche midi<br>Fermé le lundi</p>
-        </div>
-        <div>
-          <h2>Langue</h2>
-          <p><a href="en/" hreflang="en" lang="en">English version</a></p>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <p>© <span data-year>2026</span> Salicorne — restaurant fictif · <a href="mentions-legales.html">Mentions légales</a></p>
-        <p>Site réalisé par <a href="../../">Simon Vallée</a></p>
-      </div>
-    </div>
+  <footer class="pied">
+    <a class="nom" href="#haut">Aux Deux Pareils</a>
+    <p>Le restaurant, la ville, la carte, les prix et le numéro de téléphone sont inventés. Démo réalisée par Simon Vallée, qui crée des sites adaptés à votre activité. <a href="../../#restaurant">Revenir à son site</a></p>
+    <a href="#haut">Remonter en haut</a>
   </footer>
+
+  <!-- « Appeler » ne compose pas le numéro inventé : il ouvre ce message. Pour un vrai client, remettre un lien tel: avec son numéro. -->
+  <div class="demo-appel" id="appel" popover role="dialog" aria-labelledby="appel-texte">
+    <p id="appel-texte">Démo&nbsp;: sur votre vrai site, ce bouton appellerait votre entreprise.</p>
+    <button class="bouton" type="button" popovertarget="appel" popovertargetaction="hide" autofocus>Fermer</button>
+  </div>
 </body>
 </html>

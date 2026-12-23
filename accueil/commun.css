@@ -1,0 +1,160 @@
+/* Premier écran, compositions A et B : ce qu'elles partagent.
+   Les sites sont des livres sur une étagère : un seul est de face, les autres montrent leur dos.
+   Chaque composition fixe --l (largeur de la démo), --h (sa hauteur), --d (un dos) et --pas (un dos et son espace).
+   Les boutons radio suffisent pour choisir : tout marche sans JavaScript. */
+
+@font-face { font-family: "Bricolage"; font-weight: 400 800; font-display: swap; src: url("polices/bricolage-texte.woff2") format("woff2"); }
+
+:root {
+  --mur: #f1f3f4;
+  --noir: #15181b;
+  --noir-doux: #4a5157;
+  --vermillon: #f0502d;
+  --vermillon-clair: #ff8060; /* le dessus d'une planche, plus éclairé que sa tranche */
+  --marge: clamp(1.25rem, 3.4vw, 4rem);
+  --peek: 4.5rem; /* ce qu'on voit de la partie suivante */
+  --sortie: cubic-bezier(0.23, 1, 0.32, 1);
+  --tour: cubic-bezier(0.32, 0.72, 0, 1); /* part tout de suite, se pose en douceur */
+  --duree: 520ms; --ouverture: 650ms; --attente: 220ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--mur); color: var(--noir); font: 450 1.125rem/1.42 "Bricolage", Arial, sans-serif; }
+h1, h2, p, fieldset { margin: 0; }
+fieldset { min-width: 0; padding: 0; border: 0; }
+a { color: inherit; }
+img { display: block; }
+::selection { background: var(--noir); color: var(--mur); }
+legend, .cache { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ecran { overflow: clip; } /* les livres de dos dépassent à droite */
+
+/* ---------- En-tête ---------- */
+.nom { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.nom span { font-weight: 450; letter-spacing: -0.01em; }
+nav { display: flex; gap: 0.75rem; margin-right: -0.5rem; font-weight: 600; }
+nav a { padding: 0.7rem 0.5rem; text-decoration: none; }
+
+/* ---------- L'offre ---------- */
+/* Les tailles suivent celle du bloc, qui grandit sur les grands écrans. */
+.bloc, .offre { font-size: clamp(1.125rem, 0.5625rem + 0.625vw, 1.5rem); }
+.uni { white-space: nowrap; }
+.quoi { text-wrap: pretty; }
+.prix { font-weight: 600; line-height: 1.25; }
+.prix strong { display: block; font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; }
+.action { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.625rem 1rem; align-items: start; max-width: 28em; }
+.bouton {
+  display: flex; align-items: center; justify-content: center; min-height: 2.8em; padding: 0.5rem 1.5rem; border-radius: 0.375rem;
+  background: var(--fond-bouton, var(--noir)); color: var(--texte-bouton, #fff); font-size: 1.11em; font-weight: 700; letter-spacing: -0.01em; text-decoration: none;
+  transition: background-color 150ms ease, transform 160ms var(--sortie);
+}
+.bouton:active { transform: scale(0.97); }
+.mention { font-size: 0.8334em; line-height: 1.35; text-wrap: pretty; }
+
+/* La place de la photo de Simon. Quand elle arrive : une <img> à la place du dessin. */
+.photo { grid-row: span 2; position: relative; display: flex; flex-direction: column; width: var(--photo, 6em); aspect-ratio: 4 / 5; margin: 0; border-radius: 0.375rem; overflow: hidden; background: #dfe3e6; color: var(--noir); line-height: 1.15; text-align: center; }
+.photo svg { position: absolute; inset: auto 10% 1.875rem; width: 80%; fill: #b3bbc1; }
+.photo span { padding-top: 0.5rem; font-size: max(0.8125rem, 0.72em); font-weight: 600; }
+.photo figcaption { position: relative; margin-top: auto; height: 1.875rem; background: var(--noir); color: #fff; font-size: 1rem; font-weight: 700; line-height: 1.75rem; }
+
+/* ---------- Les livres ---------- */
+.scene { position: relative; z-index: 2; width: calc(var(--l) + var(--places, 2) * var(--pas)); height: var(--h); margin-bottom: calc(var(--dessus) * -0.45); touch-action: pan-y; }
+.livre {
+  /* Au départ : de dos, à droite de celui qui est de face. */
+  --x: calc(var(--l) + var(--i) * var(--pas)); --angle: 90deg; --ombre: 0.45;
+  position: absolute; top: 0; left: 0; width: var(--l); height: var(--h); pointer-events: none;
+  transform: translateX(var(--x)); transition: transform var(--duree) var(--tour); will-change: transform;
+}
+.volume {
+  position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d;
+  transform: perspective(calc(var(--l) * 2.4)) rotateY(var(--angle)); transition: transform var(--duree) var(--tour); will-change: transform;
+}
+/* Le vrai bouton, invisible et à plat devant le dos : un dos en 3D ne reçoit pas les clics. */
+.livre input { position: absolute; z-index: 1; inset: 0 100% 0 auto; width: var(--d); height: 100%; margin: 0; opacity: 0; cursor: pointer; pointer-events: auto; }
+.livre:nth-of-type(1) { --i: 0; } .livre:nth-of-type(2) { --i: 1; } .livre:nth-of-type(3) { --i: 2; } .livre:nth-of-type(4) { --i: 3; }
+.gite { --fond: #b7cfe0; --texte: #18343b; }
+.restaurant { --fond: #16302b; --texte: #fbf8f2; }
+.livre:has(~ .livre :checked) { --x: calc(var(--d) + var(--i) * var(--pas)); }
+.livre:has(:checked) { --x: calc(var(--i) * var(--pas)); --angle: 0deg; --ombre: 0; z-index: 2; }
+.livre:has(:checked) input { pointer-events: none; }
+
+.couverture, .dos { position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden; border-radius: 0 0.375rem 0.375rem 0; background: var(--fond); }
+.couverture { visibility: hidden; box-shadow: 0.75rem 0.5rem 2.25rem rgb(21 24 27 / 0.3), 0 0 0 1px rgb(21 24 27 / 0.08); transition: visibility var(--duree); }
+.couverture::after { content: ""; position: absolute; inset: 0; background: var(--noir); opacity: var(--ombre); transition: opacity var(--duree) var(--tour); }
+.livre:has(:checked) .couverture { visibility: visible; pointer-events: auto; }
+.dos {
+  inset: 0 100% 0 auto; width: var(--d); border-radius: 0.375rem 0 0 0.375rem;
+  transform-origin: 100% 50%; transform: rotateY(-90deg);
+  /* Un dos de livre est un peu bombé. */
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.18), transparent 30% 60%, rgb(0 0 0 / 0.24)), var(--fond);
+  box-shadow: 0 0.5rem 0.75rem -0.25rem rgb(21 24 27 / 0.45);
+  color: var(--texte); display: flex; align-items: center; justify-content: center;
+}
+/* En France, le dos d'un livre se lit de bas en haut. */
+.dos span { writing-mode: vertical-rl; transform: rotate(180deg); font: var(--police-dos, 800 1em "Bricolage", Arial, sans-serif); font-size: calc(var(--d) * 0.56); letter-spacing: -0.02em; line-height: 1; }
+
+.page { position: relative; display: block; width: 100%; aspect-ratio: var(--ratio); }
+.page img { width: 100%; height: 100%; }
+
+/* Les volets de la Maison Contrevent : ils s'ouvrent quand le gîte est de face. */
+.fenetre { position: absolute; inset: 9.5% 12.5% 0 37.5%; overflow: hidden; perspective: calc(var(--l) * 1.5); }
+.volet { --cote: 1; position: absolute; inset: 0 50% 0 0; background: url("img/gite-volets.webp") 0 0 / 200% 100%; transform-origin: 0 50%; transition: transform 0s var(--duree); }
+.volet + .volet { --cote: -1; inset: 0 0 0 50%; background-position: 100% 0; transform-origin: 100% 50%; }
+.volet::after { content: ""; position: absolute; inset: 0; background: rgb(24 52 59 / 0.28); }
+.livre:has(:checked) .volet { transform: rotateY(calc(var(--cote) * 86deg)); transition: transform var(--ouverture) var(--attente) cubic-bezier(0.25, 0.65, 0.2, 1); }
+.volet + .volet { transition-delay: calc(var(--attente) + 60ms) !important; }
+@media (prefers-reduced-motion: no-preference) {
+  @starting-style { .livre:has(:checked) .volet { transform: none; } }
+}
+
+/* ---------- Une planche : son dessus éclairé, puis sa tranche ---------- */
+.planche { position: relative; padding-top: var(--dessus); background: linear-gradient(var(--vermillon-clair) var(--dessus), var(--vermillon) 0); }
+.etiquettes { position: relative; z-index: 3; height: 100%; font-weight: 600; }
+.etiquettes p { position: absolute; inset: 0; display: flex; align-items: center; gap: 1.25rem; white-space: nowrap; visibility: hidden; opacity: 0; transition: opacity 200ms ease, visibility 200ms; }
+.ecran:has(#voir-gite:checked) .pour-gite, .ecran:has(#voir-restaurant:checked) .pour-restaurant { visibility: visible; opacity: 1; transition-delay: 300ms; }
+.etiquettes a { padding-block: 0.6rem; text-decoration: underline 2px rgb(21 24 27 / 0.45); text-underline-offset: 0.28em; }
+
+/* Sur ordinateur seulement. */
+.autre { position: relative; z-index: 3; align-self: center; font-size: 1rem; line-height: 1.3; text-wrap: balance; }
+
+/* ---------- Le début de la partie suivante ---------- */
+.suite { padding: 1.5rem var(--marge) 5rem; background: var(--noir); color: var(--mur); }
+.suite h2 { font-size: clamp(1.625rem, 3.3vw, 3.5rem); line-height: 1.05; letter-spacing: -0.025em; }
+.suite p { max-width: 36rem; margin-top: 1.5rem; font-size: 1.25rem; text-wrap: pretty; }
+
+/* ---------- Survol et clavier ---------- */
+@media (hover: hover) and (pointer: fine) {
+  nav a:hover { text-decoration: underline 2px; text-underline-offset: 0.35em; }
+  .bouton:hover { background: var(--survol-bouton, #33393e); }
+  .etiquettes a:hover { text-decoration-color: currentColor; }
+  /* Le livre survolé commence à tourner et laisse voir un bout de sa couverture. */
+  .livre:has(input:hover) { --angle: 83deg; --ombre: 0.1; z-index: 3; }
+  .livre:has(input:hover):has(~ .livre :checked) { --angle: 87deg; } /* à gauche, il cacherait la démo ouverte */
+  .livre:has(input:hover) .volume { transition: transform 300ms var(--sortie); }
+  .livre:has(input:hover) .couverture { visibility: visible; }
+}
+:focus-visible { outline: 3px solid var(--noir); outline-offset: 4px; border-radius: 0.25rem; }
+.bouton:focus-visible { border-radius: 0.375rem; }
+.livre:has(:focus-visible) :is(.couverture, .dos) { outline: 3px solid var(--noir); outline-offset: 4px; }
+/* Au clavier, le changement est immédiat. */
+.ecran:has(.scene input:focus-visible) { --duree: 0s; --ouverture: 0s; --attente: 0s; }
+
+/* ---------- Animations réduites : un simple fondu ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root { --duree: 0s; --ouverture: 0s; --attente: 0s; }
+  .couverture { opacity: 0; transition: opacity 200ms ease; }
+  .livre:has(:checked) .couverture { opacity: 1; }
+  .livre:has(input:hover), .livre:has(input:hover):has(~ .livre :checked) { --angle: 90deg; }
+  .bouton { transition: none; }
+  .bouton:active { transform: none; }
+}
+
+/* ---------- Téléphone : les démos passent aussi en version téléphone ---------- */
+@media (max-width: 75rem) { .autre { display: none; } }
+@media (max-width: 40rem) {
+  .page { aspect-ratio: 780 / 1600; }
+  .fenetre { inset: 7.5% 0 54.5%; perspective: calc(var(--l) * 2.82); }
+  .volet { background-image: url("img/gite-volets-telephone.webp"); }
+}
