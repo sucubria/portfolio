@@ -35,6 +35,7 @@ $nom = ligne('nom', 60);
 $activite = ligne('activite', 60);
 $site = ligne('site', 60);
 $couleur = ligne('couleur', 60, false);
+$telephone = ligne('telephone', 40, false);
 $email = ligne('email', 254);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) finir(422, 'email');
 $ajout = $_POST['ajout'] ?? '';
@@ -53,7 +54,9 @@ fclose($compteur);
 
 $corps = "Entreprise : $nom\nActivité : $activite\nSite : $site\n"
   . ($couleur !== '' ? "Couleur : $couleur\n" : '')
-  . "E-mail : $email\n\n"
+  . "E-mail : $email\n"
+  . ($telephone !== '' ? "Téléphone, pour fixer un appel : $telephone\n" : '')
+  . "\n"
   . (trim($ajout) !== '' ? trim($ajout) . "\n\n" : '')
   . "Envoyé depuis le formulaire du site. « Répondre » écrit directement au client.\n";
 

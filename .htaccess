@@ -23,6 +23,9 @@ RewriteRule ^demos/restaurant/mentions-legales\.html$ /demos/restaurant/ [R=301,
 
 ErrorDocument 404 /404.html
 
+# OVH n’annonce pas le type des polices.
+AddType font/woff2 .woff2
+
 # Google : seule la vraie adresse, simonvallee.fr, peut être référencée. Toute autre adresse et les démos restent dehors.
 SetEnvIfNoCase Host "^simonvallee\.fr$" vraie_adresse
 SetEnvIf Request_URI "^/demos/" demo

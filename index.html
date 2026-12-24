@@ -281,7 +281,7 @@
   <section class="deroule" id="deroule">
     <div class="tete">
       <h2>Tout se passe par écrit</h2>
-      <p>Vous répondez quand vous avez le temps, et ce qu’on décide reste noté. Voici les quatre messages qui comptent.</p>
+      <p>Vous répondez quand vous avez le temps, et ce qu’on décide reste noté, même après un appel. Voici les quatre messages qui comptent.</p>
     </div>
     <ol class="boite">
       <li>
@@ -352,6 +352,7 @@
       <div><h3>Et si je veux changer quelque chose plus tard&nbsp;?</h3><p>Vous m’écrivez, je modifie. Une série de retouches coûte 60&nbsp;€. Si vous changez souvent de petites choses, il y a aussi un suivi facultatif à 25&nbsp;€ par mois, en plus des 47&nbsp;€ par&nbsp;an d’OVH. Vous avez les fichiers&nbsp;: quelqu’un d’autre peut prendre la suite.</p></div>
       <div><h3>Je n’ai ni logo ni belles photos, c’est gênant&nbsp;?</h3><p>Pour le logo, non&nbsp;: votre nom, bien écrit, suffit. Pour les photos, il en faut quelques-unes. Prises au téléphone, en plein jour, elles peuvent suffire.</p></div>
       <div><h3>Mon métier n’est pas dans vos exemples&nbsp;?</h3><p>Ce n’est pas un problème. Dites-moi ce que vous faites, je crée un site adapté à votre activité.</p></div>
+      <div><h3>On peut s’appeler&nbsp;?</h3><p>Oui, 15&nbsp;minutes, sur rendez-vous. Ensuite, je vous résume tout par écrit.</p></div>
     </div>
   </section>
 
@@ -387,6 +388,9 @@
       <label class="ajout">Autre chose à me dire&nbsp;? <span>(facultatif)</span>
         <textarea name="ajout" rows="2" maxlength="2000"></textarea>
       </label>
+      <label class="ajout">Vous préférez en parler&nbsp;? <span>Laissez votre numéro, on fixe un moment. (facultatif)</span>
+        <input type="tel" name="telephone" maxlength="40" autocomplete="tel">
+      </label>
       <!-- Contre les robots : une case que personne ne voit et qui doit rester vide. -->
       <p class="cache" aria-hidden="true"><label>Laissez cette case vide <input type="text" name="sujet" tabindex="-1" autocomplete="off"></label></p>
       <p class="envoi"><button class="bouton" type="submit">Envoyer ma demande</button> <span>Elle arrive directement dans ma boîte mail.</span></p>
@@ -399,6 +403,7 @@
       <h2 tabindex="-1">C’est envoyé. Je vous réponds sous un jour ouvré.</h2>
       <h3>Votre demande</h3>
       <dl></dl>
+      <p class="corriger">Une erreur&nbsp;? <button type="button">Corriger et renvoyer</button></p>
     </div>
     <aside>
       <h3>Ou écrivez-moi directement</h3>

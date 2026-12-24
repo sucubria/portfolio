@@ -4,7 +4,7 @@
   const partie = document.querySelector('.ecrire');
   const titre = partie.querySelector('h2');
   const formulaire = partie.querySelector('.message');
-  const { nom, activite, autre, site, email, ajout, sujet } = formulaire.elements;
+  const { nom, activite, autre, site, email, ajout, telephone, sujet } = formulaire.elements;
   const bouton = formulaire.querySelector('[type="submit"]');
   const couleur = formulaire.querySelector('.choisie');
   const echec = partie.querySelector('.echec');
@@ -77,6 +77,7 @@
       couleur: teinte && teinte !== hex ? `${teinte} (${hex})` : teinte,
       email: email.value.trim(),
       ajout: ajout.value.trim(),
+      telephone: telephone.value.trim(),
       sujet: sujet.value,
       duree: Math.round(performance.now()),
     };
@@ -89,7 +90,7 @@
 
     montrer(parti ? 'envoye' : 'echec');
     if (parti) {
-      const rappel = [['Entreprise', demande.nom], ['Activité', demande.activite], ['Site', demande.site], ['Couleur', teinte], ['Ma réponse arrivera à', demande.email], ['Votre message', demande.ajout]];
+      const rappel = [['Entreprise', demande.nom], ['Activité', demande.activite], ['Site', demande.site], ['Couleur', teinte], ['Ma réponse arrivera à', demande.email], ['Votre numéro', demande.telephone], ['Votre message', demande.ajout]];
       lettre.querySelector('dl').replaceChildren(...rappel.filter(([, valeur]) => valeur).map(([mot, valeur]) => {
         const ligne = document.createElement('div');
         ligne.append(Object.assign(document.createElement('dt'), { textContent: mot }), Object.assign(document.createElement('dd'), { textContent: valeur }));
@@ -98,6 +99,13 @@
     }
     (parti ? lettre.querySelector('h2') : bouton).focus({ preventScroll: true });
     (parti ? partie : echec).scrollIntoView({ block: parti ? 'start' : 'nearest', behavior: calme.matches ? 'auto' : 'smooth' });
+  });
+
+  // Le formulaire a gardé les réponses : il suffit de le remontrer.
+  lettre.querySelector('.corriger button').addEventListener('click', (e) => {
+    montrer('debut');
+    if (!e.detail) nom.focus({ preventScroll: true }); // au doigt, le clavier cacherait la phrase
+    partie.scrollIntoView({ behavior: calme.matches ? 'auto' : 'smooth' });
   });
 
   /* « Copier l'adresse » */

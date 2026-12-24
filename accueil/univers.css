@@ -182,7 +182,7 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
 .legendes li::after { background: var(--u-point); box-shadow: 0 0 0 2px var(--u-profond); }
 .exemple .petite { box-shadow: 0 0 0 0.3125rem var(--u-profond); }
 .message:not(:has(~ .lettre:not([hidden]))) .bouton { --fond-bouton: var(--u-bouton); --texte-bouton: var(--u-sur-bouton); --survol-bouton: var(--u-survol); }
-.trous :is(input, select), .ecrire textarea { caret-color: var(--noir); }
+.trous :is(input, select), .ajout :is(textarea, input) { caret-color: var(--noir); }
 
 /* Sur la feuille blanche, le bouton prend la couleur du visiteur : avec une couleur foncée, il était blanc sur blanc. */
 [data-univers="votre"] .message .bouton[type="submit"] { --fond-bouton: var(--v-fond, #f0502d); --texte-bouton: var(--v-texte, #15181b); --survol-bouton: color-mix(in srgb, var(--fond-bouton) 86%, var(--texte-bouton)); box-shadow: inset 0 0 0 1px rgb(21 24 27 / 0.15); }
@@ -201,7 +201,7 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
 /* La couleur choisie dans « Essayez le vôtre », reprise dans la demande. */
 .choisie > span { white-space: nowrap; }
 .choisie i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.25em; border-radius: 0.15em; background: var(--ton); box-shadow: inset 0 0 0 1px rgb(21 24 27 / 0.15); vertical-align: -0.06em; }
-.choisie button { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--noir-doux); font: 600 1.125rem/1.2 "Bricolage", Arial, sans-serif; letter-spacing: 0; text-decoration: underline 1px; text-underline-offset: 0.28em; vertical-align: 0.15em; cursor: pointer; }
+.choisie button, .corriger button { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--noir-doux); font: 600 1.125rem/1.2 "Bricolage", Arial, sans-serif; letter-spacing: 0; text-decoration: underline 1px; text-underline-offset: 0.28em; vertical-align: 0.15em; cursor: pointer; }
 
 /* L'adresse et son bouton, puis les deux suites possibles : l'échec, ou « C'est envoyé ». */
 .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
@@ -214,6 +214,8 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
 .lettre h2:focus { outline: none; } /* le focus y va seulement pour que la réponse soit lue */
 .lettre dl { margin-top: 1rem; font-size: 1.1111em; }
 .lettre dl div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 1.5rem; padding-block: 0.75rem; border-bottom: 1px solid rgb(21 24 27 / 0.2); }
+.corriger { margin-top: 1rem; color: var(--noir-doux); }
+.corriger button { font-size: 1em; vertical-align: baseline; }
 .lettre dt { color: var(--noir-doux); }
 .lettre dd { font-weight: 600; overflow-wrap: anywhere; white-space: pre-line; }
 @media (max-width: 70rem) { .regles { margin-left: 0; } .ecrire .lettre { grid-row: auto; } }
