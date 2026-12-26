@@ -68,9 +68,14 @@ h1 { margin-left: -0.04em; font: 800 clamp(3.25rem, min(5.8vw, 10.6svh), 10rem)/
   .mention { align-self: stretch; max-width: none; padding: 1.125rem var(--marge) 1.75rem; font-size: 1.0625rem; line-height: 1.35; text-wrap: pretty; }
 }
 @media (max-width: 40rem) {
-  .nom span { display: none; }
+  /* La ligne sous le nom passe aussi sous le menu : à côté, elle ne tient pas. Les liens s’arrêtent juste au-dessus. */
+  .entete { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .nom { grid-area: 1 / 1 / 2 / -1; align-self: end; padding-bottom: 3px; line-height: 1.1; }
+  .nom span { display: block; margin: 0.125rem 0 0; }
+  .entete nav { grid-area: 1 / 2; z-index: 1; align-self: start; }
+  .entete nav a { padding-block: 0.575rem 0; }
   .ecran { --entete: 3.5rem; --tranche: 2.25rem; --d: 2.375rem; --pas: 2.625rem; --h: clamp(15rem, 30svh, 20rem); }
-  .bloc { gap: 1rem; padding-top: 0.5rem; font-size: clamp(1.0625rem, 5vw, 1.25rem); }
+  .bloc { gap: 0.875rem; padding-top: 1rem; font-size: clamp(1.0625rem, 5vw, 1.25rem); }
   h1 { font-size: 17vw; }
   h1 br:nth-of-type(n) { display: inline; }
   .action { gap: 0.625rem 0.875rem; }

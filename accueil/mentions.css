@@ -34,6 +34,13 @@ dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 52rem) {
   section { grid-template-columns: minmax(0, 1fr); }
-  .nom span { display: none; }
+}
+@media (max-width: 40rem) {
+  /* Comme sur l'accueil : la ligne sous le nom passe aussi sous le lien, qui ne bouge pas. */
+  .entete { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0; }
+  .nom { grid-area: 1 / 1 / 2 / -1; align-self: end; padding-bottom: 3px; line-height: 1.1; }
+  .nom span { display: block; margin: 0.125rem 0 0; }
+  .nom + a { grid-area: 1 / 2; z-index: 1; align-self: start; }
+  .entete .nom + a:last-child { padding-block: 1.325rem 0; }
 }
 @media (max-width: 32rem) { dl div { grid-template-columns: minmax(0, 1fr); } }

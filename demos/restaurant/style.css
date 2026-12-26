@@ -49,6 +49,8 @@ a { color: inherit; }
 .entete a { text-decoration: none; }
 .nom, h1 { font-family: "Savate", "Trebuchet MS", sans-serif; }
 .nom { font-size: 1.625rem; font-weight: 900; letter-spacing: -0.02em; }
+.entete .nom { line-height: 1.1; white-space: nowrap; }
+.nom span { display: block; margin-top: 0.125rem; font: 500 1rem/1.1 "Figtree", Arial, sans-serif; letter-spacing: 0; }
 /* Sur ordinateur, le menu est une simple ligne ; sur téléphone, il s'ouvre avec le bouton. */
 .entete nav { position: static; display: flex; gap: 2.25rem; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
 .ouvrir-menu, .fermer, .entete .mobile { display: none; }
@@ -183,6 +185,7 @@ h1 span:last-child { display: block; }
   h1 { position: static; font-size: min(13.6cqw, 6.5rem); line-height: 0.92; }
   h1 span { display: block; }
   .pratique, .commande { position: static; width: auto; max-width: 30rem; margin: 1.125rem auto 0; padding-inline: 1.25rem; }
+  .creneau { white-space: nowrap; } /* les horaires se coupent entre midi et soir, jamais au milieu */
   .etat, .plat { font-size: 1.375em; }
   .bouton { width: 100%; min-height: 3.5rem; margin-top: 0.875rem; }
   .scene { position: relative; height: calc(1.62 * var(--a)); }

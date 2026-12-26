@@ -230,6 +230,7 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
 }
 /* Écran large et bas : il n'y a plus de place au-dessus des livres, la phrase monte à côté du menu. */
 @media (min-aspect-ratio: 39/20) and (min-width: 60rem) { .indice { align-self: start; display: flex; align-items: center; height: var(--entete); margin: calc(var(--entete) * -1) calc(var(--air) + 12rem) 0 0; } }
+@media (min-aspect-ratio: 39/20) and (min-width: 60rem) and (max-width: 66rem) { .nom { line-height: 1.1; } .nom span { display: block; margin: 0.125rem 0 0; } } /* ici, la phrase et la ligne du nom ne tiennent pas côte à côte */
 @media (max-width: 59.99rem), (max-aspect-ratio: 1/1) {
   .indice { align-self: start; margin: 1.5rem var(--marge) 0; font-size: 1.125rem; }
   .indice + .scene { margin-top: 0.75rem; }
@@ -238,7 +239,7 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
   /* Le titre tient sur deux lignes : les livres restent dans le premier écran. */
   h1 { font-size: 11vw; white-space: nowrap; }
   h1 br:not(:nth-of-type(2)) { display: none; }
-  .indice { margin-top: 1.25rem; font-size: min(1rem, (100vw - 2 * var(--marge)) / 22); }
+  .indice { margin-top: 1rem; font-size: min(1rem, (100vw - 2 * var(--marge)) / 22); }
   .indice + .scene { margin-top: 0.625rem; }
   .peinture { background-image: url("img/univers/peintre-ombres-telephone.webp"); }
   .teintes { left: calc(var(--l) * 0.055); bottom: 0.375rem; width: calc(var(--l) * 0.9); }

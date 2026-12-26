@@ -47,6 +47,8 @@ a { color: inherit; }
 .entete { flex: none; height: 4.75rem; padding-inline: calc(var(--p) / 2); display: flex; align-items: center; gap: 2rem; font-weight: 550; }
 .entete a { text-decoration: none; }
 .nom { margin-right: auto; font-size: 1.625rem; font-weight: 750; letter-spacing: -0.02em; }
+.entete .nom { line-height: 1.1; white-space: nowrap; }
+.nom span { display: block; margin-top: 0.125rem; font-size: 1rem; font-weight: 450; letter-spacing: 0; }
 .entete nav { display: flex; gap: 2rem; }
 /* Sur ordinateur, le menu est une simple ligne ; sur téléphone, il s'ouvre avec le bouton. */
 .entete nav { position: static; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
