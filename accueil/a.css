@@ -28,8 +28,6 @@ h1 { margin-left: -0.04em; font: 800 clamp(3.25rem, min(5.8vw, 10.6svh), 10rem)/
 .prix { --cote: 5.25em; align-self: end; font: 800 min(1.24em, (100cqi - var(--cote)) / 10.2)/1.1 "Titre", Arial, sans-serif; letter-spacing: -0.025em; white-space: nowrap; }
 .bouton { min-height: 2.6em; font-size: 1em; }
 .photo { align-self: stretch; width: 4.5em; aspect-ratio: auto; }
-.photo svg { inset-inline: 18%; width: 64%; }
-.photo span { font-size: max(0.875rem, 0.62em); }
 
 /* ---------- L'étagère ---------- */
 .scene { grid-area: 1 / 2; align-self: end; margin-right: var(--air); }
