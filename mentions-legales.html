@@ -124,5 +124,15 @@
     <p>Mis à jour le 24&nbsp;décembre 2026</p>
     <p><a href="./">Retour à l’accueil</a></p>
   </footer>
+
+  <script>
+    // Venu de l’accueil : revenir en arrière, pour retrouver le formulaire tel qu’il était. Sinon, ou dans un nouvel onglet, le lien normal.
+    const accueil = new URL('./', location).href;
+    if (history.length > 1 && [accueil, `${accueil}index.html`].includes(document.referrer)) {
+      for (const lien of document.querySelectorAll('a[href="./"]')) {
+        lien.addEventListener('click', (e) => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); history.back(); } });
+      }
+    }
+  </script>
 </body>
 </html>
