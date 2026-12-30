@@ -211,6 +211,7 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
 .echec { grid-column: 1; margin-top: 1.5rem; padding: 1.25rem; border: 2px solid var(--noir); border-radius: 0.375rem; scroll-margin-block: 1.5rem; }
 .echec .contact { margin-top: 0.75rem; }
 .ecrire .lettre { grid-row: 2; margin-top: 0; }
+:is(.ecran, .scene, section):focus { outline: none; } /* le focus y va seulement après un lien, pour le clavier et les lecteurs d’écran */
 .lettre h2:focus { outline: none; } /* le focus y va seulement pour que la réponse soit lue */
 .lettre dl { margin-top: 1rem; font-size: 1.1111em; }
 .lettre dl div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 0 1.5rem; padding-block: 0.75rem; border-bottom: 1px solid rgb(21 24 27 / 0.2); }

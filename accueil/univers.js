@@ -112,7 +112,7 @@ scene.addEventListener('change', ({ target }) => {
 // Le lien d'un e-mail, collé alors que la page est déjà ouverte.
 addEventListener('hashchange', () => {
   const lien = location.hash.slice(1), mur = document.getElementById(`mur-${lien}`), livre = document.getElementById(mur ? 'voir-peintre' : `voir-${lien}`);
-  garder(); // un lien du menu, comme #prix, crée une nouvelle étape dans l'historique : elle garde aussi le livre et la couleur
+  garder(); // une adresse tapée, comme #prix, crée une nouvelle étape dans l'historique : elle garde aussi le livre et la couleur
   if (livre && !livre.checked) livre.click();
   if (mur && !mur.checked) mur.click();
 });
@@ -135,11 +135,20 @@ addEventListener('hashchange', () => {
     else if (!retour || performance.now() - defile[0] < 150) partie.scrollIntoView();
   });
   veiller.observe(document.body);
-  addEventListener('click', ({ target }) => {
-    const lien = target.closest?.('a[href^="#"]');
-    if (!lien) return;
-    partie = document.getElementById(lien.hash.slice(1)); retour = false;
-    if (partie) place = situer();
+  /* Les liens de la page défilent d'ici, sans navigation : DuckDuckGo sur iPhone rechargeait toute la page. Sans ce script, le lien normal marche.
+     Ce que le navigateur ne fait plus : l'étape dans l'historique, puis le focus dans la partie visée, pour le clavier et les lecteurs d'écran. */
+  addEventListener('click', (e) => {
+    const lien = e.target.closest?.('a[href^="#"]'), visee = lien && document.getElementById(lien.hash.slice(1));
+    if (!visee || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    partie = visee; retour = false; place = situer();
+    // Avant de défiler : l'étape quittée retient sa place, et « précédent » y revient, même sans animation.
+    if (lien.hash !== location.hash) try { history.pushState(history.state, '', lien.hash); } catch { /* Safari, au-delà de 100 fois : l'adresse ne suit pas */ }
+    garder();
+    visee.tabIndex = -1;
+    visee.addEventListener('blur', () => visee.removeAttribute('tabindex'), { once: true });
+    visee.focus({ preventScroll: true });
+    visee.scrollIntoView();
   });
   for (const geste of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(geste, () => { partie = null; }, { passive: true }); // le visiteur reprend la main
   Promise.allSettled(['450 1em Bricolage', '800 1em Titre'].map((police) => document.fonts.load(police))).then(() => setTimeout(() => { veiller.disconnect(); partie = null; }, 500));
