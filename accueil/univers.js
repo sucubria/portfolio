@@ -117,6 +117,34 @@ addEventListener('hashchange', () => {
   if (mur && !mur.checked) mur.click();
 });
 
+/* Police lente : quand elle arrive, une ligne ou deux peuvent encore se couper autrement. La partie visée par un lien reste alors en place.
+   Visée encore loin : le défilement en cours est corrigé. Déjà là : la page suit, sans mouvement visible. */
+{
+  let partie = document.getElementById(location.hash.slice(1)), place; // place : sa hauteur dans la page
+  let retour = performance.getEntriesByType('navigation')[0]?.type !== 'navigate'; // actualisation : le visiteur était peut-être ailleurs, on ne l'emmène pas
+  let defile = [0, 0]; // les deux derniers défilements : rapprochés, la page est en route
+  addEventListener('scroll', () => { defile = [defile[1], performance.now()]; }, { passive: true });
+  const situer = () => partie.getBoundingClientRect().top + scrollY;
+  const veiller = new ResizeObserver(() => {
+    if (!partie) return;
+    const avant = place;
+    place = situer();
+    if (avant === undefined || Math.abs(place - avant) < 1) return;
+    const loin = Math.abs(avant - scrollY);
+    if (loin < (retour ? 60 : 2)) partie.scrollIntoView({ behavior: 'instant' });
+    else if (!retour || performance.now() - defile[0] < 150) partie.scrollIntoView();
+  });
+  veiller.observe(document.body);
+  addEventListener('click', ({ target }) => {
+    const lien = target.closest?.('a[href^="#"]');
+    if (!lien) return;
+    partie = document.getElementById(lien.hash.slice(1)); retour = false;
+    if (partie) place = situer();
+  });
+  for (const geste of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(geste, () => { partie = null; }, { passive: true }); // le visiteur reprend la main
+  Promise.allSettled(['450 1em Bricolage', '800 1em Titre'].map((police) => document.fonts.load(police))).then(() => setTimeout(() => { veiller.disconnect(); partie = null; }, 500));
+}
+
 /* Pendant l'animation, la page n'est qu'une image : Chrome donne chaque clic à <html>, Firefox au bloc qui tient les livres (.etal), et le choix se perdait.
    On arrête l'animation dès l'appui, puis on rend le clic à ce qui est sous le doigt. */
 let appui; // un appui perdu pendant une animation

@@ -151,7 +151,7 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
 .laquelle { display: flex; align-items: center; gap: 0.75rem; }
 .laquelle[hidden] { display: none; }
 .laquelle label { font-weight: 700; white-space: nowrap; }
-.laquelle input { flex: 1; width: 0; min-height: 2.75rem; padding: 0.25rem 0.75rem; border: 2px solid var(--noir); border-radius: 0.375rem; background: #fff; color: var(--noir); font: 600 1.0625rem/1.2 "Bricolage", Arial, sans-serif; }
+.laquelle input { flex: 1; width: 0; min-height: 2.75rem; padding: 0.25rem 0.75rem; border: 2px solid var(--noir); border-radius: 0.375rem; background: #fff; color: var(--noir); font: 600 1.0625rem/1.2 var(--bricolage); }
 .laquelle input:focus-visible { outline-offset: 1px; border-radius: 0.375rem; }
 .ecran:has(#voir-votre:checked):has(.pret) .action { --fond-bouton: var(--u-bouton); --texte-bouton: var(--u-sur-bouton); --survol-bouton: var(--u-survol); }
 @media (min-width: 75rem) and (min-height: 35rem) and (min-aspect-ratio: 1/1) { .fiche { margin-left: 0; padding: 0.5rem clamp(1rem, 1.6vw, 2rem); border-radius: 0; background: none; } }
@@ -201,7 +201,7 @@ body { container-type: inline-size; } /* 100cqw : la largeur sans la barre de d�
 /* La couleur choisie dans « Essayez le vôtre », reprise dans la demande. */
 .choisie > span { white-space: nowrap; }
 .choisie i { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.25em; border-radius: 0.15em; background: var(--ton); box-shadow: inset 0 0 0 1px rgb(21 24 27 / 0.15); vertical-align: -0.06em; }
-.choisie button, .corriger button { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--noir-doux); font: 600 1.125rem/1.2 "Bricolage", Arial, sans-serif; letter-spacing: 0; text-decoration: underline 1px; text-underline-offset: 0.28em; vertical-align: 0.15em; cursor: pointer; }
+.choisie button, .corriger button { min-height: 2.75rem; padding: 0 0.25rem; border: 0; background: none; color: var(--noir-doux); font: 600 1.125rem/1.2 var(--bricolage); letter-spacing: 0; text-decoration: underline 1px; text-underline-offset: 0.28em; vertical-align: 0.15em; cursor: pointer; }
 
 /* L'adresse et son bouton, puis les deux suites possibles : l'échec, ou « C'est envoyé ». */
 .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }

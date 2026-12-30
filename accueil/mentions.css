@@ -5,7 +5,7 @@
 .haut { padding: 0 var(--marge) clamp(2.5rem, 5vw, 5rem); background: var(--u); color: #fff; }
 .entete { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 4.25rem; }
 .entete a:last-child { padding-block: 0.7rem; font-weight: 600; text-underline-offset: 0.28em; }
-h1 { margin: clamp(1.5rem, 4vw, 4rem) 0 0 -0.03em; font: 800 clamp(3rem, 8.5vw, 8.5rem)/0.9 "Titre", Arial, sans-serif; letter-spacing: -0.03em; }
+h1 { margin: clamp(1.5rem, 4vw, 4rem) 0 0 -0.03em; font: 800 clamp(3rem, 8.5vw, 8.5rem)/0.9 var(--titre); letter-spacing: -0.03em; }
 .haut p { max-width: 34em; margin-top: 1.25rem; font-size: 1.1667em; text-wrap: pretty; }
 .haut ::selection { background: #fff; color: var(--u); }
 

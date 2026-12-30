@@ -43,6 +43,7 @@
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(racine).getPropertyValue('--u').trim();
   }</script>
   <link rel="preload" href="accueil/polices/bricolage-titre.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="accueil/polices/bricolage-texte.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="accueil/commun.css">
   <link rel="stylesheet" href="accueil/a.css">
   <link rel="stylesheet" href="accueil/votre.css">
@@ -165,6 +166,8 @@
         const { univers, peinture } = document.documentElement.dataset;
         document.getElementById(`voir-${univers}`).checked = document.getElementById(`mur-${peinture}`).checked = true;
         document.documentElement.classList.add('posee'); // les livres se montrent une fois le bon ouvert
+        // Tant que Bricolage charge, Firefox ne prend les polices de secours (commun.css) que si on les demande.
+        for (const police of ['450 1em "Bricolage secours"', '700 1em "Bricolage secours"', '800 1em "Bricolage secours"', '800 1em "Titre secours"']) document.fonts.load(police).catch(() => {});
       }</script>
       <div class="planche">
         <div class="etiquettes">

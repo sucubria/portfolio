@@ -8,10 +8,10 @@
 
 [data-activite="gite"] { --v-fond: #dfe9b8; --v-texte: #1f3f2b; --v-police: 800 1em/0.94 "Commissioner", Arial, sans-serif; --v-cadre: 50% 30%; }
 [data-activite="restaurant"] { --v-fond: #6a1230; --v-texte: #ffe6d3; --v-police: 900 0.88em/0.98 "Besley", Georgia, serif; --v-cadre: 50% 42%; }
-[data-activite="artisan"] { --v-fond: #ffc931; --v-texte: #1d1a12; --v-police: 800 1.06em/0.88 "Titre", Arial, sans-serif; --v-cadre: 50% 62%; }
+[data-activite="artisan"] { --v-fond: #ffc931; --v-texte: #1d1a12; --v-police: 800 1.06em/0.88 var(--titre); --v-cadre: 50% 62%; }
 [data-activite="commerce"] { --v-fond: #d8c9f3; --v-texte: #2c1a4b; --v-police: 800 0.96em/0.94 "Red Hat Display", Arial, sans-serif; --v-cadre: 50% 45%; }
 [data-activite="beaute"] { --v-fond: #d5e3dd; --v-texte: #17362e; --v-police: 400 1em/0.96 "Red Hat Display", Arial, sans-serif; --v-cadre: 50% 74%; }
-[data-activite="autre"] { --v-fond: #2743c9; --v-texte: #fff; --v-police: 800 1.06em/0.88 "Titre", Arial, sans-serif; }
+[data-activite="autre"] { --v-fond: #2743c9; --v-texte: #fff; --v-police: 800 1.06em/0.88 var(--titre); }
 
 @media (scripting: none) { .votre { display: none; } }
 
@@ -35,7 +35,7 @@
 .toile { display: grid; grid-template: auto auto auto auto minmax(0, 1fr) / minmax(0, 1fr); justify-items: start; height: 100%; padding: 5cqi 6cqi 0; }
 .toile p { max-width: 100%; }
 .menu { display: flex; gap: 5cqi; min-height: 1.4em; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
-.enseigne { width: 100%; margin-top: 5cqh; font: var(--v-police, 800 1em/0.9 "Titre", Arial, sans-serif); letter-spacing: -0.03em; text-wrap: balance; }
+.enseigne { width: 100%; margin-top: 5cqh; font: var(--v-police, 800 1em/0.9 var(--titre)); letter-spacing: -0.03em; text-wrap: balance; }
 [data-activite="restaurant"] .enseigne { letter-spacing: -0.02em; }
 .sans-nom .enseigne { color: #6b7378; }
 .phrase { margin-top: 3cqh; font-size: clamp(0.875rem, 4.6cqi, 1.375rem); font-weight: 500; line-height: 1.25; }
@@ -45,7 +45,7 @@
 .image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--v-cadre, 50%); }
 /* « Autre » n'a pas de photo : la première lettre du nom fait l'image. */
 .image img[hidden] { display: none; }
-.image span { position: absolute; right: 2cqi; top: 0; font: 800 96cqi/0.78 "Titre", Arial, sans-serif; color: rgb(255 255 255 / 0.2); }
+.image span { position: absolute; right: 2cqi; top: 0; font: 800 96cqi/0.78 var(--titre); color: rgb(255 255 255 / 0.2); }
 @container (max-width: 18rem) {
   .menu { display: none; }
   .enseigne { margin-top: 1cqh; }
@@ -56,7 +56,7 @@
 .fiche { display: none; grid-column: 1 / -1; gap: 0.5rem; max-width: 34rem; margin: 1.25rem var(--marge) 1.75rem; scroll-margin-bottom: 1rem; color: var(--noir); font-size: 1.0625rem; }
 .ecran:has(#voir-votre:checked) .fiche { display: grid; }
 .fiche > label, .fiche legend { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-#nom { width: 100%; min-height: 3rem; padding: 0.5rem 0.75rem; border: 2px solid var(--noir); border-radius: 0.375rem; background: #fff; color: var(--noir); font: 600 1.1875rem/1.2 "Bricolage", Arial, sans-serif; caret-color: var(--vermillon); }
+#nom { width: 100%; min-height: 3rem; padding: 0.5rem 0.75rem; border: 2px solid var(--noir); border-radius: 0.375rem; background: #fff; color: var(--noir); font: 600 1.1875rem/1.2 var(--bricolage); caret-color: var(--vermillon); }
 #nom:focus-visible { outline-offset: 1px; border-radius: 0.375rem; }
 .activites { display: grid; grid-template-columns: repeat(var(--colonnes, 3), minmax(0, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
 .activites legend { position: static; width: auto; height: auto; margin-bottom: 0.5rem; padding: 0; overflow: visible; clip-path: none; }
