@@ -6,6 +6,7 @@ Le site de Simon Vallée et trois démos d'entreprises inventées. HTML, CSS et 
 | --- | --- |
 | `index.html`, `accueil/` | La page d'accueil, ses styles, ses images et ses polices |
 | `demos/gite/`, `demos/restaurant/`, `demos/peintre/` | Les trois démos, hors de Google |
+| `demos/liens.js` | Les liens internes des trois démos, sans rechargement |
 | `mentions-legales.html`, `404.html` | Les mentions légales et la page introuvable |
 | `envoyer.php` | Reçoit le formulaire et l'envoie par e-mail |
 | `.htaccess` | https, anciennes adresses, page 404, fichiers cachés, référencement |
